@@ -8,3 +8,4 @@ Quando aggiorni questo blog:
 - Ricostruisci il sito con `node onlysats-analysis/build.mjs` dopo modifiche ai testi. Verifica che `data.js` e i grafici corrispondano ai report.
 - Pubblica con il servizio di hosting configurato. Esegui `notify-telegram.mjs` soltanto quando la nuova pagina pubblica è raggiungibile e il canale Telegram è configurato. Non inviare messaggi per bozze o deploy falliti.
 - Non riprovare automaticamente un messaggio rimasto in stato `sending`: l'esito Telegram è incerto e un secondo invio può duplicarlo.
+- La lettura Pro è a pagamento (Lightning) e viene pubblicata solo cifrata: non scrivere mai testo Pro in chiaro in `content/articles.json`, `data.js` o nei messaggi Telegram. Per modificarla usa `pro-text.mjs export/import`. La sezione on-chain si basa solo su `content/onchain/<id>.json`, esportato dal nodo con `sync-onchain.mjs`: descrive la rete e non è un segnale di prezzo.

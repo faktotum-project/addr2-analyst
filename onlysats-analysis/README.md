@@ -42,6 +42,60 @@ PATH=/home/edi/.nvm/versions/node/v24.18.0/bin:/usr/local/bin:/usr/bin:/bin
 30 0 * * * cd "/home/edi/Scrivania/FAKTOTUM_project/addr2 - analyst" && node onlysats-analysis/sync-news.mjs --push >> ~/.local/state/onlysats-sync-news.log 2>&1
 ```
 
+## OnlySats Pro: lettura a pagamento con dati on-chain
+
+La lettura **Principiante** è gratuita. La lettura **Pro**, con la sezione on-chain, si sblocca con un pagamento Lightning (predefinito: 5000 sats per 30 giorni, valido per tutte le analisi, anche quelle in archivio).
+
+Repository e sito sono pubblici, quindi il testo Pro non viene mai pubblicato in chiaro. `update.mjs` lo cifra con AES-256-GCM, usando una chiave per articolo derivata da `ONLYSATS_PRO_KEY` (`lib/seal.mjs`). In `content/articles.json` e in `data.js` ci sono solo le buste cifrate (`proSealed`, `onchainSealed`), e `build.mjs` si ferma se trova un testo Pro in chiaro. Le funzioni Vercel in `api/pro/` gestiscono l'accesso:
+
+| Endpoint | Cosa fa |
+|---|---|
+| `GET /api/pro/invoice` | prezzo e durata dell'accesso |
+| `POST /api/pro/invoice` | crea una fattura Lightning su LNbits (scade dopo 15 minuti) |
+| `GET /api/pro/status?hash=` | se la fattura è pagata, restituisce un codice di accesso firmato (HMAC) che scade 30 giorni dopo il pagamento |
+| `POST /api/pro/keys` | in cambio del codice di accesso, restituisce le chiavi degli articoli; il browser le usa per decifrare il testo |
+
+Il server non conserva nessuno stato: il codice di accesso resta nel browser e si può copiare su un altro dispositivo (link "Copia il codice di accesso", poi "Hai già un codice di accesso?"). Chiedere di nuovo lo stato della stessa fattura restituisce un codice con la stessa scadenza.
+
+Configurazione:
+
+| Dove | Variabile | Valore |
+|---|---|---|
+| GitHub (secret) e Vercel | `ONLYSATS_PRO_KEY` | 32 byte casuali in base64 (`openssl rand -base64 32`), la **stessa** chiave in entrambi |
+| Vercel | `LNBITS_URL` | URL HTTPS dell'istanza LNbits |
+| Vercel | `LNBITS_INVOICE_KEY` | chiave *Invoice/read* del wallet: crea e legge fatture, ma non può spendere |
+| Vercel (facoltative) | `ONLYSATS_PRO_PRICE_SATS`, `ONLYSATS_PRO_DAYS` | prezzo e durata, predefiniti 5000 e 30 |
+
+In locale la chiave si legge da `ONLYSATS_PRO_KEY` oppure da `~/.config/onlysats/pro-key`. Se si cambia la chiave, va ricifrato tutto. Chi perde la chiave non può più modificare i testi Pro già pubblicati. Per correggere un testo Pro:
+
+```bash
+node onlysats-analysis/pro-text.mjs export <id> > /tmp/pro.json   # fuori dal repository
+node onlysats-analysis/pro-text.mjs import <id> /tmp/pro.json && node onlysats-analysis/build.mjs
+```
+
+Limiti noti: i report (`content/reports/`) e i grafici tecnici restano pubblici, perché a pagamento c'è la lettura; i testi Pro pubblicati prima di questa modifica restano visibili nella cronologia git.
+
+### Dati on-chain dal full node
+
+`sync-onchain.mjs` gira sul PC del nodo Bitcoin Core (stesse variabili del provider `node` di btc-ta: `BTC_NODE_DATADIR`, `BTC_NODE_RPC`). Per ogni periodo 1W e 1M chiuso calcola, con `getblockstats` su tutti i blocchi del periodo:
+
+- blocchi minati rispetto a quelli attesi e intervallo medio;
+- hashrate medio (`getnetworkhashps` sui blocchi del periodo) e variazione della difficoltà;
+- transazioni, peso medio dei blocchi, quota SegWit e variazione del set UTXO;
+- commissioni totali, fee rate mediano e al 90° percentile, quota delle fee sui ricavi dei miner;
+- emissione, offerta in circolazione a fine periodo e inflazione annualizzata. La sovvenzione di ogni blocco viene confrontata con quella prevista dal protocollo.
+
+Il risultato va in `content/onchain/<id>.json`, con lo stesso id dell'articolo. Un blocco appartiene al periodo se il suo *median time past* (BIP113) cade nel periodo: è un criterio deterministico, perché il valore non diminuisce mai con l'altezza. Un periodo viene esportato solo dopo la sua fine, quando esiste un blocco successivo e l'ultimo blocco del periodo ha almeno 6 conferme. Con `--push` il file viene committato e pushato su `main` (solo se il repository locale è su `main`). Il push avvia il workflow, che aggiunge la sezione cifrata alla lettura Pro dell'articolo corrispondente (`update.mjs --attach-onchain`). Il testo segue le stesse regole del resto dell'articolo: ogni numero passa da `lib/facts.mjs` e il confronto con il periodo precedente compare solo se quel periodo è stato esportato.
+
+L'articolo esce alle 00:20 UTC. La sezione on-chain si aggiunge qualche ora dopo, quando il periodo è definitivo. Cron consigliato sul PC del nodo (ogni notte; se non c'è niente di nuovo non fa nulla):
+
+```cron
+PATH=/home/edi/.nvm/versions/node/v24.18.0/bin:/usr/local/bin:/usr/bin:/bin
+15 4 * * * cd "/home/edi/Scrivania/FAKTOTUM_project/addr2 - analyst" && BTC_NODE_DATADIR="/home/edi/Scrivania/FullNodeBTC - bitcode/datadir" node onlysats-analysis/sync-onchain.mjs --push >> ~/.local/state/onlysats-sync-onchain.log 2>&1
+```
+
+Verifiche offline: `node onlysats-analysis/onchain.test.mjs` e `node onlysats-analysis/pro.test.mjs` (girano anche nel workflow).
+
 ## Aggiornamento pianificato
 
 `.github/workflows/onlysats-update.yml` esegue `update.mjs` su GitHub Actions: ogni lunedì alle 00:20 UTC per `1w` e il giorno 1 alle 00:20 UTC per `1mo`. Se c'è una nuova candela chiusa, il workflow committa su `main` articoli, grafici, `data.js` e `outbox/`, quindi l'archivio si aggiorna da solo. Se un report fallisce, il job fallisce e non pubblica nulla. Dai runner GitHub `api.binance.com` non è raggiungibile, quindi il workflow usa `BTC_TA_BINANCE_SPOT_URL=https://data-api.binance.vision`, l'host pubblico di Binance per gli stessi dati di mercato. Si può avviare a mano da *Actions → OnlySats update → Run workflow*.
