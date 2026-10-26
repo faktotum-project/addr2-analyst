@@ -46,6 +46,22 @@
     for (const item of content.sections) {
       const section = node('section', 'analysis-section');
       section.append(node('h3', '', item.title), node('p', '', item.body));
+      if (item.news?.length) {
+        const list = node('ul', 'news-list');
+        for (const entry of item.news) {
+          if (!/^https:\/\//.test(entry.url)) continue;
+          const row = node('li');
+          const link = node('a', '', entry.title);
+          link.href = entry.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          row.append(link);
+          if (entry.text) row.append(node('span', 'news-text', entry.text));
+          row.append(node('span', 'news-meta', `${entry.source} · ${shortDate.format(new Date(`${entry.date}T00:00:00Z`))}`));
+          list.append(row);
+        }
+        section.append(list);
+      }
       sections.append(section);
     }
     const glossaryHost = $('glossary');

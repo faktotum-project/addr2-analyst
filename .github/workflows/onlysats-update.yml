@@ -60,6 +60,9 @@ jobs:
             echo "tf=1w" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Verifica il generatore degli articoli
+        run: node onlysats-analysis/author.test.mjs
+
       - name: Genera le analisi
         run: node onlysats-analysis/update.mjs --run --tf "${{ steps.tf.outputs.tf }}"
 

@@ -24,6 +24,24 @@ node onlysats-analysis/build.mjs
 
 `content/articles.json` contiene i testi. addr2 può rivederli e migliorarli usando il report come unica fonte per i numeri; dopo le modifiche, esegue di nuovo `build.mjs`.
 
+## Come variano gli articoli
+
+`author.mjs` non usa un testo fisso. Per ogni report calcola quanto è notevole ciascun aspetto (movimento della candela, distanza da resistenza o supporto, allineamento delle medie, RSI, volumi, volatilità, divergenze, ciclo, Fibonacci, profilo di volume, ADX, distanza dal massimo) e costruisce l'articolo attorno ai tre più rilevanti: il primo dà titolo e apertura, gli altri due diventano sezioni. Titolo, ordine delle sezioni, frasi, glossario e sezione di lungo periodo cambiano da un articolo all'altro; gli angoli usati di recente vengono penalizzati. Le varianti sono scelte in modo deterministico dall'id dell'articolo, quindi una ricostruzione dà lo stesso testo.
+
+Ogni numero passa da `lib/facts.mjs`: una cifra che nel testo finale non proviene dal `summary.json` (o dalle notizie) fa fallire la generazione. Le metriche di ciclo sono calcolate sull'ultimo dato giornaliero al momento del report: se il prezzo differisce dalla chiusura della candela, l'articolo lo dichiara. `node onlysats-analysis/author.test.mjs` controlla verificatore, filtro notizie e varietà su 40 report simulati; gira anche nel workflow prima di generare.
+
+### Notizie dai digest Addr1
+
+Se per la finestra della candela esistono digest pubblicati, l'articolo include una sezione "notizie" con fino a 3 voci (4 per il mensile), ciascuna con fonte e link. `sync-news.mjs` gira sul PC che ospita Addr1: legge `~/.openclaw/workspace/workspace/output/`, esporta solo i digest con verifica `SUPERATA` e fine esecuzione `OK` nel log, scrive `content/news/<data>-<finestra>.json` e con `--push` fa commit e push. Le voci che contengono previsioni o prezzi istantanei vengono scartate; le notizie restano contesto e non vengono mai presentate come causa del prezzo. Se il PC è spento o non ci sono digest, l'articolo esce lo stesso senza la sezione.
+
+Cron consigliato sul PC (ogni sera dopo i digest, più un recupero prima delle 00:20 UTC):
+
+```cron
+PATH=/home/edi/.nvm/versions/node/v24.18.0/bin:/usr/local/bin:/usr/bin:/bin
+50 23 * * * cd "/home/edi/Scrivania/FAKTOTUM_project/addr2 - analyst" && node onlysats-analysis/sync-news.mjs --push >> ~/.local/state/onlysats-sync-news.log 2>&1
+30 0 * * * cd "/home/edi/Scrivania/FAKTOTUM_project/addr2 - analyst" && node onlysats-analysis/sync-news.mjs --push >> ~/.local/state/onlysats-sync-news.log 2>&1
+```
+
 ## Aggiornamento pianificato
 
 `.github/workflows/onlysats-update.yml` esegue `update.mjs` su GitHub Actions: ogni lunedì alle 00:20 UTC per `1w` e il giorno 1 alle 00:20 UTC per `1mo`. Se c'è una nuova candela chiusa, il workflow committa su `main` articoli, grafici, `data.js` e `outbox/`, quindi l'archivio si aggiorna da solo. Se un report fallisce, il job fallisce e non pubblica nulla. Dai runner GitHub `api.binance.com` non è raggiungibile, quindi il workflow usa `BTC_TA_BINANCE_SPOT_URL=https://data-api.binance.vision`, l'host pubblico di Binance per gli stessi dati di mercato. Si può avviare a mano da *Actions → OnlySats update → Run workflow*.

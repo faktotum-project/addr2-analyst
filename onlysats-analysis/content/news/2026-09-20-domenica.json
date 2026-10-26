@@ -1,0 +1,42 @@
+{
+  "publishedAt": "2026-09-20T19:39:00.000Z",
+  "window": "domenica",
+  "items": [
+    {
+      "title": "Optech #423: mining pool, Utreexo e BIP taproot",
+      "text": "La newsletter Optech riporta un'analisi sui controller di difficoltà dei mining pool, una proposta al download iniziale di Utreexo e una bozza di proposta tecnica al protocollo Bitcoin per chiavi taproot interne non spendibili.",
+      "url": "https://bitcoinops.org/en/newsletters/2026/09/18/",
+      "source": "Bitcoin Optech"
+    },
+    {
+      "title": "Clarity Act: il voto di chiusura non passa",
+      "text": "Il voto di chiusura sul Clarity Act non è andato a buon fine; Faryar Shirzad, Chief Policy Officer di Coinbase, analizza la situazione in un'intervista su Bitcoin Magazine.",
+      "url": "https://bitcoinmagazine.com/videos/coinbase-policy-chief-strategic-bitcoin-reserve-bill-outlook",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "ETF bitcoin: 433 milioni di afflusso venerdì",
+      "text": "Gli ETF spot bitcoin chiudono la settimana in positivo, con un afflusso netto di 433 milioni di dollari venerdì, di cui 310,7 milioni sul fondo FBTC di Fidelity. L'importo ha in parte compensato i prelevamenti dei giorni precedenti.",
+      "url": "https://www.theblock.co/news/markets/2026-09-19-bitcoin-etfs-eke-out-positive-week-with-433-million-friday-inflow-as-ether-funds-snap-four-week-inflow-streak-415871",
+      "source": "The Block"
+    },
+    {
+      "title": "Macellari di T. Rowe Price: bitcoin e Treasury",
+      "text": "In un'intervista su Bitcoin Magazine, Blue Macellari di T. Rowe Price sostiene che il bitcoin è ormai al centro della conversazione sul deprezzamento e commenta lo stato del mercato del Treasury.",
+      "url": "https://bitcoinmagazine.com/videos/t-rowe-prices-blue-macellari-bitcoin-is-now-core-to-the-debasement-conversation",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "Sanzioni USA su exchange iraniano BitBank",
+      "text": "Il Treasury USA sanziona l'exchange iraniano BitBank per presunti trasferimenti di bitcoin alla IRGC. Secondo il Dipartimento, la piattaforma già sanzionata Hormuz Safe utilizzava BitBank per i pagamenti raccolti da giugno.",
+      "url": "https://www.theblock.co/news/regulation/2026-09-17-us-sanctions-iranian-crypto-exchange-bitbank-alleged-bitcoin-transfers-to-irgc-415462",
+      "source": "The Block"
+    },
+    {
+      "title": "Saylor segnala nuovo acquisto bitcoin per Strategy",
+      "text": "Michael Saylor rilancia le ipotesi di un nuovo acquisto di bitcoin da parte di Strategy con un segnale e un grafico aggiornati delle partecipazioni. La mossa segue una pausa di due settimane, durante la quale la società ha mantenuto 845.050 BTC e miliardi di dollari in cassa.",
+      "url": "https://news.bitcoin.com/featured/a-little-more-orange-saylor-signals-fresh-strategy-bitcoin-buy/",
+      "source": "Bitcoin.com News"
+    }
+  ]
+}

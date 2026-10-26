@@ -1,0 +1,42 @@
+{
+  "publishedAt": "2026-09-13T19:36:00.000Z",
+  "window": "domenica",
+  "items": [
+    {
+      "title": "Proposta di coinjoin probabilistici in Optech",
+      "text": "La newsletter Optech descrive un protocollo che mescola bitcoin tra utenti per offuscare la tracciabilità in modo probabilistico, presentato come scommessa coperta. Include benchmark di un server di indicizzazione per silent payments confrontato con filtri di blocco compatti per light client.",
+      "url": "https://bitcoinops.org/en/newsletters/2026/09/11/",
+      "source": "Bitcoin Optech"
+    },
+    {
+      "title": "Dato inflattivo USA, bitcoin ed ether salgono",
+      "text": "L'inflazione headline accelera sull'energia e il core rallenta, senza modificare le attese sui tassi della Fed; bitcoin ed ether registrano un rialzo.",
+      "url": "https://www.theblock.co/news/markets/2026-09-11-bitcoin-ether-rise-inflation-data-does-little-alter-fed-interest-rate-outlook-414287",
+      "source": "The Block"
+    },
+    {
+      "title": "Blockstream rifiuta riscatto per 600 BTC",
+      "text": "Blockstream rifiuta la richiesta di riscatto per i 600 bitcoin residui dell'exploit su Liquid. Liquid ha ripreso le transazioni, ma i peg-out restano disabilitati mentre prosegue il lavoro di recovery.",
+      "url": "https://www.theblock.co/news/ecosystems/2026-09-11-return-the-bitcoin-blockstream-refuses-ransom-demand-for-remaining-600-btc-from-liquid-exploit-414247",
+      "source": "The Block"
+    },
+    {
+      "title": "CryptoQuant indica resistenza a 81.700 dollari",
+      "text": "Secondo CryptoQuant, bitcoin deve superare la resistenza a 81.700 dollari per validare un nuovo mercato rialzista, con un range che si estende fino a 88.700 dollari.",
+      "url": "https://www.theblock.co/news/markets/2026-09-12-cryptoquant-bitcoin-resistance-support-levels-414519",
+      "source": "The Block"
+    },
+    {
+      "title": "Exploit sul bridge Symbiosis, miliardi di syBTC",
+      "text": "Secondo i report, un attaccante ha coniato miliardi di syBTC non coperti sul bridge di Symbiosis e ha effettuato il cash-out. Si somma ai problemi già segnalati su L-BTC di Liquid e nBTC di Nomic.",
+      "url": "https://news.bitcoin.com/security/another-bitcoin-bridge-broke-and-this-time-billions-were-minted/",
+      "source": "Bitcoin.com News"
+    },
+    {
+      "title": "Documentario Bitcoin.com sulla crisi cipriota",
+      "text": "Bitcoin.com pubblica un documentario sulla crisi bancaria di Cipro, in cui le banche bloccarono i trasferimenti e razionarono il contante mentre il prezzo di bitcoin passava da circa 47 a 265 dollari.",
+      "url": "https://news.bitcoin.com/featured/cyprus-bank-panic-frozen-savings-meet-bitcoins-explosive-rally/",
+      "source": "Bitcoin.com News"
+    }
+  ]
+}

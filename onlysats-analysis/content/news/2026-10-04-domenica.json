@@ -1,0 +1,42 @@
+{
+  "publishedAt": "2026-10-04T20:14:00.000Z",
+  "window": "domenica",
+  "items": [
+    {
+      "title": "Flussi ETF bitcoin: 2,65 miliardi a settembre",
+      "text": "I ETF spot bitcoin negli Stati Uniti hanno registrato 2,65 miliardi di dollari di flussi netti in entrata a settembre, il secondo mese più alto dal ottobre 2025.",
+      "url": "https://www.theblock.co/news/markets/2026-10-02-spot-bitcoin-etfs-september-inflows-417547",
+      "source": "The Block"
+    },
+    {
+      "title": "Vulnerabilità in Eclair: segnalazione e proposta wallet",
+      "text": "La newsletter Optech #425 riporta la segnalazione responsabile di due vulnerabilità che rendono non rispondenti versioni precedenti di Eclair, il software per la rete di pagamento veloce sopra Bitcoin. Include anche una proposta per sincronizzare le etichette dei wallet tra dispositivi tramite un archivio non fidato.",
+      "url": "https://bitcoinops.org/en/newsletters/2026/10/02/",
+      "source": "Bitcoin Optech"
+    },
+    {
+      "title": "ETF bitcoin 3x: la SEC ne approva la quotazione",
+      "text": "La SEC ha approvato la quotazione di un fondo bitcoin che replica tre volte la performance giornaliera del proprio benchmark futures. La decisione copre un paniere più ampio di commodity e mantiene la supervisione degli exchange.",
+      "url": "https://news.bitcoin.com/regulation-and-legal/sec-approves-listing-of-bitcoin-etf-targeting-3x-daily-futures-moves/",
+      "source": "Bitcoin.com News"
+    },
+    {
+      "title": "Programma fedeltà Sazmining: fee di mining ridotte",
+      "text": "Sazmining, società di mining come servizio fondata nel 2020, ha lanciato il Wild Sats Club, un programma in quattro livelli che riduce la fee di gestione in base al petahash gestito.",
+      "url": "https://bitcoinmagazine.com/press-releases/sazmining-launches-the-wild-sats-club-a-loyalty-program-that-discounts-mining-management-fees-as-customer-hashrate-grows",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "Banca Absa: prima in Africa in custody di bitcoin",
+      "text": "Secondo quanto riportato da Bloomberg, Absa, banca con sede a Johannesburg, diventa la prima istituzione bancaria africana a offrire custody di bitcoin a clienti istituzionali. Il servizio includerà anche altri asset digitali oltre al bitcoin.",
+      "url": "https://bitcoinmagazine.com/news/absa-first-african-bank-to-custody-bitcoin",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "Miner e infrastruttura AI: la tesi di Frank Holmes",
+      "text": "Frank Holmes, di HIVE, spiega in un video come i siti di mining e le GPU ex Ethereum stiano alimentando la crescita dell'AI.",
+      "url": "https://bitcoinmagazine.com/videos/frank-holmes-they-will-print-100-trillion-why-to-buy-bitcoin-gold",
+      "source": "Bitcoin Magazine"
+    }
+  ]
+}

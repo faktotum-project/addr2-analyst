@@ -7,6 +7,7 @@ import { readFile, writeFile, rename, mkdir, copyFile, rm } from 'node:fs/promis
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeArticle, miniSummary } from './author.mjs';
+import { loadNews } from './lib/news.mjs';
 
 const exec = promisify(execFile);
 const siteDir = dirname(fileURLToPath(import.meta.url));
@@ -44,6 +45,7 @@ const reportDirs = args.import
 
 const existing = JSON.parse(await readFile(contentFile, 'utf8'));
 const ids = new Set(existing.map(entry => entry.id));
+const news = await loadNews(join(siteDir, 'content/news'));
 const additions = [];
 for (const reportDir of reportDirs) {
   const summary = JSON.parse(await readFile(join(reportDir, 'summary.json'), 'utf8'));
@@ -61,7 +63,7 @@ for (const reportDir of reportDirs) {
   let cycle = false;
   try { await readFile(join(reportDir, 'cycle.html')); cycle = true; } catch {}
   if (cycle) paths.cycleChart = `assets/${id}-cycle.html`;
-  const article = makeArticle(summary, paths);
+  const article = makeArticle(summary, paths, { news, history: [...additions.map(item => item.article), ...existing] });
   const candles = JSON.parse(await readFile(join(reportDir, 'candles.json'), 'utf8'));
   const last = candles.at(-1);
   if (!last || last.time !== summary.meta.asOf || Math.abs(last.close - summary.price.last) > .01) {

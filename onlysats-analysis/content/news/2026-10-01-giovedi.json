@@ -1,0 +1,42 @@
+{
+  "publishedAt": "2026-10-01T20:18:00.000Z",
+  "window": "giovedì",
+  "items": [
+    {
+      "title": "Flussi ETF bitcoin: fine della serie a nove giorni",
+      "text": "La serie di nove giorni di inflow per 3 miliardi di dollari sugli ETF spot bitcoin si chiude con 149 milioni di dollari di uscite. Gli ETF spot ethereum negli Stati Uniti registrano 59,6 milioni di dollari di uscite nette, guidati da 26,6 milioni dal fondo FETH di Fidelity.",
+      "url": "https://www.theblock.co/news/markets/2026-10-01-bitcoin-etfs-9-day-3-billion-inflow-streak-comes-to-an-end-as-149-million-exits-the-funds-417384",
+      "source": "The Block"
+    },
+    {
+      "title": "Peter Todd guida Slipstream di MARA",
+      "text": "Peter Todd entra nella MARA Foundation come lead maintainer di Slipstream, un servizio che instrada le transazioni bitcoin direttamente al pool di MARA senza che vengano diffuse pubblicamente.",
+      "url": "https://bitcoinmagazine.com/news/peter-todd-joins-mara-to-lead-slipstream",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "Shielded Bitcoin: privacy senza modifica al protocollo",
+      "text": "Misha Komarov descrive Shielded Bitcoin, un protocollo di privacy proposto che utilizzerebbe i Bitcoin PIPE per nascondere le transazioni senza una modifica retrocompatibile al protocollo.",
+      "url": "https://bitcoinmagazine.com/videos/bitcoin-privacy-breakthrough-a-zcash-killer-misha-komorov-alloc-innit",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "Previsione di Mark Moss sul prezzo 2030",
+      "text": "Mark Moss sostiene che bitcoin possa raggiungere un milione di dollari entro il 2030, attribuendo la crescita attuale alla svalutazione delle valute e alla spinta del settore tecnologico.",
+      "url": "https://bitcoinmagazine.com/videos/mark-moss-the-bitcoin-endgame-btc-to-1-million-by-2030",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "Bitcoin: miglior trimestre da fine 2024",
+      "text": "Il prezzo di bitcoin registra un guadagno del 40%, il migliore trimestre da fine 2024, in gran parte dopo l'annuncio del programma di riacquisto del debito da parte del Treasury.",
+      "url": "https://bitcoinmagazine.com/news/bitcoin-has-its-best-quarter-since-2024",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "PCE debole riduce attese di rialzo Fed",
+      "text": "Il PCE core di agosto sale dello 0,2%, riducendo la pressione per un rialzo dei tassi da parte della Fed a ottobre. Bitcoin si attesta intorno a 83.700 dollari mentre i rendimenti dei Treasury in crescita limitano i guadagni.",
+      "url": "https://www.theblock.co/news/markets/2026-09-30-bitcoin-pce-inflation-october-rate-hike-417335",
+      "source": "The Block"
+    }
+  ]
+}
