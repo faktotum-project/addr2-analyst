@@ -47,26 +47,10 @@
         }
       ]
     },
-    "pro": {
-      "intro": "Weekly a 84.800 USDT, +4,46% sulla barra incompleta. Prezzo sopra EMA200 (68.865), ADX 27,3, +DI > −DI. EMA20 (73.713) resta sotto EMA50 (77.828): recupero in corso, allineamento del trend non pieno.",
-      "sections": [
-        {
-          "title": "Struttura multi-settimanale",
-          "body": "Il supporto più vicino è 81.725 USDT, la prima resistenza 89.257. Il prezzo è +23,14% sopra EMA200; il cross EMA20/50 è ancora ribassista da 35 barre. La lettura di forza resta quindi diversa tra prezzo e media breve."
-        },
-        {
-          "title": "Momentum e volumi",
-          "body": "RSI 61,8 in aumento da 58,7; istogramma MACD +2.807 e in aumento. OBV sopra la propria EMA20 e prezzo sopra VWAP ancorato a 74.692. Volume della barra a 0,79 volte la SMA20: confronto provvisorio perché la settimana non è chiusa."
-        },
-        {
-          "title": "Scenario condizionale",
-          "body": "Una chiusura settimanale sopra 89.257 rafforzerebbe l'ipotesi di prosecuzione; una perdita di 81.725 indebolirebbe il recupero. Il modello di ciclo è descrittivo, non predittivo, e usa serie storiche diverse dal grafico spot."
-        },
-        {
-          "title": "Orizzonte lungo",
-          "body": "Serie di 476 barre 1w: minimo 2817 USDT, prezzo attuale circa 30,1 volte quel minimo. 200WMA 65.611 USDT (+2,0% m/m), prezzo/200WMA 1,29; Mayer Multiple 1,20. Power law: fair value 97.967 USDT, residuo al 40,9° percentile (tra Accumulate e Fair value). Halving 2024-04-20, 887 giorni fa (60,9% del ciclo stimato). Drawdown dall'ATH di chiusura (124.659 USDT): -32,0%. Metriche descrittive di ciclo e di scarsità, non segnali di timing."
-        }
-      ]
+    "proSealed": {
+      "v": 1,
+      "iv": "und/ILQOpFhxXxk0",
+      "ct": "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"
     }
   },
   {
@@ -121,26 +105,18 @@
         }
       ]
     },
-    "pro": {
-      "intro": "BTC 1w a 81.178 USDT sulla barra chiusa del 2026-09-14 00:00 UTC; variazione +5,6%. Bias aggregato rialzista (36/100): è un punteggio meccanico da leggere insieme ai singoli blocchi.",
-      "sections": [
-        {
-          "title": "Trend e struttura",
-          "body": "Prezzo sopra EMA20 (72.546 USDT) e sopra EMA50 (77.543 USDT). ADX 26,9 con +DI 24,0 e −DI 15,7. La EMA200 è a 68.705 USDT."
-        },
-        {
-          "title": "Momentum e partecipazione",
-          "body": "RSI 58,7; istogramma MACD 2583, in aumento. Il volume è 1,0 volte la media delle ultime 20 barre. OBV sopra EMA20. VWAP ancorato a 74.299 USDT."
-        },
-        {
-          "title": "Livelli e condizioni",
-          "body": "Supporto 57.549 USDT; resistenza 81.725 USDT. Una chiusura sopra la resistenza rafforzerebbe la lettura rialzista, mentre una chiusura sotto il supporto la indebolirebbe. Le zone provengono da pivot storici e non costituiscono obiettivi garantiti."
-        },
-        {
-          "title": "Orizzonte lungo",
-          "body": "Serie di 475 barre 1w: minimo 2817 USDT, prezzo attuale circa 28,8 volte quel minimo. 200WMA 65.707 USDT (+2,1% m/m), prezzo/200WMA 1,28; Mayer Multiple 1,18. Power law: fair value 98.026 USDT, residuo al 40,3° percentile (tra Accumulate e Fair value). Halving 2024-04-20, 889 giorni fa (61,1% del ciclo stimato). Drawdown dall'ATH di chiusura (124.659 USDT): -32,5%. Metriche descrittive di ciclo e di scarsità, non segnali di timing."
-        }
-      ]
+    "proSealed": {
+      "v": 1,
+      "iv": "9vqJWT6jP44huuC2",
+      "ct": "T8UiBB6KSYhOuqjzjgMEdC9LIijGmmBC5AzZ1Xhdb0/mZ1q2n+N01o+Ea/Hty3anwtuUWu00PAa979BbjXMHFytFBhVLR15QJzdTli6WZQK79ZmjJKZzEzcUZXqwkPyBoe2YFhNT9TdtUZcCOBCrDdwZFN/hcEcDw389D9ik3SAwAlbyqKpJAd1evtDL4uHusWUxjvEdGq217uuPKasm7GjBNbvKYAoDuQohAtm13e/7Sd/liSH8X0F0zR4nxkyi9H6oXohFO/Gu3tMkxLAPQwcy8Zo+tDLbp9h+L3MC29ue/DqONgecZ5diPjYM0Bt5JQbBkf+G1G8uryZgejH6FjbJeoXew4SyhAbZe6oIWsoXCJaX0yO107vSA02mV5C4qPJGEu40Vyc6QuFc2Osf9OjaE7RQyPwzUXhhCJieRr9RN2W3CxZcA0J2vIZz32nZyRnfJDU9THnwLm5TBQpGUCx7aOu7rVJwQPixrVHe5JOEC/SBvgfDl7FczlCUHzoT1TBQ5aeQDvV4bWz83j1TAGy0Uy1cc1vvLpYMTxze3z3ck9jXGK3hR2m3AjqO4WsbPdkUre+BhhYZzct3uQTYkTrUon6LZYbzMIjcGQ1akhKiWghmmlw27vV2WkQzquauINDgy8SNY6hAg0bqYjh3aoD7KQsHf8DOM4q5dZeIDtLqoB9vLUzvaV6NVhU06ZMzPUFkSFRLBc0PgIT0DwdA2ZBWnPFSDdPw2qpFSpCACCILAY0zT7VekvG3q/+W9TaKb/1pSLvHbImx8XBZ/KgTyt3fSKrs/3mt4n7ZcSMNNQIxKqZ1w04wT/dPgJmtTs5VUkJ+MhejoWq0tizZqyGrxoKML8qeDIA26yqTYS5NzgutcXud9Pwf0a4GupZ7zUAEfHXn4nDk3HUu4Q0QubdA+i3jQxOP+qSm463BnAoDbeO/LcFwyET6GIFd7Mc2OrWSNMSecrdnJWMquUm+yEeKyTCqnx6WpMbNeOCs4gYnmsvhGCx9/XhOAlOa3hStkIJWpELWlC1dfUDV017BzbGeUfwJ5oDUXooJfG+GS7nZrfmbpW+gM7dRyTju9VZaMUNgUZiGtFYcCt+AMvfrkqlAPljlZdiuQTwJBEJ+RTmJ7E7i2hEO6ZPJZGRuudxMf+ajsxW5Tl5FdaQuMVPw4gYmM/Vw5wRaKtfPDiotG1LZiqutoM/+9g/KW1xcB37tWpp6yM+i/S0bWjeDtMM+s+DpVyPiTFNkYmaUEoHo4wGSyjl5qdImMliOxr7dEMgVnAgH50RW7g9WtC00F+Bqv7GZK+WtZOLsub3yb2ZuvIzSL2mj1TXZcwTKrWvr5Ou7pcFIra7jU6YHIkFx1iRs2XjvEqD+udarAWtUlEY47NWV6zDfqnO4TJIPsnHmF2FCUoc1au5S/nxtCrDF8vV9GmNL1sBDD0csg2lyGkYs7MafP0eosMwrHrOjXErMACziUIoxxOqDR+1Uud1drTqdFXsrZ3p1Ozh9BUEOdbEnEF5PXjLzm/eLtbjOI0TVjmZPsnTBVTqKtkT7T7bYi34GIZBbNYVleLF9WBzGKjOiioVKYyK/ectMPP8folxqwIcIbZCPnsm9H60JojMq7nmaCkdyCQVHWdooIlVgftukH7h7G0Scq5Y+ijAcyyKSzxVYUrqBexfPEawU5+uLAgGm6YlyLqdtrxJWN+95UIIWhQ9APIrOB8ZUEydqZ8ZfszBa64nyDnXIKabbfyvsCFxVpFAEUzmACyj9J9jWZ0pyce7UADb4o0JdJ1W5nBeDVzHs+nXinh8="
+    },
+    "onchainSealed": {
+      "v": 1,
+      "iv": "bJQzFuYtvVDOqRQ8",
+      "ct": "Zq/wKlM3NTbB42lcbu7/LwBqbFcjHeAaCEmMzYcNhVPsB6n889jb9/dGUY0/n2gaQRf03Ghs1e08qPT8xp/IaVqzF8UFMO5E7umr4iC2dzKkRgK9nZFEQYN3bEc80BAo9xlp59AIlJiTYNqmcFV89ZyXUzwOulhl2y7rdedxhhyaleCymtvUnw1yK8d7mbATN+8RnNfFBdOkd6W/+o4jnJsSd9MdRC16enSuFOUz/cR2R72bayBAYQAORrZJoiYsdwSEDdxMxYhgW/3Shn5h0/ur0vFcfZ2ohSPIWvZciJO4H54QmIXDAaIQK9fEtWv8uyA5AtVq1O9qFkeXcn25UYDQQqcfb/7N3sKhBGpTjUi0uJ9pDcHHp96CD6NhrhLlbLaKQ1Aoyaco5A8npPDDWPj22jEV9WA75suuMVUSZ2oWsuMdTW7OhlsREF8SgcQKpS8zORk8aXRgZJwyv7Udwxo0tAssfvnC4YYxQH8nwc6ofxu4Q/dfERznbPDKRdlJTeXv9nFZVSslGRam5b0hCoJcSryFBchPBCD4REzDSQhHwGg6L8U1o62CZmapQaJiLyOjctW/9R1Qjn8Xw0gH88p82PSxGxwwZ8lYAM8RAeuUsIGBkSsd0gruaKotzA0DcagfOAW4V2+dwKlx+yaC9LBXAKbm56HNnzNScVkh6Dk3p3LaEHYQGcm9HXvgnTEOftv4uqb7HYtuAfKeEOE/qlvFGCZf1BVUDD/gcrRGybKWSuMAStOus96NaXYanS7gJFJUHV+1h7B2/ym6AxL5cM+eVKvNu6sOXlZdY7VMNPvVcbRB2hE1bvTMmO85DqK/CYmR3vs/8ptq7jqy2o6NUsTDifqc0IvsP7YVmzy3D4mSy3YHC7Mp1r4ViNzO3nSlz+w3i5JVLHrH+LXD1MvQACA4CAa98/kw5smjOAYzrpIcRxJzfDOvt9ytHaYJjbfr6jJPHdIO/hFD5MWMQRHmNxXK7gKFBAUIvRG4YAdOu162Xih5eNJAiw+H+M5HC7tq+ZTb0hv5w3+br7/5/VsSAmh89Cvt5YIiHmKEfJJ4kJdQJlU+w8fIAlVFWbK5bCA/dLO7RHfI+uWo0VbU94RbJXhcDtNnBb+3NaQYo6nKjiJSpZ0UE/dlvPawgR+nqJmKk0QPK/4qQCQACsNhjksy81E38QWj1JVTlOcpeLNP/CBiU/LGo/dMhLXgWxtc3u+paj/IVC+6W136iHsSnchHa+UNv0oWA8FrNgcQjIGeyRn9bejJJIrsP3wMmkVgoAE/jP9as3PvVBykmKGBzYCNlC7FlTJYJ54Ad8f69OsE90AzmDktY0HGYHMoR2wYMdJ0Y9HvT2DY6U1JMZaCVPJY2iT4aSXtMEkqlsGXu405hr0wyWM9xQU4SrkFQbmKKIJ+jM7MZzHuWq2N1eJOfUbrXD/I91HNEeUW0pV6xJc8ERTA178GBAnjwqu2OQA9EjnS+CXqz79mq/yvi5a+6CJX5MIatZSkBl0sKweQInWRfXrud7lVh7HL6C8wwmjDZroxA5gVpUw5OiGCIXWYRVZBhZAXBReYCi9wTvuMEXSS0JCPBaELI5PTlnbNCen9uzSkQmvYPDgRFVNdRorq7uwbYCNY/mU="
+    },
+    "style": {
+      "onchain": true
     }
   },
   {
@@ -194,26 +170,18 @@
         }
       ]
     },
-    "pro": {
-      "intro": "BTC 1mo a 78.581 USDT sulla barra chiusa del 2026-08-01 00:00 UTC; variazione +25,0%. Bias aggregato rialzista (75/100): è un punteggio meccanico da leggere insieme ai singoli blocchi.",
-      "sections": [
-        {
-          "title": "Trend e struttura",
-          "body": "Prezzo sopra EMA20 (78.256 USDT) e sopra EMA50 (65.981 USDT). ADX 25,6 con +DI 22,5 e −DI 21,0. La EMA200 mensile non è disponibile: la serie storica ha meno di 200 barre."
-        },
-        {
-          "title": "Momentum e partecipazione",
-          "body": "RSI 51,0; istogramma MACD -4773, in aumento. Il volume è 0,8 volte la media delle ultime 20 barre. OBV sopra EMA20. VWAP ancorato a 29.448 USDT."
-        },
-        {
-          "title": "Livelli e condizioni",
-          "body": "Supporto 70.832 USDT; resistenza 109.588 USDT. Una chiusura sopra la resistenza rafforzerebbe la lettura rialzista, mentre una chiusura sotto il supporto la indebolirebbe. Le zone provengono da pivot storici e non costituiscono obiettivi garantiti."
-        },
-        {
-          "title": "Orizzonte lungo",
-          "body": "Serie di 109 barre 1mo: minimo 2817 USDT, prezzo attuale circa 27,9 volte quel minimo. Massimo della serie 126.200 USDT. Metriche descrittive di ciclo e di scarsità, non segnali di timing."
-        }
-      ]
+    "proSealed": {
+      "v": 1,
+      "iv": "SpV1Zmfl6zzrnp2E",
+      "ct": "PSkW+m0q6oAEcvOzSHVX9GPILArygevLxxyFAlOfoz3sXuLFAZDeqS6KyR5xEqIGS6g8SV1XjHKmzx/3AVBZBpIL/hi1esUKGNW0KqKB0dYPwVtxtuwKY6xiG+s517Tddt9GbvTPTJpaTmqeL54E8Du15TNh4uxYuS1CA6Vg9uoqCa8D8LnbLv3jkaG5wHtdbtgr/qsOu++rx8fe51GE1/qwHj6Fh7FU4Xk1vYEJhC3LkWLeh8I7yzkcMyzN03PEDG5Hz+dubTZhIuSOG8wtH6psQ2aL0Tc6W+AI8RSliQn60+0Kr1jTzaV+HBmD0jQxfvX95ustBCC20j3o80+3V34r1Cjq4iPbPaDjKm9PpO9YZw/j0Q8KJP/zORfezaTtit7NStCNzCXvwxJ5k/0IYNYJAPw9UKHnvCd0rSQ4ibVLNTwrw9UN/yJAoKDzNtk6arF11za/gDYR+W+kzDmpfLupA270TGYRmQxZHRd0uvzDajsAVWcGwPDcJy59xcuKkX6JFCvKbFBVg9x9hH4vMyH2Z2H7zCBQM/42hY/eKLQee5+d6pe0VAgpHECMRYvWBlMHpijU9fKKuUVCeI86WLmb3kjeYkJ16GlxxoCGJI5eYbat2gaioDLPYq6xB4M9p1ZC+4NRjC0Tuqltu9PXRUWfw8J2OtOmgSnwzIPZ7D4z3/mjK1PcVHWyvA8i02UAuc7KCck54DgJofvN6l1z4J2AGpuuv9Kd+hNgxM1W3q/LvufLa9VUZrPlEkCigY5G7to/taQfMUsp240nOPyvIErt3dZvafsZF1oXKiCk7SIIt1nFMh2WVYASNFROLfnnDuUktFCNKV2Gz8scqG23LqENTNpqQs6VCPbwE3WWGf7U43aBCFY4gbQMa1M0XRrlYQCCKI1jnJlmE0zSEjNvtyWq5lTJ6SNPZJkN2sryRxetO/jBKIA4CajPpUXGJxz/YhbiTngEbtqqRBYp0PEaYLKoRbB0F9FvnvY2fAgDSmrQvcRpxjtwuS+2DKbt99wn5XahPwCepAWjCidhExZV4a0ChqNp+arHfMqCszgvVyhIFLMqrnnkYMkr+lOs1u9VnBbaLsZ3Ky/2XXSFuKAS5YmS4a+6/gxWdoopBGIRIE5hrQyX9ZrDF2zDfY6DrvLOiqu/hS9szBkzhFwkIpRujLKbM4DZQAVFSaWuI0MHX8/MAyGHB+eK9ddOeah2WcZrnq8dZbG43teiqyFytTp1aBftZP10rSb5zIu8a/Ot3zEGpRsEkuY7SzdGkVL+vtWoM+/HLrWL3ILnGSeBPK3KrDpLdC923JL/3j29NADVtJMUGxZPzWxQoPAcqDvy0YZVw07TsjmDT1mRF1PcD3w/AFNCI+XsCFHEwfIfdBexlQrpkLceP4KwbpmNH59dxoZxEs2ZbSsrD6Da1ZgfPozCldEHXRun8F71PQL3wDJjlIISFKvpmQ48NiqbtBsprNJ6qqPp+IBcVJ9SM5RtIxu9DJMD46nsN1DBZFnZPEYI++hSytkLHm1mqJ5L4uMWIH4="
+    },
+    "onchainSealed": {
+      "v": 1,
+      "iv": "dWKamvWtW5TY/Bar",
+      "ct": "ggF1ZKsjPxk1s5QPP6TvGmSdJIpe3KcAErQmR7IgTSEkcf5DtlgjI6BmJwtpI2h2hI8yUfUlxY/EgXlY89Ceeaq/ocvZHzlPSOFpst7TgYqM0FEGnkrADwKDgAa8m2fFKYSUSd62F4BCoPZQKWjALNoqKO0vPkGdyKmrQnySrZQGqIZbicxiiPFgA5b8qeeOHhMB6kWkzEZLZ6hSyO/2Iaq5DhOdBSstEnlSlc1Xnz5Hdb5Pgk4K2I39eDnBCfpXwuCArGF/J4x09G0VMWQ8nKt8AYBn30mBymtsSVp/EgvrlD/uaQZxYDaO7bbMcA4T/HBHSNMkWPMXONYBmLSHmXTcVWpJtrlSMcS3epIiCapBsTSjZYNWzm/CczcI5TyO5Zy1BhrNwKjxh5/zOYg78yDmwng/03dd0GedHxIcsB2LiLVyHdkxNjq7Thy07nNmMHvAOXVdyftGdxbOkLD8K8ngJsPPS5PyaSBmUvPaNb5ESRozBP5ML+nm1CyXtLOGyzODvWdfavh4HrfqDo6Idde0sYWacG8TEk9oF4ZvBToQxEO6ek/yQq0vtBrtwLdYudukY/RCEMsyBvr6aGLH7Tta/vBrzsaheGd+P0Haxxljh114q2MMZ6pLRWpCHwXofTa1qOaSaNOxY84TQywLiCwf5nJ24hxUVr3FlGacUoF1M2w0C45bY/GiNjAefDkuyD3OopaQlWYeYDLa/Ms3zEyWsily9CiaYTbOUcdlLfVgirvQ4nPYVd81nHLTxblV0IBtzPyrhgp0qbke5137olTSpotBNz2MSMVJMtlC2NIlxujHKcl5tfLWuhG1hTfxRsdLQwI9awK6oZmWI6W7JqucSH3Whj5s8cK9TuzdVws5sNIai+KMBT8aYobmQxUN/0CI30iNRNgnN6uSnnDH6ISsmXx6L/RgrHcIy08EGKZwYjNjHtCJ6BvSjQmbvfzrjwqn/QWHCyfEs5JafezmOUX6/lhTlFqPb0YjpUm2NOs5cgxhP/9bs8HsMNlQDUuHWd0kcAqCoDAMhhOVCbk3dji7c/rJO2Hkxw8nGV/uofeYkFEG10rHqhhPna+g9JAOfT3N41cqoLsguNMvRS+gp8JM8J3k0ihDuTMAudCW0SqHF27/MM9DnBzhwiYM2HzqOjd6uy6qid5lDO4sbrvW2PUv615mWVxLLADWItFjW7asmPtVHC7C0l6mGxI3x1zvb4r0Dsxkcj4vclOd9Z8pObRSBo9njaTePKHhyOPaIlhuRoJV9qSDpOTYS8PS7cGhKx/w1b10yopdJxTKxZ0kfQ0i8JoOP3WivIp9DcvHqCkPGuvnzK0bLXPzd9H4u1LBCN3xOCsZHWBLJD8G2Z6z5Fscr3gBHJMRSK3jPkvoom4HmtN5rsEPNQPVTFZMS1L/UQKbWuSX0DMQEM2oAYIMV38SOxSo3Mrdi8MQjv48LL5aFCwrxvk+rMhta4X5aDRFamxgLmizavncJTDW/w0b7fT9vGouYTx3w3v9Vled87HyuverDfuKn87A5537mHk3RGf5jCv8QJMOsO0uSb0L0snyq8yOmtt37tEOP2oKZ4r7RfkYcjzBn74eiqU8NmgWibIlK2e8wg=="
+    },
+    "style": {
+      "onchain": true
     }
   }
 ]
