@@ -46,6 +46,13 @@ node scripts/analyze.mjs --tf 1d --history candles --derivatives none
 ```
 Oppure con le variabili d'ambiente `BTC_TA_CANDLES`, `BTC_TA_HISTORY`, `BTC_TA_DERIVATIVES`, `BTC_TA_SENTIMENT`. Per aggiungere una fonte vedi `references/data-providers.md`.
 
+## Nodo Bitcoin locale (opzionale)
+Se hai un nodo Bitcoin Core sulla stessa macchina puoi aggiungere il contesto on-chain e un controllo indipendente delle candele:
+```bash
+BTC_NODE_DATADIR=/percorso/datadir node scripts/analyze.mjs --tf 1d --onchain node
+```
+Fee, hashrate e prezzo di riferimento arrivano dall'API del backend mempool locale (`BTC_MEMPOOL_API`, predefinita `http://127.0.0.1:8999/api/v1`). Il ruolo è spento per default: senza nodo la skill funziona come prima. Dettagli, variabili e limiti in `references/data-providers.md`.
+
 ## Licenze e fonti
 - Licenza della skill: `LICENSE.txt`.
 - Componenti e dati di terze parti: `THIRD_PARTY_NOTICES.md`.

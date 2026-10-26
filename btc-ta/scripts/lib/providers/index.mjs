@@ -3,12 +3,14 @@
 //   --history     / BTC_TA_HISTORY      long daily history for cycle metrics ("candles" = reuse the candle provider)
 //   --derivatives / BTC_TA_DERIVATIVES  funding / open interest ("none" to disable)
 //   --sentiment   / BTC_TA_SENTIMENT    Fear & Greed ("none" to disable)
+//   --onchain     / BTC_TA_ONCHAIN      contesto on-chain dal nodo Bitcoin locale ("none" to disable, default)
 // To add a source, create a module next to this one that exports objects with the contract in
 // references/data-providers.md and register them below.
 import * as binance from './binance.mjs';
 import * as bitstamp from './bitstamp.mjs';
 import * as alternative from './alternative.mjs';
 import * as onchain from './onchain.mjs';
+import * as node from './node.mjs';
 
 const byId = list => Object.fromEntries(list.map(p => [p.id, p]));
 
@@ -17,9 +19,10 @@ export const REGISTRY = {
   history: byId([bitstamp.history, onchain.history]),
   derivatives: byId([binance.derivatives]),
   sentiment: byId([alternative.sentiment]),
+  onchain: byId([node.onchain]),
 };
 
-export const DEFAULTS = { candles: 'binance', history: 'bitstamp', derivatives: 'binance', sentiment: 'alternative' };
+export const DEFAULTS = { candles: 'binance', history: 'bitstamp', derivatives: 'binance', sentiment: 'alternative', onchain: 'none' };
 
 // Daily history built from the candle provider itself (shorter, but no extra data source).
 function historyFromCandles(p) {
@@ -43,7 +46,7 @@ export function resolveSources(choice = {}) {
   };
   const candles = get('candles');
   const history = pick('history') === 'candles' ? historyFromCandles(candles) : get('history');
-  return { candles, history, derivatives: get('derivatives'), sentiment: get('sentiment') };
+  return { candles, history, derivatives: get('derivatives'), sentiment: get('sentiment'), onchain: get('onchain') };
 }
 
 export function listSources() {

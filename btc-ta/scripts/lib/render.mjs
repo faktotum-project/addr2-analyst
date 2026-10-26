@@ -37,7 +37,7 @@ function shell({ title, head, body, script, lib }) {
 
 // Human-readable list of the data sources actually used (attribution is also a licence condition for some).
 function sourcesLine(src, candleInfo) {
-  const roles = [['candles', `candele ${candleInfo}`], ['derivatives', 'funding, OI'], ['sentiment', 'Fear & Greed'], ['history', 'storico giornaliero per le metriche di ciclo']];
+  const roles = [['candles', `candele ${candleInfo}`], ['derivatives', 'funding, OI'], ['sentiment', 'Fear & Greed'], ['onchain', 'contesto on-chain (nodo locale)'], ['history', 'storico giornaliero per le metriche di ciclo']];
   return roles.filter(([k]) => src[k]).map(([k, what]) => `${src[k].name} (${what})`).join(', ');
 }
 
@@ -120,9 +120,17 @@ export async function renderChart({ candles: c, ind, st, vp, summary, tf }) {
   ${s.derivatives ? tile('Funding 8h', fmt(s.derivatives.fundingRate * 100, 4) + '%', s.derivatives.fundingRate >= 0 ? 'bullish' : 'bearish') : ''}
   ${s.derivatives ? tile('Open interest', fmt(s.derivatives.openInterestBtc, 0) + ' BTC') : ''}
   ${s.cycle ? tile('Mayer multiple', fmt(s.cycle.mayerMultiple, 2)) : ''}
+  ${s.onchain?.chain ? tile('Altezza blocco', fmt(s.onchain.chain.blocks, 0)) : ''}
+  ${s.onchain?.fees ? tile('Fee veloce', fmt(s.onchain.fees.fastestSatVb, 0) + ' sat/vB') : ''}
+  ${s.onchain?.mempool ? tile('Mempool', fmt(s.onchain.mempool.count, 0) + ' tx') : ''}
+  ${s.onchain?.mining ? tile('Hashrate', fmt(s.onchain.mining.hashrateEhs, 0) + ' EH/s') : ''}
 </div>`;
 
   const T = (k, color, text, on = true) => `<label><input type="checkbox" data-layer="${k}" ${on ? 'checked' : ''}><i class="sw" style="background:${color}"></i>${text}</label>`;
+  const anomalyCount = s.audit ? (s.audit.ohlcErrors || 0) + (s.audit.timelineErrors || 0) + (s.audit.gridErrors || 0) + (s.audit.gaps || 0) : 0;
+  const onchainNote = s.onchain
+    ? `Contesto on-chain dal nodo locale (altezza ${s.onchain.chain?.blocks ?? 'n/d'}, ultimo blocco ${s.onchain.chain?.timeIso ?? 'n/d'}): dati verificati in locale, non sono un segnale di prezzo.${anomalyCount ? ` Audit delle candele: ${anomalyCount} anomalie (vedi summary.json).` : ''}`
+    : '';
   const body = `<div class="toggles">
   ${T('ema', 'linear-gradient(90deg,#58a6ff,#e3b341,#bc8cff)', 'EMA 20/50/200')}${T('bb', '#8b949e', 'Bollinger 20,2')}${T('vwap', '#f0883e', 'VWAP ancorato')}
   ${T('sr', '#26a69a', 'Supporti/Resistenze')}${T('fib', '#e3b341', 'Fibonacci')}${T('tl', '#e6edf3', 'Trendline')}${T('div', '#bc8cff', 'Divergenze RSI')}${T('vp', 'linear-gradient(90deg,#58a6ff,#bc8cff)', 'Volume profile (swing · recente)')}
@@ -130,7 +138,7 @@ export async function renderChart({ candles: c, ind, st, vp, summary, tf }) {
 <div class="chartbox" style="height:1220px"><div id="chart" style="position:absolute;inset:0"></div><canvas id="vp"></canvas><div id="legend"></div></div>
 <footer>Fonti: ${sourcesLine(s.meta.sources, `${tf}, ${c.length} barre`)}.
 Volume profile in USDT: blu = dallo swing (stessa ancora di Fib/VWAP), viola = finestra recente. Supporti/resistenze = cluster di swing pivot; Fibonacci sullo swing dominante delle ultime ${st.fib.lookback} barre; VWAP ancorato al minimo/massimo di quello swing.
-Generato automaticamente — non è consulenza finanziaria.</footer>`;
+${onchainNote ? onchainNote + '\n' : ''}Generato automaticamente — non è consulenza finanziaria.</footer>`;
 
   const script = `const D = ${embed(data)};
 ${CLIENT_COMMON}

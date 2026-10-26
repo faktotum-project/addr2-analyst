@@ -39,20 +39,22 @@ export async function fetchAll({ tf, bars, cacheDir, sources: choice, needHistor
   if (!TIMEFRAMES.includes(tf)) throw new Error(`Timeframe non supportato: ${tf} (usa ${TIMEFRAMES.join(', ')})`);
   const src = resolveSources(choice);
   const warnings = [];
-  const [candles, longDaily, derivatives, fearGreed] = await Promise.all([
+  const [candles, longDaily, derivatives, fearGreed, onchain] = await Promise.all([
     cached(cacheDir, `candles_${src.candles.id}_${tf}_${bars}`, () => src.candles.fetchCandles(tf, bars)),
     needHistory && src.history ? optional(src.history.name, () => cached(cacheDir, `history_${src.history.id}`, () => src.history.fetchDaily()), warnings) : null,
     src.derivatives ? optional(src.derivatives.name, () => cached(cacheDir, `derivatives_${src.derivatives.id}`, () => src.derivatives.fetchDerivatives()), warnings) : null,
     src.sentiment ? optional(src.sentiment.name, () => cached(cacheDir, `sentiment_${src.sentiment.id}`, () => src.sentiment.fetchSentiment()), warnings) : null,
+    src.onchain ? optional(src.onchain.name, () => cached(cacheDir, `onchain_${src.onchain.id}`, () => src.onchain.fetchOnchain()), warnings) : null,
   ]);
   if (candles.length < 60) throw new Error(`Troppe poche barre ricevute (${candles.length})`);
   return {
-    candles, longDaily, derivatives, fearGreed, warnings,
+    candles, longDaily, derivatives, fearGreed, onchain, warnings,
     sources: {
       candles: { ...describe(src.candles), pair: src.candles.pair },
       history: longDaily ? describe(src.history) : null,
       derivatives: derivatives ? describe(src.derivatives) : null,
       sentiment: fearGreed ? describe(src.sentiment) : null,
+      onchain: onchain ? describe(src.onchain) : null,
     },
   };
 }

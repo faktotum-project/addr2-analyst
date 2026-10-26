@@ -42,6 +42,9 @@ Evidenzia le confluenze, cioè i livelli entro circa 0,5 ATR da un altro livello
 ### Derivati e sentiment
 Scrivi 2–3 frasi: funding (valore attuale e media 7 giorni), combinazione tra variazione dell'OI e prezzo, Fear & Greed attuale rispetto a 7 e 30 giorni fa, con accanto "fonte: alternative.me".
 
+### Contesto on-chain (solo se `summary.onchain` è presente)
+Due o tre frasi con altezza del blocco, fee veloce in sat/vB, transazioni in mempool e hashrate in EH/s. Se `summary.audit` segnala anomalie (`ohlcErrors`, `timelineErrors`, `gridErrors`, `gaps`, oppure `priceRefDiffPct` sopra la tolleranza), riportale in una riga. I dati del nodo sono contesto e non un segnale di prezzo.
+
 ### Contesto di ciclo
 Scrivi 2–3 frasi su Mayer multiple, rapporto prezzo/200W MA, banda power law, Pi Cycle ratio e giorni dall'halving. Specifica che si tratta di contesto e non di timing.
 

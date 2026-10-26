@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // BTC technical analysis: fetch → indicators → structure → scores → summary.json + chart.html/cycle.html (+ PNG).
 // Usage: node analyze.mjs [--tf 1d] [--bars 500] [--out ./btc-ta-output] [--no-png] [--no-cycle]
-//        [--candles id] [--history id|candles] [--derivatives id|none] [--sentiment id|none] [--list-sources]
+//        [--candles id] [--history id|candles] [--derivatives id|none] [--sentiment id|none] [--onchain id|none] [--list-sources]
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fetchAll, TIMEFRAMES, barEndMs } from './lib/data.mjs';
 import { listSources } from './lib/providers/index.mjs';
+import { auditCandles } from './lib/providers/node.mjs';
 import { computeAll, anchoredVwap, volumeProfile } from './lib/indicators.mjs';
 import { pivots, supportResistance, fibonacci, trendlines, rsiDivergences, candlePatterns } from './lib/structure.mjs';
 import { computeCycle } from './lib/cycle.mjs';
@@ -19,7 +20,7 @@ const { values: args, positionals } = parseArgs({
     tf: { type: 'string' }, bars: { type: 'string' }, out: { type: 'string', default: './btc-ta-output' },
     'no-png': { type: 'boolean', default: false }, 'no-cycle': { type: 'boolean', default: false },
     'closed-only': { type: 'boolean', default: false },
-    candles: { type: 'string' }, history: { type: 'string' }, derivatives: { type: 'string' }, sentiment: { type: 'string' },
+    candles: { type: 'string' }, history: { type: 'string' }, derivatives: { type: 'string' }, sentiment: { type: 'string' }, onchain: { type: 'string' },
     'list-sources': { type: 'boolean', default: false },
   },
 });
@@ -36,14 +37,22 @@ const iso = t => new Date(t * 1000).toISOString().replace('T', ' ').slice(0, 16)
 
 const outRoot = resolve(args.out);
 const cacheDir = join(outRoot, 'cache');
-const sourceChoice = { candles: args.candles, history: args.history, derivatives: args.derivatives, sentiment: args.sentiment };
+const sourceChoice = { candles: args.candles, history: args.history, derivatives: args.derivatives, sentiment: args.sentiment, onchain: args.onchain };
 let data;
 try {
   data = await fetchAll({ tf, bars, cacheDir, sources: sourceChoice, needHistory: !args['no-cycle'] });
 } catch (err) { console.error(`Errore nel caricamento dei dati: ${err.message}`); process.exit(1); }
-const { candles: fetchedCandles, longDaily, derivatives, fearGreed, warnings, sources } = data;
+const { candles: fetchedCandles, longDaily, derivatives, fearGreed, onchain: nodeMetrics, warnings, sources } = data;
 const c = args['closed-only'] ? fetchedCandles.filter(bar => barEndMs(bar.time, tf) <= Date.now()) : fetchedCandles;
 if (c.length < 60) { console.error(`Troppe poche barre chiuse (${c.length})`); process.exit(1); }
+
+// Controlli di coerenza sulle candele: il nodo locale fa da testimone indipendente. Non altera nulla,
+// produce solo warning (e il blocco `audit` nel summary).
+let audit = null;
+if (nodeMetrics) {
+  audit = auditCandles(c, tf, nodeMetrics, { tolerancePct: Number(process.env.BTC_TA_AUDIT_TOLERANCE_PCT) || 1 });
+  warnings.push(...audit.warnings);
+}
 
 // ---- compute ----
 const ind = computeAll(c);
@@ -212,6 +221,15 @@ const summary = {
   cycle: cycle && { ...cycle.summary, asOf: iso(cycle.summary.asOf), sma200d: r(cycle.summary.sma200d, 0), wma200: r(cycle.summary.wma200, 0),
     piCycle: { ...cycle.summary.piCycle, sma111: r(cycle.summary.piCycle.sma111, 0), sma350x2: r(cycle.summary.piCycle.sma350x2, 0), lastCross: cycle.summary.piCycle.lastCross && { ...cycle.summary.piCycle.lastCross, time: iso(cycle.summary.piCycle.lastCross.time) } },
     powerLaw: { ...cycle.summary.powerLaw, fairValue: r(cycle.summary.powerLaw.fairValue, 0), bands: cycle.summary.powerLaw.bands.map(b => ({ name: b.name, price: r(b.price, 0) })) } },
+  ...(nodeMetrics ? {
+    onchain: nodeMetrics,
+    audit: {
+      nodeHeight: nodeMetrics.chain.blocks, nodeHeaders: nodeMetrics.chain.headers, nodeTime: nodeMetrics.chain.timeIso,
+      bars: audit.bars, gaps: audit.gaps, maxGapBars: audit.maxGapBars,
+      ohlcErrors: audit.ohlcErrors, timelineErrors: audit.timelineErrors, gridErrors: audit.gridErrors,
+      lastBarEndIso: audit.lastBarEndIso, lastBarAfterNode: audit.lastBarAfterNode, priceRefDiffPct: audit.priceRefDiffPct,
+    },
+  } : {}),
   scores,
   overall,
 };
