@@ -1,4 +1,5 @@
 # Pubblica le analisi OnlySats a candela chiusa: 1W ogni lunedì, 1M il primo del mese.
+# Quando il PC del nodo pubblica dati on-chain (sync-onchain.mjs), aggiunge la sezione on-chain alla lettura Pro.
 # Se un report fallisce il job fallisce (GitHub avvisa via email) e non viene pubblicato nulla.
 name: OnlySats update
 
@@ -6,6 +7,9 @@ on:
   schedule:
     - cron: '20 0 * * 1'   # lunedì 00:20 UTC, dopo la chiusura della candela settimanale
     - cron: '20 0 1 * *'   # giorno 1 alle 00:20 UTC, dopo la chiusura della candela mensile
+  push:
+    branches: [main]
+    paths: ['onlysats-analysis/content/onchain/**']
   workflow_dispatch:
     inputs:
       tf:
@@ -32,6 +36,8 @@ jobs:
       BTC_TA_HISTORY: candles
       BTC_TA_DERIVATIVES: none
       BTC_TA_SENTIMENT: none
+      # Cifra la lettura Pro (repository e sito sono pubblici); stessa chiave configurata su Vercel.
+      ONLYSATS_PRO_KEY: ${{ secrets.ONLYSATS_PRO_KEY }}
       # Telegram: il token è un secret del repository; senza token l'invio viene saltato.
       ONLYSATS_SITE_URL: https://addr2-analyst.vercel.app
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -61,10 +67,18 @@ jobs:
           fi
 
       - name: Verifica il generatore degli articoli
-        run: node onlysats-analysis/author.test.mjs
+        run: |
+          node onlysats-analysis/author.test.mjs
+          node onlysats-analysis/onchain.test.mjs
+          node onlysats-analysis/pro.test.mjs
 
       - name: Genera le analisi
+        if: github.event_name != 'push'
         run: node onlysats-analysis/update.mjs --run --tf "${{ steps.tf.outputs.tf }}"
+
+      - name: Aggiungi i dati on-chain
+        if: github.event_name == 'push'
+        run: node onlysats-analysis/update.mjs --attach-onchain
 
       - name: Pubblica nel repository
         run: |
@@ -73,7 +87,11 @@ jobs:
             echo "Nessuna nuova candela chiusa: niente da pubblicare."
             exit 0
           fi
-          git commit -m "OnlySats: nuove analisi ${{ steps.tf.outputs.tf }} ($(date -u +%Y-%m-%d))"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            git commit -m "OnlySats: sezione on-chain nella lettura Pro ($(date -u +%Y-%m-%d))"
+          else
+            git commit -m "OnlySats: nuove analisi ${{ steps.tf.outputs.tf }} ($(date -u +%Y-%m-%d))"
+          fi
           git pull --rebase origin main
           git push origin HEAD:main
 
