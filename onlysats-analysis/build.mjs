@@ -1,6 +1,7 @@
 import { readFile, writeFile, rename, mkdir, copyFile } from 'node:fs/promises';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isEnvelope } from './lib/seal.mjs';
 
 const siteDir = dirname(fileURLToPath(import.meta.url));
 const sourceFile = process.argv[2] ? resolve(process.argv[2]) : join(siteDir, 'content/articles.json');
@@ -15,11 +16,13 @@ for (const entry of source) {
     throw new Error(`ID articolo non valido o duplicato: ${entry.id}`);
   }
   seen.add(entry.id);
-  for (const mode of ['beginner', 'pro']) {
-    if (!entry[mode]?.intro || !entry[mode]?.sections?.length) {
-      throw new Error(`Manca il testo ${mode} per ${entry.id}`);
-    }
+  if (!entry.beginner?.intro || !entry.beginner?.sections?.length) {
+    throw new Error(`Manca il testo beginner per ${entry.id}`);
   }
+  // The repository and the site are public: the Pro reading may only be published sealed.
+  if (entry.pro) throw new Error(`Lettura Pro in chiaro per ${entry.id}: cifrala con update.mjs prima di pubblicare.`);
+  if (!isEnvelope(entry.proSealed)) throw new Error(`Manca la lettura Pro cifrata per ${entry.id}`);
+  if (entry.onchainSealed && !isEnvelope(entry.onchainSealed)) throw new Error(`Sezione on-chain cifrata non valida per ${entry.id}`);
 
   const summary = JSON.parse(await readFile(resolve(siteDir, entry.summary), 'utf8'));
   const allCandles = JSON.parse(await readFile(resolve(siteDir, entry.candles), 'utf8'));
@@ -81,7 +84,8 @@ for (const entry of source) {
     cycleChart: cycleChart ? `assets/${cycleChart}` : null,
     candles,
     beginner: entry.beginner,
-    pro: entry.pro
+    proSealed: entry.proSealed,
+    onchainSealed: entry.onchainSealed ?? null
   });
 }
 

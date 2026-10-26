@@ -5,3 +5,4 @@ onlysats-analysis/content/articles.pending.json
 onlysats-analysis/data.js.tmp
 onlysats-analysis/outbox/*.json.tmp
 onlysats-analysis-retired/
+onlysats-analysis/content/articles.json.tmp

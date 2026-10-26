@@ -1,26 +1,32 @@
 #!/usr/bin/env node
 // Import a completed btc-ta report, or run fresh analyses and publish new closed bars to the static blog.
+// The Pro reading is sealed with the Pro key before it is written (lib/seal.mjs); the on-chain section is
+// added to the Pro reading as soon as content/onchain/<id>.json exists (exported by sync-onchain.mjs).
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { parseArgs } from 'node:util';
 import { readFile, writeFile, rename, mkdir, copyFile, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeArticle, miniSummary } from './author.mjs';
+import { makeArticle, makeOnchainSection, miniSummary } from './author.mjs';
 import { loadNews } from './lib/news.mjs';
+import { loadMasterKey, seal } from './lib/seal.mjs';
+import { parsePeriodId, periodId, previousPeriodStart } from './lib/onchain.mjs';
 
 const exec = promisify(execFile);
 const siteDir = dirname(fileURLToPath(import.meta.url));
 const projectDir = resolve(siteDir, '..');
 const contentFile = join(siteDir, 'content/articles.json');
+const onchainDir = join(siteDir, 'content/onchain');
 const { values: args } = parseArgs({ options: {
   import: { type: 'string' },
   run: { type: 'boolean', default: false },
+  'attach-onchain': { type: 'boolean', default: false },
   tf: { type: 'string', default: '1w,1mo' },
   'dry-run': { type: 'boolean', default: false }
 } });
-if (Boolean(args.import) === Boolean(args.run)) {
-  throw new Error('Usa --import <cartella-report> oppure --run [--tf 1w,1mo].');
+if ([args.import, args.run, args['attach-onchain']].filter(Boolean).length !== 1) {
+  throw new Error('Usa --import <cartella-report>, --run [--tf 1w,1mo] oppure --attach-onchain.');
 }
 
 async function analyze(tf) {
@@ -31,7 +37,7 @@ async function analyze(tf) {
   return JSON.parse(stdout).outDir;
 }
 
-const reportDirs = args.import
+const reportDirs = args['attach-onchain'] ? [] : args.import
   ? [resolve(args.import)]
   : await (async () => {
       const timeframes = args.tf.split(',').map(value => value.trim()).filter(Boolean);
@@ -74,11 +80,48 @@ for (const reportDir of reportDirs) {
   ids.add(id);
 }
 
+const readJson = async file => JSON.parse(await readFile(file, 'utf8').catch(() => 'null'));
+const additionSummaries = new Map(additions.map(item => [item.id, item.summary]));
+const summaryOf = async entry => additionSummaries.get(entry.id) ?? readJson(resolve(siteDir, entry.summary));
+
+// On-chain sections for the articles that have period data and do not carry one yet.
+async function onchainSections(entries) {
+  const sections = new Map();
+  for (const entry of entries) {
+    const period = parsePeriodId(entry.id);
+    if (!period || entry.onchainSealed) continue;
+    const record = await readJson(join(onchainDir, `${entry.id}.json`));
+    if (!record) continue;
+    const previous = await readJson(join(onchainDir, `${periodId(period.tf, previousPeriodStart(period.tf, period.start))}.json`));
+    sections.set(entry.id, makeOnchainSection(await summaryOf(entry), record, previous, entry.id));
+  }
+  return sections;
+}
+
+const candidate = [...additions.map(item => item.article), ...existing];
+const onchain = await onchainSections(candidate);
+const plainPro = candidate.filter(entry => entry.pro);
+
 if (args['dry-run']) {
-  console.log(JSON.stringify({ newArticles: additions.map(item => ({ id: item.id, title: item.article.title, telegram: miniSummary(item.summary, item.article) })) }, null, 2));
+  console.log(JSON.stringify({
+    newArticles: additions.map(item => ({ id: item.id, title: item.article.title, telegram: miniSummary(item.summary, item.article) })),
+    onchain: [...onchain].map(([id, item]) => ({ id, title: item.section.title, body: item.section.body })),
+    toSeal: plainPro.map(entry => entry.id)
+  }, null, 2));
   process.exit(0);
 }
-if (!additions.length) { console.log('Nessuna nuova candela chiusa da pubblicare.'); process.exit(0); }
+if (!additions.length && !onchain.size && !plainPro.length) { console.log('Nessuna nuova candela chiusa né dati on-chain da pubblicare.'); process.exit(0); }
+
+const master = loadMasterKey();
+for (const entry of plainPro) {
+  entry.proSealed = seal(master, entry.id, 'pro', entry.pro);
+  delete entry.pro;
+}
+for (const [id, item] of onchain) {
+  const entry = candidate.find(article => article.id === id);
+  entry.onchainSealed = seal(master, id, 'onchain', item);
+  entry.style = { ...entry.style, onchain: true };
+}
 
 for (const item of additions) {
   const reportTarget = join(siteDir, 'content/reports', item.id);
@@ -89,7 +132,6 @@ for (const item of additions) {
   if (item.cycle) await copyFile(join(item.reportDir, 'cycle.html'), join(siteDir, item.paths.cycleChart));
 }
 
-const candidate = [...additions.map(item => item.article), ...existing];
 const dated = await Promise.all(candidate.map(async entry => ({
   entry,
   meta: JSON.parse(await readFile(resolve(siteDir, entry.summary), 'utf8')).meta
@@ -121,4 +163,6 @@ for (const item of additions) {
     text: miniSummary(item.summary, item.article)
   }, null, 2) + '\n');
 }
-console.log(`Sito aggiornato: ${additions.map(item => item.id).join(', ')}. Mini riassunti pronti in outbox/.`);
+if (additions.length) console.log(`Nuove analisi: ${additions.map(item => item.id).join(', ')}. Mini riassunti pronti in outbox/.`);
+if (onchain.size) console.log(`Sezione on-chain aggiunta: ${[...onchain.keys()].join(', ')}.`);
+if (plainPro.length) console.log(`Lettura Pro cifrata: ${plainPro.map(entry => entry.id).join(', ')}.`);
