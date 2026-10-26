@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "id": "btc-1mo-2026-08-01",
+  "timeframe": "1mo",
+  "period": {
+    "start": "2026-08-01T00:00:00.000Z",
+    "end": "2026-09-01T00:00:00.000Z",
+    "rule": "median time past"
+  },
+  "blocks": {
+    "first": 960487,
+    "last": 964962,
+    "count": 4476,
+    "lastHash": "0000000000000000000036d3fbe70c06a36cb67816e4b636c2ea88bd7e8fc131",
+    "expected": 4464,
+    "avgIntervalMin": 9.97
+  },
+  "mining": {
+    "hashrateEhs": 908,
+    "difficultyStart": 126231507121868,
+    "difficultyEnd": 125807076547198,
+    "difficultyChangePct": -0.34,
+    "retargets": 2
+  },
+  "activity": {
+    "txs": 20841629,
+    "txsPerBlock": 4656,
+    "segwitTxPct": 88.5,
+    "avgBlockWeightPct": 98.2,
+    "utxoNetChange": -397907
+  },
+  "fees": {
+    "totalBtc": 98.4064,
+    "perBlockBtc": 0.02199,
+    "medianFeerateSatVb": 1,
+    "p90FeerateSatVb": 3,
+    "shareOfRevenuePct": 0.7
+  },
+  "issuance": {
+    "subsidyBtc": 13987.5,
+    "minerRevenueBtc": 14085.9064,
+    "supplyEndBtc": 20078009.38,
+    "maxSupplyPct": 95.61,
+    "annualizedInflationPct": 0.82
+  },
+  "source": {
+    "name": "Nodo Bitcoin Core di OnlySats",
+    "node": "/Satoshi:31.1.0/",
+    "tipHeight": 973285,
+    "generatedAt": "2026-10-26T20:30:26.862Z"
+  }
+}
