@@ -10,6 +10,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
   <script src="data.js" defer></script>
+  <script src="assets/vendor/qrcode-generator-1.4.4.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -36,9 +37,10 @@
           <span class="reading-card-label">SCEGLI COME LEGGERE</span>
           <div class="mode-switch" role="group" aria-label="Livello di analisi">
             <button type="button" class="mode-button" data-mode="beginner" aria-pressed="true">Principiante</button>
-            <button type="button" class="mode-button" data-mode="pro" aria-pressed="false">Pro</button>
+            <button type="button" class="mode-button" data-mode="pro" aria-pressed="false">Pro <span aria-hidden="true">⚡</span></button>
           </div>
           <p id="mode-description">Parole semplici, termini spiegati e contesto per iniziare.</p>
+          <p class="pro-status" id="pro-status"></p>
         </div>
       </section>
 
@@ -72,6 +74,11 @@
         <aside class="context-panel" aria-label="Dati e fonti">
           <span class="section-index">NEL REPORT</span>
           <dl class="indicator-list" id="indicator-list"></dl>
+          <div class="onchain-panel" id="onchain-panel" hidden>
+            <p class="source-title">On-chain del periodo</p>
+            <dl class="indicator-list" id="onchain-list"></dl>
+            <p class="source-caveat" id="onchain-source"></p>
+          </div>
           <div class="context-divider"></div>
           <p class="source-title">Fonti dei dati</p>
           <ul class="source-list" id="source-list"></ul>
