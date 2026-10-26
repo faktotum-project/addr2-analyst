@@ -264,6 +264,69 @@ export function makeArticle(summary, paths, options = {}) {
   return article;
 }
 
+// Pro-only section from the on-chain aggregates of the candle's period (content/onchain/<id>.json).
+// `previous` is the record of the period before, when available, for the period-on-period changes.
+export function makeOnchainSection(summary, record, previous, id) {
+  const tf = summary.meta.timeframe;
+  const p = periods[tf];
+  if (record.id !== id || record.timeframe !== tf || Date.parse(record.period.start) !== summary.meta.asOf * 1000) {
+    throw new Error(`Dati on-chain non relativi alla candela di ${id}`);
+  }
+  if (previous && (previous.timeframe !== tf || previous.period.end !== record.period.start)) {
+    throw new Error(`Periodo on-chain precedente non contiguo per ${id}`);
+  }
+  const f = createFacts();
+  for (const constant of [21, 90]) f.int(constant);
+  const rng = seeded(hash(`${id}:onchain`));
+  const pick = list => list[Math.floor(rng() * list.length)];
+  const { blocks, mining, activity, fees, issuance } = record;
+  const change = (now, before) => (now / before - 1) * 100;
+  const hashChange = previous ? change(mining.hashrateEhs, previous.mining.hashrateEhs) : null;
+  const txChange = previous ? change(activity.txsPerBlock, previous.activity.txsPerBlock) : null;
+  const versus = value => value == null ? '' : ` (${f.pct(value)} rispetto ${p.toPrev})`;
+
+  const difficulty = mining.retargets
+    ? `difficoltà ${f.pct(mining.difficultyChangePct)} con ${mining.retargets === 1 ? 'un aggiustamento' : `${f.int(mining.retargets)} aggiustamenti`}`
+    : 'difficoltà invariata, nessun aggiustamento nel periodo';
+  const network = `${pick(['Dal nostro nodo Bitcoin Core', 'Letti dal full node di OnlySats', 'Dati verificati dal nostro nodo'])}: ${p.in} sono stati minati ${f.int(blocks.count)} blocchi, dal ${f.int(blocks.first)} al ${f.int(blocks.last)}, contro i ${f.int(blocks.expected)} attesi (uno ogni ${f.n1(blocks.avgIntervalMin)} minuti). Hashrate medio ${f.flex(mining.hashrateEhs)} EH/s${versus(hashChange)}; ${difficulty}.`;
+
+  const pressure = fees.shareOfRevenuePct < 2
+    ? pick(['La sicurezza della rete è pagata quasi interamente dalla sovvenzione: lo spazio nei blocchi è poco conteso.', 'Spazio nei blocchi poco conteso: i ricavi dei miner dipendono quasi solo dalle nuove monete.'])
+    : fees.shareOfRevenuePct > 10
+      ? pick(['Una quota alta: la domanda di spazio nei blocchi pesa in modo visibile sui ricavi dei miner.', 'La competizione per entrare nei blocchi è sostenuta e si vede nei ricavi dei miner.'])
+      : 'La domanda di spazio nei blocchi è moderata.';
+  const utxo = activity.utxoNetChange >= 0
+    ? `il set UTXO è cresciuto di ${f.int(activity.utxoNetChange)} output`
+    : `il set UTXO si è ridotto di ${f.int(-activity.utxoNetChange)} output`;
+  const usage = `Commissioni totali ${f.n2(fees.totalBtc)} BTC (${f.abs(fees.shareOfRevenuePct)} dei ricavi dei miner, ${f.int(issuance.minerRevenueBtc)} BTC in tutto); fee rate mediano dei blocchi ${f.flex(fees.medianFeerateSatVb)} sat/vB, ${f.flex(fees.p90FeerateSatVb)} al ${f.int(90)}° percentile. ${pressure} Peso medio dei blocchi ${f.abs(activity.avgBlockWeightPct)} del massimo, ${f.int(activity.txs)} transazioni (${f.int(activity.txsPerBlock)} per blocco${txChange == null ? '' : `, ${f.pct(txChange)}`}); ${utxo}.`;
+
+  const scarcity = `${pick(['Emissione', 'Nuove monete'])} ${p.of}: ${f.flex(issuance.subsidyBtc)} BTC, inflazione annualizzata ${f.n2(issuance.annualizedInflationPct)}%. A fine periodo circolavano ${f.int(issuance.supplyEndBtc)} BTC (${f.n2(issuance.maxSupplyPct)}% del massimo di ${f.int(21)} milioni).`;
+
+  let divergence = '';
+  if (hashChange != null) {
+    const priceUp = summary.price.changePct >= 0;
+    const hashUp = hashChange >= 0;
+    divergence = ' ' + (priceUp === hashUp
+      ? (priceUp ? 'Prezzo e potenza di calcolo salgono insieme.' : 'Prezzo e potenza di calcolo calano insieme: una fase di pressione sui margini dei miner.')
+      : (hashUp ? 'Il prezzo scende mentre la potenza di calcolo cresce: i miner continuano a investire nella rete anche in una fase debole.' : 'Il prezzo sale ma la potenza di calcolo cala: da seguire la redditività dei miner.'));
+  }
+
+  const section = {
+    title: pick(['On-chain: il polso della rete', 'Cosa dice il nostro full node', 'La rete sotto il prezzo', 'Dati on-chain del periodo']),
+    body: `${network} ${usage} ${scarcity}${divergence} Dati descrittivi letti dalla blockchain, non segnali di prezzo.`
+  };
+  const metrics = [
+    ['Hashrate medio', `${f.flex(mining.hashrateEhs)} EH/s`],
+    ['Blocchi nel periodo', f.int(blocks.count)],
+    ['Fee rate mediano', `${f.flex(fees.medianFeerateSatVb)} sat/vB`],
+    ['Fee / ricavi miner', f.abs(fees.shareOfRevenuePct)],
+    ['Inflazione annua', `${f.n2(issuance.annualizedInflationPct)}%`]
+  ];
+  const unknown = verifyTokens(collectStrings({ section, metrics }), f.used);
+  if (unknown.length) throw new Error(`Numeri on-chain non registrati (${id}): ${unknown.join(', ')}`);
+  return { section, metrics, source: `${record.source.name} (${record.source.node})`, blocks: { first: blocks.first, last: blocks.last } };
+}
+
 export function miniSummary(summary, article) {
   const s = summary;
   const quote = s.meta.pair.endsWith('USDT') ? 'USDT' : 'USD';
