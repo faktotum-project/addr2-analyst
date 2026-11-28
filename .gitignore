@@ -5,3 +5,20 @@ onlysats-analysis/content/articles.pending.json
 onlysats-analysis/data.js.tmp
 onlysats-analysis/outbox/*.json.tmp
 onlysats-analysis-retired/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.tfvars
+.dev.vars
+credentials*.json
+service-account*.json
+.secrets/
+.claude/settings.local.json
