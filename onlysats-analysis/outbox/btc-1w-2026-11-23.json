@@ -1,6 +1,8 @@
 {
   "id": "btc-1w-2026-11-23",
-  "status": "pending",
+  "status": "sent",
   "createdAt": "2026-11-30T08:32:19.197Z",
-  "text": "OnlySats Analysis · BTC settimanale\nCandela chiusa 2026-11-23 00:00 UTC: 60.013 USDT (-2,1%). Segnali prevalentemente negativi; RSI 34,5. Supporto 59.605, resistenza 88.326.\nLettura completa: #btc-1w-2026-11-23\nAnalisi informativa, non è consulenza finanziaria."
+  "text": "OnlySats Analysis · BTC settimanale\nCandela chiusa 2026-11-23 00:00 UTC: 60.013 USDT (-2,1%). Segnali prevalentemente negativi; RSI 34,5. Supporto 59.605, resistenza 88.326.\nLettura completa: #btc-1w-2026-11-23\nAnalisi informativa, non è consulenza finanziaria.",
+  "sentAt": "2026-11-30T08:32:38.276Z",
+  "telegramMessageId": 519
 }
