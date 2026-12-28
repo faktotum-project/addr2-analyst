@@ -6,7 +6,9 @@
   const number = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 });
   const decimal = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const dateTime = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const shortDate = new Intl.DateTimeFormat('it-IT', { day: '2-digit', month: 'short', timeZone: 'UTC' });
+  const shortDate = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const monthYear = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const shortMonthYear = new Intl.DateTimeFormat('it-IT', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
   const base = document.body.dataset.base || '.';
   const pageArticleId = document.body.dataset.articleId || null;
@@ -39,6 +41,7 @@
   const modeButtons = [...document.querySelectorAll('.mode-button')];
   let hoverIndex = -1;
   let mode = 'beginner';
+  let modeShownInDetails = null;
   try { mode = localStorage.getItem('onlysats-reading-mode') === 'pro' ? 'pro' : 'beginner'; } catch {}
 
   const store = {
@@ -69,7 +72,35 @@
   const price = value => value == null ? '—' : number.format(value);
   const unit = article => article.pair.endsWith('USDT') ? 'USDT' : 'USD';
   const fullPrice = (article, value) => value == null ? 'non disponibile' : `${price(value)} ${unit(article)}`;
-  const tfLabel = timeframe => timeframe === '1mo' ? '1M' : timeframe.toUpperCase();
+  const formatChange = value => `${value > 0 ? '+' : ''}${decimal.format(value).replace('-', '−')}%`;
+  const capitalize = value => value.charAt(0).toUpperCase() + value.slice(1);
+  const analysedMonth = article => monthYear.format(new Date(marketTime(article)));
+  const candleMonth = candle => monthYear.format(new Date(candle[0] * 1000));
+  const chartPeriod = candles => `da ${candleMonth(candles[0])} a ${candleMonth(candles.at(-1))}`;
+  const splitParagraphs = body => String(body ?? '').split(/\n\s*\n/).map(paragraph => paragraph.trim()).filter(Boolean);
+  const isSafeUrl = url => typeof url === 'string' && /^https:\/\//.test(url);
+  const formatNewsDay = day => shortDate.format(new Date(`${day}T00:00:00Z`));
+
+  function distanceFromClose(article, level) {
+    if (level == null) return '';
+    const percent = (level / article.price - 1) * 100;
+    return `${decimal.format(Math.abs(percent))}% ${percent < 0 ? 'sotto' : 'sopra'} la chiusura`;
+  }
+
+  function describeDataMonth(article) {
+    const month = analysedMonth(article);
+    return article.lastBarClosed
+      ? `Dati di ${month}, a mese chiuso. Pubblicata il ${dateTime.format(new Date(article.generatedAt))}.`
+      : `Dati di ${month}, a mese ancora in corso: i valori possono cambiare.`;
+  }
+
+  function externalLink(url, label) {
+    const link = node('a', '', label);
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+  }
 
   const tokenExp = token => {
     try { return JSON.parse(atob(token.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))).exp || 0; } catch { return 0; }
@@ -192,7 +223,7 @@
 
   function renderPaywall(host) {
     const box = node('div', 'paywall');
-    box.append(node('span', 'paywall-kicker', 'ONLYSATS PRO'), node('h3', '', 'Lettura Pro con i dati on-chain del nostro full node'));
+    box.append(node('span', 'paywall-brand', 'OnlySats Pro'), node('h3', '', 'Lettura Pro con i dati on-chain del nostro full node'));
     box.append(node('p', '', 'Indicatori, livelli e scenari condizionali, più una sezione on-chain calcolata sui blocchi del periodo dal nostro nodo Bitcoin: hashrate, difficoltà, commissioni, uso dei blocchi ed emissione. Un pagamento Lightning sblocca tutte le analisi, anche quelle in archivio.'));
     if (pro.offer) {
       box.append(node('p', 'paywall-price', `${number.format(pro.offer.priceSats)} sats · ${pro.offer.days} giorni di accesso`));
@@ -262,213 +293,191 @@
     host.append(copy);
   }
 
+  function newsItem(item) {
+    const key = item.categoryKey || 'contesto';
+    const row = node('li', 'timeline-item');
+    row.dataset.category = key;
+    const time = node('time', '', formatNewsDay(item.date));
+    time.dateTime = item.date;
+    const body = node('div', 'timeline-body');
+    const heading = node('h3');
+    heading.append(externalLink(item.url, item.title));
+    body.append(heading);
+    const summary = item.summary || item.text;
+    if (summary) body.append(node('p', 'news-summary', summary));
+    const foot = node('p', 'news-foot');
+    foot.append(node('span', `news-badge news-badge--${key}`, item.category || 'Contesto'), node('span', '', `Fonte: ${item.source}`));
+    body.append(foot);
+    row.append(time, body);
+    return row;
+  }
+
   function renderNewsBlock(host, newsBlock) {
     if (!host) return;
     host.replaceChildren();
-    if (!newsBlock?.items?.length) return;
-    const valid = newsBlock.items.filter(item => /^https:\/\//.test(item.url));
-    if (!valid.length) return;
-    const view = newsBlock.view === 'timeline' ? 'timeline' : 'cards';
-    const section = node('section', `news-section news-section--${view}`);
+    const items = (newsBlock?.items ?? []).filter(item => isSafeUrl(item.url));
+    if (!items.length) return;
+    const section = node('section', 'news-section');
     section.setAttribute('aria-labelledby', 'news-title');
-
-    const head = node('div', 'section-heading');
-    const left = node('div');
-    left.append(
-      node('span', 'section-index', `03 / ${current.uiCopy?.newsKicker || 'RASSEGNA'}`),
-      Object.assign(node('h2', '', newsBlock.title || current.uiCopy?.newsTitle || 'Notizie del periodo'), { id: 'news-title' })
-    );
-    head.append(left, node('span', 'news-view-tag', view === 'timeline' ? 'TIMELINE MENSILE' : 'PER CATEGORIA'));
-    section.append(head);
+    const heading = node('h2', '', newsBlock.title || current.uiCopy?.newsTitle || 'Le notizie del mese');
+    heading.id = 'news-title';
+    section.append(heading);
     if (newsBlock.intro) section.append(node('p', 'news-intro', newsBlock.intro));
-
-    if (view === 'timeline') {
-      const list = node('ol', 'news-timeline');
-      for (const item of valid) {
-        const key = item.categoryKey || 'contesto';
-        const li = node('li', 'timeline-item');
-        li.dataset.category = key;
-        const stamp = node('div', 'timeline-stamp');
-        const time = node('time', '', shortDate.format(new Date(`${item.date}T00:00:00Z`)));
-        time.dateTime = item.date;
-        stamp.append(time);
-        if (item.window) stamp.append(node('span', 'timeline-window', `digest ${item.window}`));
-        const card = node('div', 'timeline-card');
-        card.append(node('span', `news-badge news-badge--${key}`, item.category || 'Contesto'));
-        const h4 = node('h4');
-        const link = node('a', '', item.title);
-        link.href = item.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-        h4.append(link);
-        card.append(h4);
-        const summary = item.summary || item.text;
-        if (summary) card.append(node('p', 'news-summary', summary));
-        const src = node('a', 'news-source-link', `Fonte: ${item.source} `);
-        src.href = item.url; src.target = '_blank'; src.rel = 'noopener noreferrer';
-        src.append(node('span', '', '↗'));
-        card.append(src);
-        li.append(stamp, card);
-        list.append(li);
-      }
-      section.append(list);
-    } else {
-      const board = node('div', 'news-board');
-      for (const item of valid) {
-        const key = item.categoryKey || 'contesto';
-        const card = node('article', 'news-card');
-        card.dataset.category = key;
-        const top = node('div', 'news-card-top');
-        top.append(node('span', `news-badge news-badge--${key}`, item.category || 'Contesto'));
-        const time = node('time', 'news-date', shortDate.format(new Date(`${item.date}T00:00:00Z`)));
-        time.dateTime = item.date;
-        top.append(time);
-        card.append(top);
-        const h4 = node('h4');
-        const link = node('a', '', item.title);
-        link.href = item.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-        h4.append(link);
-        card.append(h4);
-        const summary = item.summary || item.text;
-        if (summary) card.append(node('p', 'news-summary', summary));
-        const foot = node('div', 'news-card-foot');
-        const src = node('a', 'news-source-link', `${item.source} `);
-        src.href = item.url; src.target = '_blank'; src.rel = 'noopener noreferrer';
-        src.append(node('span', '', '↗'));
-        foot.append(src);
-        card.append(foot);
-        board.append(card);
-      }
-      section.append(board);
-    }
+    const list = node('ol', 'news-timeline');
+    list.append(...items.map(newsItem));
+    section.append(list);
     host.append(section);
   }
 
-  function renderCopy() {
+  function sectionNews(news) {
+    const items = (news ?? []).filter(item => isSafeUrl(item.url));
+    if (!items.length) return null;
+    const list = node('ul', 'news-list');
+    for (const item of items) {
+      const row = node('li');
+      row.append(externalLink(item.url, item.title));
+      const summary = item.summary || item.text;
+      if (summary) row.append(node('span', 'news-text', summary));
+      row.append(node('span', 'news-meta', `${item.source} · ${formatNewsDay(item.date)}`));
+      list.append(row);
+    }
+    return list;
+  }
+
+  function analysisSection(item) {
+    const section = node('section', 'analysis-section');
+    section.append(node('h3', '', item.title), ...splitParagraphs(item.body).map(paragraph => node('p', '', paragraph)));
+    const news = sectionNews(item.news);
+    if (news) section.append(news);
+    return section;
+  }
+
+  function renderGlossary(host, glossary) {
+    if (!host) return;
+    host.replaceChildren();
+    if (!glossary?.length) return;
+    const box = node('div', 'glossary');
+    const definitions = node('dl');
+    for (const item of glossary) definitions.append(node('dt', '', item.term), node('dd', '', item.meaning));
+    box.append(node('h3', '', current.uiCopy?.glossaryTitle || 'Parole usate qui'), definitions);
+    host.append(box);
+  }
+
+  function renderModeSwitch() {
     text('mode-description', mode === 'pro'
       ? 'Indicatori, struttura di mercato, scenari condizionali e dati on-chain.'
       : 'Parole semplici, termini spiegati e contesto per iniziare.');
     modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     renderProStatus();
+  }
+
+  function renderCopy() {
+    renderModeSwitch();
     const sections = $('article-sections');
     if (!sections) return;
-    sections.replaceChildren();
-    const glossaryHost = $('glossary');
-    if (glossaryHost) glossaryHost.replaceChildren();
-    const newsHost = $('news-host');
     const content = mode === 'pro' ? proContent(current) : current.beginner;
+    renderNewsBlock($('news-host'), content?.newsBlock || current.beginner.newsBlock);
+    renderGlossary($('glossary'), content?.glossary);
     if (!content) {
       text('article-intro', 'La lettura Pro di questa analisi è riservata agli abbonati OnlySats Pro.');
+      sections.replaceChildren();
       renderPaywall(sections);
-      if (newsHost) renderNewsBlock(newsHost, current.beginner.newsBlock);
       return;
     }
     text('article-intro', content.intro);
-    const numbered = template === 'briefing';
-    content.sections.forEach((item, idx) => {
-      const section = node('section', 'analysis-section');
-      if (numbered) section.append(node('span', 'card-num', String(idx + 1).padStart(2, '0')));
-      section.append(node('h3', '', item.title), node('p', '', item.body));
-      if (item.news?.length) {
-        const list = node('ul', 'news-list');
-        for (const entry of item.news) {
-          if (!/^https:\/\//.test(entry.url)) continue;
-          const row = node('li');
-          const link = node('a', '', entry.title);
-          link.href = entry.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-          row.append(link);
-          const bodyText = entry.summary || entry.text;
-          if (bodyText) row.append(node('span', 'news-text', bodyText));
-          row.append(node('span', 'news-meta', `${entry.source} · ${shortDate.format(new Date(`${entry.date}T00:00:00Z`))}`));
-          list.append(row);
-        }
-        section.append(list);
-      }
-      sections.append(section);
-    });
-    if (newsHost) renderNewsBlock(newsHost, content.newsBlock || current.beginner.newsBlock);
-    if (glossaryHost && content.glossary?.length) {
-      const box = node('div', 'glossary');
-      const definitions = node('dl');
-      for (const item of content.glossary) {
-        definitions.append(node('dt', '', item.term), node('dd', '', item.meaning));
-      }
-      box.append(node('h3', '', current.uiCopy?.glossaryTitle || 'Parole da conoscere'), definitions);
-      glossaryHost.append(box);
-    }
+    sections.replaceChildren(...content.sections.map(analysisSection));
   }
 
-  function renderOnchainAside() {
-    const onchainHost = $('onchain-panel');
-    if (!onchainHost) return;
+  function onchainRow([label, value]) {
+    const row = node('tr');
+    const heading = node('th', '', label);
+    heading.scope = 'row';
+    row.append(heading, node('td', '', value));
+    return row;
+  }
+
+  function renderOnchainData() {
+    const panel = $('onchain-panel');
+    if (!panel) return;
     const onchain = mode === 'pro' ? pro.opened.get(current.id)?.onchain : null;
-    onchainHost.hidden = !onchain;
-    if (onchain) {
-      const rows = $('onchain-list');
-      rows.replaceChildren();
-      for (const [label, value] of onchain.metrics) {
-        const row = node('div');
-        row.append(node('dt', '', label), node('dd', '', value));
-        rows.append(row);
-      }
-      text('onchain-source', `${onchain.source}, blocchi ${number.format(onchain.blocks.first)}–${number.format(onchain.blocks.last)}.`);
-    }
+    panel.hidden = !onchain;
+    if (!onchain) return;
+    $('onchain-list').replaceChildren(...onchain.metrics.map(onchainRow));
+    text('onchain-source', `${onchain.source}, blocchi ${number.format(onchain.blocks.first)}–${number.format(onchain.blocks.last)}.`);
+  }
+
+  // Follows the reading mode only when it changes, so a refresh never overrides the reader's own toggle.
+  function syncTechnicalDetails() {
+    const details = $('tech-details');
+    if (!details || modeShownInDetails === mode) return;
+    details.open = mode === 'pro';
+    modeShownInDetails = mode;
   }
 
   function refreshArticle() {
     if (isHome) return;
     renderCopy();
-    renderOnchainAside();
+    renderOnchainData();
+    syncTechnicalDetails();
+  }
+
+  function archiveCard(article) {
+    const card = node('a', 'archive-card');
+    card.href = pageHref(article);
+    const meta = node('span', 'archive-card-meta', `Chiusura a ${fullPrice(article, article.price)}`);
+    const arrow = node('span', 'arrow', '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    meta.append(arrow);
+    card.append(node('small', '', capitalize(analysedMonth(article))), node('strong', '', article.title), meta);
+    return card;
+  }
+
+  function renderHomeFigures() {
+    text('metric-price', fullPrice(featured, featured.price));
+    text('metric-price-note', `fine ${analysedMonth(featured)}`);
+    text('metric-change', formatChange(featured.changePct));
+    $('metric-change').className = featured.changePct >= 0 ? 'positive' : 'negative';
+    text('metric-support', fullPrice(featured, featured.support));
+    text('metric-support-note', distanceFromClose(featured, featured.support));
+    text('metric-resistance', fullPrice(featured, featured.resistance));
+    text('metric-resistance-note', distanceFromClose(featured, featured.resistance));
   }
 
   function renderHome() {
-    const tfHost = $('timeframe-options');
-    if (tfHost && featured) {
-      tfHost.replaceChildren();
-      const a = node('a', 'tf-link', '1M · ULTIMA');
-      a.href = pageHref(featured);
-      a.setAttribute('aria-current', 'page');
-      a.setAttribute('aria-label', 'Apri l\'analisi mensile più recente');
-      tfHost.append(a);
-    }
     text('article-label', featured.label);
-    text('article-date', dateTime.format(new Date(featured.generatedAt)));
+    text('article-month', analysedMonth(featured));
     text('article-title', featured.title);
     text('article-intro', featured.beginner.intro);
-    const stamp = featured.asOf.replace(' UTC', '').replace(' ', ' · ');
-    text('snapshot-note', `Dati al ${stamp} UTC · ${featured.lastBarClosed ? 'barra chiusa' : 'barra in corso'} · layout ${featured.uiCopy?.templateLabel || featured.template}`);
-    text('metric-price', price(featured.price));
-    text('metric-pair', featured.pair);
-    const change = $('metric-change');
-    if (change) {
-      change.textContent = `${featured.changePct >= 0 ? '+' : ''}${decimal.format(featured.changePct)}%`;
-      change.className = featured.changePct >= 0 ? 'positive' : 'negative';
-    }
-    text('metric-timeframe', `su 1 barra ${featured.timeframe}`);
-    text('metric-support', price(featured.support));
-    text('metric-resistance', price(featured.resistance));
-    text('chart-pair', `${featured.pair} / ${tfLabel(featured.timeframe)}`);
-    text('chart-period', `${featured.candles.length} BARRE`);
-    const openLink = $('open-featured-link');
-    if (openLink) openLink.href = pageHref(featured);
-    const fullChart = $('full-chart-link');
-    if (fullChart) fullChart.href = assetHref(featured.chart);
+    text('data-note', describeDataMonth(featured));
+    renderHomeFigures();
+    text('chart-pair', `Bitcoin in ${unit(featured)}`);
+    text('chart-period', chartPeriod(featured.candles));
+    chartCanvas.setAttribute('aria-label', `Prezzo di chiusura mensile di Bitcoin ${chartPeriod(featured.candles)}. Supporto ${fullPrice(featured, featured.support)}, resistenza ${fullPrice(featured, featured.resistance)}.`);
+    $('open-featured-link').href = pageHref(featured);
+    $('full-chart-link').href = assetHref(featured.chart);
+    text('archive-count', sorted.length === 1 ? '1 analisi' : `${sorted.length} analisi`);
+    $('archive-grid').replaceChildren(...sorted.map(archiveCard));
+  }
 
-    const grid = $('archive-grid');
-    if (grid) {
-      grid.replaceChildren();
-      text('archive-count', `${sorted.length} ANALISI`);
-      for (const article of sorted) {
-        const card = node('a', 'archive-card');
-        card.href = pageHref(article);
-        card.dataset.template = article.template || 'editorial';
-        const date = dateTime.format(new Date(article.generatedAt));
-        const label = node('small', '', `${tfLabel(article.timeframe)} · ${date}`);
-        const title = node('strong', '', article.title);
-        const meta = node('span', 'archive-card-meta', `${article.uiCopy?.templateLabel || article.label} `);
-        meta.append(node('span', 'arrow', '↗'));
-        card.append(label, title, meta);
-        grid.append(card);
-      }
+  // Moves axis labels apart when two levels are almost at the same height.
+  function spreadLabels(labels, minGap, top, bottom) {
+    const placed = labels.map(label => ({ ...label, labelY: Math.max(top, Math.min(bottom, label.y)) })).sort((a, b) => a.labelY - b.labelY);
+    for (let index = 1; index < placed.length; index++) {
+      placed[index].labelY = Math.max(placed[index].labelY, placed[index - 1].labelY + minGap);
     }
+    for (let index = placed.length - 1, limit = bottom; index >= 0; index--, limit -= minGap) {
+      placed[index].labelY = Math.min(placed[index].labelY, limit);
+    }
+    return placed;
+  }
+
+  function roundTicks(min, max) {
+    const roughStep = (max - min) / 4;
+    const magnitude = 10 ** Math.floor(Math.log10(roughStep));
+    const step = [1, 2, 2.5, 5, 10].map(factor => factor * magnitude).find(candidate => candidate >= roughStep);
+    const ticks = [];
+    for (let tick = Math.ceil(min / step) * step; tick <= max; tick += step) ticks.push(tick);
+    return ticks;
   }
 
   function drawChart() {
@@ -485,15 +494,15 @@
 
     const rows = current.candles;
     const prices = rows.map(row => row[1]);
-    const wma = template === 'dossier' ? current.cycle?.wma200 : null;
+    const wma = template === 'dossier' && !isHome ? current.cycle?.wma200 : null;
     const extra = wma != null ? [wma] : [];
     const low = Math.min(...prices, current.support, current.resistance, ...extra);
     const high = Math.max(...prices, current.support, current.resistance, ...extra);
     const padding = Math.max(1, (high - low) * .09);
-    const yMin = low - padding;
+    const yMin = Math.max(0, low - padding);
     const yMax = high + padding;
     const left = width < 520 ? 8 : 20;
-    const right = width < 520 ? 55 : 76;
+    const right = 80;
     const top = 16;
     const bottom = 32;
     const plotWidth = width - left - right;
@@ -524,23 +533,34 @@
       ctx.fillRect(left, yHigh, plotWidth, Math.max(0, yLow - yHigh));
     }
 
-    ctx.font = width < 520 ? '10px system-ui' : '11px system-ui';
+    const levels = [
+      { value: current.support, name: 'Supporto', color: '#6e9ec3', dash: [6, 5] },
+      { value: current.resistance, name: 'Resistenza', color: '#f1a15a', dash: [6, 5] }
+    ];
+    if (wma != null) levels.push({ value: wma, name: 'Media', color: '#9fb4c7', dash: [3, 4] });
+    const labelGap = 16;
+    const labelledLevels = spreadLabels(levels.map(level => ({ ...level, y: y(level.value) })), labelGap, top, height - bottom);
+
+    ctx.font = '13px system-ui';
     ctx.textBaseline = 'middle';
     ctx.strokeStyle = styles.grid;
-    ctx.fillStyle = '#8797a2';
+    ctx.fillStyle = '#a1adb7';
     ctx.lineWidth = 1;
-    for (let step = 0; step <= 4; step++) {
-      const yy = top + step * plotHeight / 4;
+    for (const tick of roundTicks(yMin, yMax)) {
+      const yy = y(tick);
       ctx.beginPath(); ctx.moveTo(left, yy); ctx.lineTo(width - right, yy); ctx.stroke();
-      ctx.fillText(price(yMax - step * (yMax - yMin) / 4), width - right + 8, yy);
+      if (labelledLevels.some(level => Math.abs(level.labelY - yy) < labelGap)) continue;
+      ctx.fillText(price(tick), width - right + 8, yy);
     }
-    for (let step = 0; step <= 3; step++) {
-      const xx = left + step * plotWidth / 3;
+    const dateSteps = width < 520 ? 2 : 3;
+    for (let step = 0; step <= dateSteps; step++) {
+      const xx = left + step * plotWidth / dateSteps;
       ctx.beginPath(); ctx.moveTo(xx, top); ctx.lineTo(xx, height - bottom); ctx.stroke();
-      const index = Math.round(step * (rows.length - 1) / 3);
-      const label = shortDate.format(new Date(rows[index][0] * 1000));
-      ctx.fillText(label, Math.min(xx, width - right - 32), height - 12);
+      const index = Math.round(step * (rows.length - 1) / dateSteps);
+      ctx.textAlign = step === 0 ? 'left' : step === dateSteps ? 'right' : 'center';
+      ctx.fillText(shortMonthYear.format(new Date(rows[index][0] * 1000)), xx, height - 12);
     }
+    ctx.textAlign = 'left';
 
     // Briefing template draws subtle bar-to-bar return ticks along the baseline.
     if (template === 'briefing' && rows.length > 2) {
@@ -557,21 +577,15 @@
       });
     }
 
-    const levels = [
-      { value: current.support, name: 'S', color: '#6e9ec3' },
-      { value: current.resistance, name: 'R', color: '#f1a15a' }
-    ];
-    if (wma != null) levels.push({ value: wma, name: '200W', color: '#9fb4c7' });
-    for (const level of levels) {
-      const yy = y(level.value);
+    for (const level of labelledLevels) {
       ctx.save();
-      ctx.setLineDash(level.name === '200W' ? [3, 4] : [6, 5]);
+      ctx.setLineDash(level.dash);
       ctx.strokeStyle = level.color;
       ctx.globalAlpha = .88;
-      ctx.beginPath(); ctx.moveTo(left, yy); ctx.lineTo(width - right, yy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(left, level.y); ctx.lineTo(width - right, level.y); ctx.stroke();
       ctx.restore();
       ctx.fillStyle = level.color;
-      ctx.fillText(level.name, width - right + 8, Math.max(top + 8, Math.min(height - bottom - 8, yy - 12)));
+      ctx.fillText(level.name, width - right + 8, level.labelY);
     }
 
     const gradient = ctx.createLinearGradient(0, top, 0, height - bottom);
@@ -620,7 +634,7 @@
       const row = rows[hoverIndex];
       tooltip.replaceChildren(
         node('strong', '', fullPrice(current, row[1])),
-        node('span', '', new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }).format(new Date(row[0] * 1000)) + ' UTC')
+        node('span', '', candleMonth(row))
       );
       tooltip.hidden = false;
       drawChart();

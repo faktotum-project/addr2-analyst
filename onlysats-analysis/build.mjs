@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { isEnvelope } from './lib/seal.mjs';
 import { TEMPLATES, VOICES, chooseTemplate, buildUiCopy, hash, seeded } from './author.mjs';
 import { renderArticlePage } from './lib/render.mjs';
+import { SITE_URL, renderLlmsTxt } from './lib/structured-data.mjs';
 
 const siteDir = dirname(fileURLToPath(import.meta.url));
 const sourceFile = process.argv[2] ? resolve(process.argv[2]) : join(siteDir, 'content/articles.json');
@@ -84,6 +85,7 @@ for (const entry of source) {
   const newsView = entry.style?.newsView || (summary.meta.timeframe === '1mo' ? 'timeline' : 'cards');
 
   const cycle = summary.cycle ? {
+    asOf: summary.cycle.asOf,
     wma200: summary.cycle.wma200,
     priceTo200wMA: summary.cycle.priceTo200wMA,
     athClose: summary.cycle.athClose,
@@ -149,6 +151,7 @@ const dataFile = join(siteDir, 'data.js');
 const temporaryFile = `${dataFile}.tmp`;
 await writeFile(temporaryFile, `window.ONLYSATS_ARTICLES = ${JSON.stringify(ordered)};\n`);
 await rename(temporaryFile, dataFile);
+await writeFile(join(siteDir, 'llms.txt'), renderLlmsTxt(ordered, SITE_URL));
 
 const expectedFiles = new Set();
 for (const article of ordered) {

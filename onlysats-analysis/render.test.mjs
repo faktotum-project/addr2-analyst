@@ -14,7 +14,7 @@ const sampleArticle = (id, template) => ({
   template,
   voice: 'cronaca',
   newsView: 'timeline',
-  uiCopy: buildUiCopy(template, 'cronaca', '1mo', id),
+  uiCopy: { ...buildUiCopy(template, 'cronaca', '1mo', id), chartKicker: 'VECCHIO KICKER', readingKicker: 'VECCHIO KICKER', newsKicker: 'VECCHIO KICKER', asideKicker: 'VECCHIO KICKER' },
   title: `Titolo mensile <script>alert(1)</script> ${template}`,
   label: 'Bitcoin · analisi mensile',
   pair: 'BTC/USDT',
@@ -40,8 +40,9 @@ const sampleArticle = (id, template) => ({
   beginner: {
     intro: 'Introduzione mensile di prova sicura.',
     sections: [
-      { title: 'Sezione 1', body: 'Testo di prova uno.' },
-      { title: 'Sezione 2', body: 'Testo di prova due.' }
+      { title: 'Cosa è successo', body: 'Primo paragrafo <img src=x onerror=alert(2)>.\n\nSecondo paragrafo.' },
+      { title: 'Dove siamo nel lungo periodo', body: 'Testo di prova due.' },
+      { title: 'Cosa osservare', body: 'Testo di prova tre.' }
     ],
     newsBlock: {
       title: 'Timeline del mese',
@@ -66,6 +67,34 @@ const signatures = {
   levels: 'levels-corridor'
 };
 
+const visibleText = html => html.replace(/<head>[\s\S]*?<\/head>/, ' ').replace(/<details[\s\S]*?<\/details>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+function assertReadableOrder(html, template) {
+  const order = ['id="article-title"', 'id="article-intro"', 'id="article-sections"', 'id="price-chart"', 'id="indicator-table"', 'id="news-title"', 'id="archive-title"'];
+  const positions = order.map(marker => html.indexOf(marker));
+  assert.ok(positions.every(position => position >= 0), `blocco mancante in ${template}: ${order[positions.indexOf(-1)]}`);
+  assert.deepEqual(positions, [...positions].sort((a, b) => a - b), `ordine dei blocchi errato in ${template}`);
+}
+
+function assertPlainLabels(html, template) {
+  const text = visibleText(html);
+  assert.doesNotMatch(text, /\b\d{2} \//, `numerazione "NN /" in ${template}`);
+  assert.doesNotMatch(html, /card-num|section-index|VECCHIO KICKER/, `kicker o numeri decorativi in ${template}`);
+  assert.doesNotMatch(text, /snapshot|\bbarr[ae]\b|power law|S1 \/ R1|1M ·|\bUTC\b|\d{4}-\d{2}-\d{2}/i, `etichetta tecnica visibile in ${template}`);
+  assert.ok(text.includes('Dati di ottobre 2026'), `mese analizzato mancante in ${template}`);
+  assert.equal(text.split('consiglio di investimento').length - 1, 1, `avvertenza non unica in ${template}`);
+}
+
+function assertTechnicalTable(html, template) {
+  const details = html.match(/<details class="tech-details"([^>]*)>([\s\S]*?)<\/details>/);
+  assert.ok(details, `dati tecnici mancanti in ${template}`);
+  assert.doesNotMatch(details[1], /\bopen\b/, `dati tecnici aperti nella vista Principiante in ${template}`);
+  assert.match(details[2], /<table[^>]*>[\s\S]*<th scope="row">/, `tabella non accessibile in ${template}`);
+  for (const indicator of ['RSI (14)', 'EMA 20', 'EMA 50', 'EMA 200', 'ADX', 'MACD', 'Volume']) {
+    assert.ok(details[2].includes(indicator), `${indicator} mancante in ${template}`);
+  }
+}
+
 for (const art of all) {
   const html = renderArticlePage(art, all);
   assert.ok(html.includes(`data-template="${art.template}"`), `template mancante: ${art.template}`);
@@ -76,11 +105,20 @@ for (const art of all) {
   assert.ok(!html.includes('http://insecure.example/x'), 'URL non HTTPS presente nell HTML');
   assert.ok(html.includes('news-timeline'), 'timeline mensile mancante');
   assert.ok(html.includes('news-badge--mercati'), 'badge categoria mancante');
-  assert.ok(html.includes('digest domenica'), 'finestra digest mancante nella timeline');
+  assert.ok(!html.includes('<img src=x'), 'escape HTML fallito nel corpo delle sezioni');
+  assert.match(html, /<h3>Cosa è successo<\/h3><p>Primo paragrafo [^<]*<\/p><p>Secondo paragrafo\.<\/p>/, 'paragrafi non separati');
+  assertReadableOrder(html, art.template);
+  assertPlainLabels(html, art.template);
+  assertTechnicalTable(html, art.template);
 }
 
 // Empty news block returns empty string.
-assert.equal(renderNewsBlockHtml({ items: [] }, '03 / RASSEGNA', 'Notizie'), '');
+assert.equal(renderNewsBlockHtml({ items: [] }, 'Notizie'), '');
+
+// The corridor stays inside its track when the price has left the observed range.
+const corridorMarker = overrides => renderArticlePage({ ...sampleArticle('btc-1mo-levels', 'levels'), ...overrides }, all).match(/corridor-marker" style="left:([\d.]+)%/)[1];
+assert.equal(corridorMarker({ price: 200000 }), '100.0');
+assert.equal(corridorMarker({ price: 1000 }), '0.0');
 
 // Verify built pages on disk: strictly monthly (1mo) with distinct templates and zero Pro leaks.
 const articles = JSON.parse(await readFile(join(dir, 'content/articles.json'), 'utf8'));
