@@ -1,20 +1,19 @@
 // Offline checks for the machine-readable outputs: node onlysats-analysis/structured-data.test.mjs
-import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { buildArticles, loadEntries } from './lib/articles.mjs';
 import { pageDescription, renderJsonLd, renderLlmsTxt } from './lib/structured-data.mjs';
 
 const SITE = 'https://addr2-analyst.vercel.app';
-const dataJs = await readFile(new URL('./data.js', import.meta.url), 'utf8');
-const articles = JSON.parse(dataJs.replace(/^window\.ONLYSATS_ARTICLES = /, '').replace(/;\s*$/, ''));
-assert.ok(articles.length > 0, 'data.js contiene analisi');
+const siteDir = fileURLToPath(new URL('.', import.meta.url));
+const articles = await buildArticles(await loadEntries(siteDir), siteDir);
+assert.ok(articles.length > 0, 'nessuna analisi pubblicata');
 
 const october = {
   id: 'btc-1mo-2026-10-01', page: 'analisi/btc-1mo-2026-10-01.html', title: 'Titolo', pair: 'BTC/USDT',
   asOf: '2026-10-01 00:00 UTC', generatedAt: '2026-11-01T06:22:37.660Z', lastBarClosed: true,
   price: 77582.02, changePct: -7.22, support: 64442, resistance: 109588, cycle: null,
-  sources: [{ name: 'Binance spot', attribution: 'Binance', terms: 'https://www.binance.com/en/terms' }],
-  proSealed: { v: 1, iv: 'IV_DI_PROVA', ct: 'TESTO_CIFRATO_PRO' },
-  onchainSealed: { v: 1, iv: 'IV_DI_PROVA', ct: 'TESTO_CIFRATO_ONCHAIN' }
+  sources: [{ name: 'Binance spot', attribution: 'Binance', terms: 'https://www.binance.com/en/terms' }]
 };
 const variant = changes => ({ ...october, ...changes });
 const jsonLd = article => JSON.parse(renderJsonLd(article, SITE));
@@ -33,10 +32,9 @@ for (const article of [...articles, october]) {
     [article.price, article.changePct, article.support, article.resistance]);
 
   const outputs = description + renderJsonLd(article, SITE) + renderLlmsTxt([article], SITE);
-  for (const envelope of [article.proSealed, article.onchainSealed].filter(Boolean)) {
-    assert.ok(envelope.ct);
-    assert.ok(!outputs.includes(envelope.ct) && !outputs.includes(envelope.iv), 'contenuto cifrato in uscita');
-  }
+  assert.doesNotMatch(outputs, /\bPro\b|Lightning|Principiante|proSealed|onchainSealed|cifrat/i, 'riferimento alla lettura Pro in uscita');
+  assert.equal(parsed.isAccessibleForFree, true);
+  assert.ok(!('hasPart' in parsed));
 }
 
 assert.equal(pageDescription(october),
@@ -73,8 +71,7 @@ assert.equal(datedCycle.variableMeasured.length, 2);
 assert.deepEqual(measuredNames(jsonLd(variant({ support: null })).isBasedOn[0]),
   ['Chiusura di ottobre 2026', 'Variazione di ottobre 2026', 'Resistenza a fine ottobre 2026']);
 
-assert.deepEqual(jsonLd(october).hasPart.map(part => part.isAccessibleForFree), [true, false]);
-assert.deepEqual(jsonLd(variant({ proSealed: null })).hasPart.map(part => part.isAccessibleForFree), [true]);
+assert.match(jsonLd(variant({ cycle: { ...undatedCycle, asOf: '2026-12-01 00:00 UTC' } })).isBasedOn[1].variableMeasured[0].description, /1° dicembre 2026/);
 
 const oldestFirst = [...articles].sort((a, b) => a.asOf.localeCompare(b.asOf));
 const llmsTxt = renderLlmsTxt(oldestFirst, `${SITE}/`);

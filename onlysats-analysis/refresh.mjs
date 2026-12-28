@@ -1,27 +1,23 @@
 #!/usr/bin/env node
 // Rewrite the copy of the published monthly articles with the current generator, from the reports on disk:
-//   node onlysats-analysis/refresh.mjs [--pro id,id] && node onlysats-analysis/build.mjs
-// The sealed Pro reading and the on-chain section stay byte for byte the same. A Pro reading is written
-// again only when it does not exist yet or its id is listed in --pro (both need the Pro key).
+//   node onlysats-analysis/refresh.mjs && node onlysats-analysis/build.mjs
+// Only the ids are read from content/articles.json. The network section comes from content/onchain/ when it exists.
 import { readFile, writeFile, rename, readdir, access } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseArgs } from 'node:util';
 import { makeArticle } from './author.mjs';
 import { loadNews } from './lib/news.mjs';
 import { parsePeriodId, periodId, previousPeriodStart } from './lib/onchain.mjs';
-import { loadMasterKey, seal } from './lib/seal.mjs';
+import { loadOnchainSection } from './lib/onchain-section.mjs';
 
 const siteDir = dirname(fileURLToPath(import.meta.url));
 const contentFile = join(siteDir, 'content/articles.json');
-const { values: args } = parseArgs({ options: { pro: { type: 'string', default: '' } } });
-const rewritePro = new Set(args.pro.split(',').map(value => value.trim()).filter(Boolean));
 const exists = file => access(join(siteDir, file)).then(() => true, () => false);
 
-const published = new Map(JSON.parse(await readFile(contentFile, 'utf8')).map(entry => [entry.id, entry]));
+const publishedIds = JSON.parse(await readFile(contentFile, 'utf8')).map(entry => entry.id);
 const news = await loadNews(join(siteDir, 'content/news'));
 const ids = (await readdir(join(siteDir, 'content/reports'))).filter(id => id.startsWith('btc-1mo-')).sort();
-for (const id of [...published.keys(), ...rewritePro]) {
+for (const id of publishedIds) {
   if (!ids.includes(id)) throw new Error(`Manca il report di ${id}`);
 }
 
@@ -42,15 +38,11 @@ for (const id of ids) {
     chart: `assets/${id}-chart.html`,
     cycleChart: await exists(`assets/${id}-cycle.html`) ? `assets/${id}-cycle.html` : null
   };
-  const { pro, ...article } = makeArticle(summaries.get(id), paths, { news, history: refreshed, previousSummary: previousSummaryOf(id) });
-  const previous = published.get(id);
-  const keepPro = previous?.proSealed && !rewritePro.has(id);
-  refreshed.unshift({
-    ...article,
-    proSealed: keepPro ? previous.proSealed : seal(loadMasterKey(), id, 'pro', pro),
-    ...(previous?.onchainSealed ? { onchainSealed: previous.onchainSealed } : {})
-  });
-  console.log(`${id}: ${article.title} (Pro ${keepPro ? 'invariata' : 'riscritta'})`);
+  const summary = summaries.get(id);
+  const article = makeArticle(summary, paths, { news, history: refreshed, previousSummary: previousSummaryOf(id) });
+  const onchain = await loadOnchainSection(siteDir, id, summary);
+  refreshed.unshift({ ...article, ...(onchain ? { onchain } : {}) });
+  console.log(`${id}: ${article.title}${onchain ? ' (con sezione rete)' : ''}`);
 }
 
 await writeFile(`${contentFile}.tmp`, JSON.stringify(refreshed, null, 2) + '\n');

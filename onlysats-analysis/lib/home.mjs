@@ -2,10 +2,10 @@
 // The whole page comes from the published analyses: app.js only adds the chart and the notice for retired links.
 import { renderArchiveSection, renderChartSection, renderFooter, renderMasthead, renderMetrics, renderStoryIntro, escapeHtml } from './render.mjs';
 
-const DESCRIPTION = 'OnlySats Analysis: report mensile di Bitcoin sul lungo periodo curato da addr2, con pagine dedicate, grafici e due livelli di lettura in italiano.';
+const DESCRIPTION = 'OnlySats Analysis: report mensile di Bitcoin sul lungo periodo curato da addr2, in italiano: una lettura in parole semplici, i grafici e i dati tecnici spiegati.';
 
 function renderHomeHead(latest) {
-  return `<section class="story-head story-head--home" aria-labelledby="article-title">
+  return `<section class="story-head" aria-labelledby="article-title">
         <div class="story-heading">
           ${renderStoryIntro(latest)}
           <div class="home-cta-row">

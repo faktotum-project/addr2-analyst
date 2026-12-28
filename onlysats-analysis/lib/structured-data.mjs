@@ -5,11 +5,12 @@ export const SITE_URL = 'https://addr2-analyst.vercel.app';
 const DESCRIPTION_LIMIT = 155;
 const SITE_NAME = 'OnlySats Analysis';
 
-const wholeNumber = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 });
-const oneDecimal = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const wholeNumber = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0, useGrouping: 'always' });
+const oneDecimal = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: 'always' });
 const monthAndYear = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const fullDate = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+const formatDay = date => fullDate.format(date).replace(/^1 /, '1° ');
 const isoDay = date => date.toISOString().slice(0, 10);
 const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1);
 const currencyOf = article => (article.pair?.endsWith('USDT') ? 'USDT' : 'USD');
@@ -65,7 +66,7 @@ function sourceWorks(article) {
 function monthlyDataset(article, pageUrl) {
   const { name, firstDay, lastDay } = analysedMonth(article);
   const currency = currencyOf(article);
-  const closingDay = fullDate.format(lastDay);
+  const closingDay = formatDay(lastDay);
   return {
     '@type': 'Dataset',
     '@id': `${pageUrl}#dati-mensili`,
@@ -87,7 +88,7 @@ function monthlyDataset(article, pageUrl) {
 function longTermDataset(article, pageUrl) {
   if (!article.cycle?.asOf) return null;
   const measuredOn = parseUtc(article.cycle.asOf);
-  const day = fullDate.format(measuredOn);
+  const day = formatDay(measuredOn);
   const variableMeasured = [
     property('Media a 200 settimane', article.cycle.wma200, currencyOf(article), `Valore del ${day}.`),
     property('Rapporto tra prezzo e media a 200 settimane', article.cycle.priceTo200wMA, 'rapporto', `Calcolato con il prezzo del ${day}, che può differire dalla chiusura del mese analizzato.`)
@@ -104,12 +105,6 @@ function longTermDataset(article, pageUrl) {
     isBasedOn: sourceWorks(article),
     variableMeasured
   };
-}
-
-function readings(article) {
-  const beginner = { '@type': 'WebPageElement', name: 'Lettura Principiante', isAccessibleForFree: true };
-  const pro = { '@type': 'WebPageElement', name: 'Lettura Pro', isAccessibleForFree: false };
-  return article.proSealed ? [beginner, pro] : [beginner];
 }
 
 function serializeForScript(value) {
@@ -134,7 +129,6 @@ export function renderJsonLd(article, siteUrl) {
     publisher: site,
     about: { '@type': 'Thing', name: 'Bitcoin', sameAs: 'https://it.wikipedia.org/wiki/Bitcoin' },
     isAccessibleForFree: true,
-    hasPart: readings(article),
     isBasedOn: [monthlyDataset(article, pageUrl), longTermDataset(article, pageUrl)].filter(Boolean)
   });
 }
@@ -159,7 +153,7 @@ Ogni analisi riguarda un solo mese ed esce dopo la chiusura della sua candela me
 
 Supporto e resistenza sono livelli ricavati da reazioni passate del prezzo e possono non reggere in futuro. Il sito non fa previsioni e non dà consigli di investimento.
 
-La lettura Principiante è gratuita e si trova nel testo della pagina. La lettura Pro, più tecnica, è cifrata e si sblocca con un pagamento Lightning.
+Ogni analisi è gratuita e completa nel testo della pagina: la lettura del mese in parole semplici, i dati tecnici con una spiegazione e le notizie del periodo.
 
 ## Analisi mensili
 

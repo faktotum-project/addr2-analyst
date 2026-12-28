@@ -1,5 +1,5 @@
 # Pubblica le analisi OnlySats a candela mensile chiusa: 1M il primo del mese (una volta al mese).
-# Quando il PC del nodo pubblica dati on-chain (sync-onchain.mjs), aggiunge la sezione on-chain alla lettura Pro.
+# Quando il PC del nodo pubblica dati on-chain (sync-onchain.mjs), aggiunge la sezione sulla rete all'articolo.
 # Se il report fallisce il job fallisce (GitHub avvisa via email) e non viene pubblicato nulla.
 name: OnlySats update
 
@@ -28,8 +28,6 @@ jobs:
       BTC_TA_HISTORY: candles
       BTC_TA_DERIVATIVES: none
       BTC_TA_SENTIMENT: none
-      # Cifra la lettura Pro (repository e sito sono pubblici); stessa chiave configurata su Vercel.
-      ONLYSATS_PRO_KEY: ${{ secrets.ONLYSATS_PRO_KEY }}
       # Telegram: il token è un secret del repository; senza token l'invio viene saltato.
       ONLYSATS_SITE_URL: https://addr2-analyst.vercel.app
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -52,7 +50,6 @@ jobs:
           node btc-ta/scripts/levels.test.mjs
           node onlysats-analysis/author.test.mjs
           node onlysats-analysis/onchain.test.mjs
-          node onlysats-analysis/pro.test.mjs
           node onlysats-analysis/render.test.mjs
           node onlysats-analysis/readability.test.mjs
           node onlysats-analysis/structured-data.test.mjs
@@ -73,7 +70,7 @@ jobs:
             exit 0
           fi
           if [ "${{ github.event_name }}" = "push" ]; then
-            git commit -m "OnlySats: sezione on-chain nella lettura Pro ($(date -u +%Y-%m-%d))"
+            git commit -m "OnlySats: sezione rete ($(date -u +%Y-%m-%d))"
           else
             git commit -m "OnlySats: nuova analisi mensile ($(date -u +%Y-%m-%d))"
           fi

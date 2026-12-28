@@ -1,7 +1,7 @@
 // Every number that reaches an article goes through a formatter that records it here.
 // verifyTokens() then rejects any digit sequence in the final text that nobody registered,
 // so a hard-coded or mistyped figure in a phrase variant stops the publication.
-const integer = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 });
+const integer = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0, useGrouping: 'always' });
 const one = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const two = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const flexible = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 });
@@ -16,13 +16,10 @@ export function createFacts() {
     used,
     raw,
     int: wrap(value => integer.format(value)),
-    n1: wrap(value => one.format(value)),
     n2: wrap(value => two.format(value)),
     flex: wrap(value => flexible.format(value)),
     pct: wrap(value => `${value >= 0 ? '+' : '−'}${one.format(Math.abs(value))}%`),
-    abs: wrap(value => `${one.format(Math.abs(value))}%`),
-    times: wrap(value => `${one.format(value)} volte`),
-    date: wrap(value => String(value).slice(0, 10))
+    abs: wrap(value => `${one.format(Math.abs(value))}%`)
   };
 }
 

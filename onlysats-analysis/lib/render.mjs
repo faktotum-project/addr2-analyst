@@ -1,6 +1,5 @@
 // Static HTML renderer for dedicated analysis pages (onlysats-analysis/analisi/<id>.html).
-// app.js rebuilds the same DOM in the browser: keep markup and wording aligned.
-// Never embeds plaintext or sealed Pro copy.
+// Pages are complete without JavaScript: app.js only draws the chart.
 
 import { SITE_URL, pageDescription, renderJsonLd } from './structured-data.mjs';
 
@@ -43,14 +42,12 @@ function formatWith(formatter, value, fallback) {
 
 const formatNewsDay = day => formatWith(dayMonth, `${day}T00:00:00Z`, day);
 
-const percentFromClose = (article, level) => (level / article.price - 1) * 100;
-const isDistantLevel = (article, level) => level != null && Math.abs(percentFromClose(article, level)) > DISTANT_LEVEL_PERCENT;
+const percentBetween = (value, reference) => (value / reference - 1) * 100;
+const describeDistance = percent => `${decimal.format(Math.abs(percent))}% ${percent < 0 ? 'sotto' : 'sopra'} la chiusura`;
+const isDistantLevel = (article, level) => level != null && Math.abs(percentBetween(level, article.price)) > DISTANT_LEVEL_PERCENT;
+const distanceFromClose = (article, level) => (level == null ? '' : describeDistance(percentBetween(level, article.price)));
 
-function distanceFromClose(article, level) {
-  if (level == null) return '';
-  const percent = percentFromClose(article, level);
-  return `${decimal.format(Math.abs(percent))}% ${percent < 0 ? 'sotto' : 'sopra'} la chiusura`;
-}
+const measurementDay = article => formatWith(dayMonthYear, article.cycle.asOf.replace(' UTC', 'Z').replace(' ', 'T'), article.cycle.asOf);
 
 function describeDataMonth(article) {
   const month = analysedMonth(article);
@@ -65,63 +62,40 @@ function renderLatestNotice(article, allArticles) {
   return `<p class="latest-notice"><a href="${escapeHtml(latest.id)}.html">Leggi l'analisi più recente: ${escapeHtml(analysedMonth(latest))}</a></p>`;
 }
 
-function renderModeCard() {
-  return `<div class="reading-card">
-          <span class="reading-card-label" id="mode-label">Scegli come leggere</span>
-          <div class="mode-switch" role="group" aria-labelledby="mode-label">
-            <button type="button" class="mode-button" data-mode="beginner" aria-pressed="true">Principiante</button>
-            <button type="button" class="mode-button" data-mode="pro" aria-pressed="false">Pro <span aria-hidden="true">⚡</span></button>
-          </div>
-          <p id="mode-description">Parole semplici, termini spiegati e contesto per iniziare.</p>
-          <p class="pro-status" id="pro-status"></p>
-        </div>`;
-}
-
 export function renderStoryIntro(article) {
   return `<p class="story-label"><span id="article-label">${escapeHtml(article.label)}</span> · <span id="article-month">${escapeHtml(analysedMonth(article))}</span></p>
           <h1 id="article-title">${escapeHtml(article.title)}</h1>
-          <p class="story-deck" id="article-intro">${escapeHtml(article.beginner.intro)}</p>
+          <p class="story-deck" id="article-intro">${escapeHtml(article.reading.intro)}</p>
           <p class="data-note" id="data-note">${escapeHtml(describeDataMonth(article))}</p>`;
 }
 
 function renderStoryHead(article, allArticles) {
-  return `<section class="story-head story-head--${escapeHtml(article.template)}" aria-labelledby="article-title">
+  return `<section class="story-head" aria-labelledby="article-title">
         <div class="story-heading">
           ${renderLatestNotice(article, allArticles)}
           ${renderStoryIntro(article)}
         </div>
-        ${renderModeCard()}
       </section>`;
 }
 
 const splitParagraphs = body => String(body ?? '').split(/\n\s*\n/).map(paragraph => paragraph.trim()).filter(Boolean);
 
-function renderSectionNews(news) {
-  const items = (news ?? []).filter(item => isSafeUrl(item.url));
-  if (!items.length) return '';
-  return `<ul class="news-list">${items.map(item => {
-    const summary = item.summary || item.text;
-    return `<li><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>${summary ? `<span class="news-text">${escapeHtml(summary)}</span>` : ''}<span class="news-meta">${escapeHtml(item.source)} · ${escapeHtml(formatNewsDay(item.date))}</span></li>`;
-  }).join('')}</ul>`;
-}
+const renderParagraphs = body => splitParagraphs(body).map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('');
 
 function renderSectionsHtml(sections) {
-  return sections.map(section => {
-    const paragraphs = splitParagraphs(section.body).map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('');
-    return `<section class="analysis-section"><h3>${escapeHtml(section.title)}</h3>${paragraphs}${renderSectionNews(section.news)}</section>`;
-  }).join('');
+  return sections.map(section => `<section class="analysis-section"><h3>${escapeHtml(section.title)}</h3>${renderParagraphs(section.body)}</section>`).join('');
 }
 
 function renderGlossaryHtml(glossary, title) {
   if (!glossary?.length) return '';
-  return `<div class="glossary"><h3>${escapeHtml(title || 'Parole usate qui')}</h3><dl>${glossary.map(item => `<dt>${escapeHtml(item.term)}</dt><dd>${escapeHtml(item.meaning)}</dd>`).join('')}</dl></div>`;
+  return `<div class="glossary"><h3>${escapeHtml(title)}</h3><dl>${glossary.map(item => `<dt>${escapeHtml(item.term)}</dt><dd>${escapeHtml(item.meaning)}</dd>`).join('')}</dl></div>`;
 }
 
 function renderReading(article) {
   return `<article class="analysis-copy" aria-labelledby="reading-title">
           <h2 id="reading-title">${escapeHtml(article.uiCopy.readingTitle)}</h2>
-          <div id="article-sections">${renderSectionsHtml(article.beginner.sections)}</div>
-          <div id="glossary">${renderGlossaryHtml(article.beginner.glossary, article.uiCopy.glossaryTitle)}</div>
+          <div id="article-sections">${renderSectionsHtml(article.reading.sections)}</div>
+          <div id="glossary">${renderGlossaryHtml(article.reading.glossary, article.uiCopy.glossaryTitle)}</div>
         </article>`;
 }
 
@@ -196,9 +170,9 @@ function renderDossierHighlights(article) {
   const figures = [
     { ...closeFigure(article), note: `${formatChange(article.changePct)} nel mese` },
     longTermAverage != null
-      ? { label: 'Media di lungo periodo', value: formatPrice(article, longTermAverage), note: 'ultime 200 settimane' }
+      ? { label: 'Media di lungo periodo', value: formatPrice(article, longTermAverage), note: `ultime 200 settimane, ${measurementDay(article)}` }
       : changeFigure(article),
-    record != null && { label: 'Distanza dal record', value: formatChange((article.price / record - 1) * 100), note: `record di chiusura: ${formatPrice(article, record)}` },
+    record != null && { label: 'Distanza dal record', value: formatChange(percentBetween(article.price, record)), note: `record di chiusura: ${formatPrice(article, record)}` },
     supportFigure(article),
     resistanceFigure(article)
   ].filter(Boolean);
@@ -233,23 +207,82 @@ export function renderChartSection(article, { assetBase = '../', showAverage = a
 }
 
 function technicalIndicators(article) {
-  const { trend, momentum, volumeVsSma20 } = article;
+  const { trend, momentum, volumeVsSma20, atrPct } = article;
   return [
-    ['RSI (14)', formatDecimal(momentum.rsi), 'Forza del movimento, su una scala da 0 a 100.'],
-    ['EMA 20', formatPrice(article, trend.ema20), 'Media degli ultimi 20 mesi, con più peso ai recenti.'],
-    ['EMA 50', formatPrice(article, trend.ema50), 'La stessa media su 50 mesi.'],
-    ['EMA 200', formatPrice(article, trend.ema200), 'La stessa media su 200 mesi.'],
-    ['ADX', formatDecimal(trend.adx), 'Intensità della tendenza, senza indicarne la direzione.'],
-    ['MACD, istogramma', momentum.macdHist == null ? NOT_AVAILABLE : `${formatInteger(momentum.macdHist)} ${unitOf(article.pair)}`, 'Differenza tra il MACD e la sua linea di segnale.'],
-    ['Volume', volumeVsSma20 == null ? NOT_AVAILABLE : `${decimal.format(volumeVsSma20)} volte la media`, 'Scambi del mese rispetto alla media di 20 mesi.']
+    { name: 'RSI (14)', value: formatDecimal(momentum.rsi), meaning: 'Forza del movimento, su una scala da 0 a 100.' },
+    { name: 'EMA 20', value: formatPrice(article, trend.ema20), meaning: 'Media degli ultimi 20 mesi, con più peso ai recenti.' },
+    { name: 'EMA 50', value: formatPrice(article, trend.ema50), meaning: 'La stessa media su 50 mesi.' },
+    { name: 'EMA 200', value: formatPrice(article, trend.ema200), meaning: 'La stessa media su 200 mesi.' },
+    { name: 'ADX', value: formatDecimal(trend.adx), meaning: 'Intensità della tendenza, senza indicarne la direzione.' },
+    { name: 'MACD, istogramma', value: momentum.macdHist == null ? NOT_AVAILABLE : `${formatInteger(momentum.macdHist)} ${unitOf(article.pair)}`, meaning: 'Differenza tra il MACD e la sua linea di segnale.' },
+    { name: 'Volume', value: volumeVsSma20 == null ? NOT_AVAILABLE : `${decimal.format(volumeVsSma20)} volte la media`, meaning: 'Scambi del mese rispetto alla media di 20 mesi.' },
+    { name: 'Oscillazioni (ATR)', value: atrPct == null ? NOT_AVAILABLE : `${formatDecimal(atrPct)}% del prezzo`, meaning: 'Ampiezza media dei movimenti di un mese.' }
   ];
 }
 
-function renderIndicatorTable(article) {
-  const rows = technicalIndicators(article)
-    .map(([name, value, meaning]) => `<tr><th scope="row">${escapeHtml(name)}<span class="indicator-meaning">${escapeHtml(meaning)}</span></th><td>${escapeHtml(value)}</td></tr>`)
-    .join('');
-  return `<table class="data-table" id="indicator-table"><caption>Indicatori calcolati sulla chiusura di ${escapeHtml(analysedMonth(article))}</caption><thead><tr><th scope="col">Indicatore</th><th scope="col">Valore</th></tr></thead><tbody>${rows}</tbody></table>`;
+function describeZone(article, { low, high }) {
+  return low === high
+    ? 'Un solo prezzo, senza una fascia attorno.'
+    : `Zona da ${integer.format(low)} a ${formatPrice(article, high)}.`;
+}
+
+function levelRow(article, name, level) {
+  return {
+    name,
+    value: formatPrice(article, level.price),
+    valueNote: distanceFromClose(article, level.price),
+    meaning: describeZone(article, level)
+  };
+}
+
+function levelRows(article) {
+  const fromHighest = levels => [...levels].sort((a, b) => b.price - a.price);
+  return [
+    ...fromHighest(article.levels.resistances).map(level => levelRow(article, 'Resistenza', level)),
+    { name: 'Chiusura', value: formatPrice(article, article.price), meaning: `Prezzo di fine ${analysedMonth(article)}.`, highlighted: true },
+    ...fromHighest(article.levels.supports).map(level => levelRow(article, 'Supporto', level))
+  ];
+}
+
+function longTermRows(article) {
+  const { wma200, athClose, daysSinceHalving } = article.cycle;
+  return [
+    wma200 != null && { name: 'Media a 200 settimane', value: formatPrice(article, wma200), meaning: 'Prezzo medio degli ultimi quattro anni circa.' },
+    athClose != null && { name: 'Record di chiusura', value: formatPrice(article, athClose), meaning: 'La chiusura giornaliera più alta finora.' },
+    athClose != null && { name: 'Distanza dal record', value: formatChange(percentBetween(article.price, athClose)), meaning: `Dalla chiusura di ${analysedMonth(article)}.` },
+    daysSinceHalving != null && { name: 'Giorni dall\'ultimo halving', value: integer.format(daysSinceHalving), meaning: 'L\'halving dimezza i nuovi bitcoin, circa ogni quattro anni.' }
+  ].filter(Boolean);
+}
+
+function renderTableRow({ name, value, meaning, valueNote, highlighted }) {
+  const nameNote = meaning ? `<span class="cell-note">${escapeHtml(meaning)}</span>` : '';
+  const distance = valueNote ? `<span class="cell-note">${escapeHtml(valueNote)}</span>` : '';
+  return `<tr${highlighted ? ' class="highlighted"' : ''}><th scope="row">${escapeHtml(name)}${nameNote}</th><td>${escapeHtml(value)}${distance}</td></tr>`;
+}
+
+function renderDataTable({ id, caption, nameHeading, rows }) {
+  return `<table class="data-table" id="${id}"><caption>${escapeHtml(caption)}</caption><thead><tr><th scope="col">${nameHeading}</th><th scope="col">Valore</th></tr></thead><tbody>${rows.map(renderTableRow).join('')}</tbody></table>`;
+}
+
+function renderTechnicalTables(article) {
+  const month = analysedMonth(article);
+  const indicators = renderDataTable({ id: 'indicator-table', caption: `Indicatori calcolati sulla chiusura di ${month}`, nameHeading: 'Indicatore', rows: technicalIndicators(article) });
+  const levels = renderDataTable({ id: 'level-table', caption: 'Supporti e resistenze, ricavati da reazioni passate del prezzo', nameHeading: 'Livello', rows: levelRows(article) });
+  const longTerm = article.cycle
+    ? renderDataTable({ id: 'cycle-table', caption: `Lungo periodo, dati aggiornati: ${measurementDay(article)}`, nameHeading: 'Misura', rows: longTermRows(article) })
+    : '';
+  return `<div class="tech-tables"><div>${indicators}</div><div class="level-data">${levels}</div>${longTerm ? `<div>${longTerm}</div>` : ''}</div>`;
+}
+
+function renderNetworkSection(article) {
+  if (!article.onchain) return '';
+  const { title, body, metrics } = article.onchain;
+  const table = renderDataTable({ id: 'network-table', caption: `Dati della rete Bitcoin, ${analysedMonth(article)}`, nameHeading: 'Misura', rows: metrics.map(([name, value]) => ({ name, value })) });
+  return `<section class="network-section" aria-labelledby="network-title">
+        <h2 id="network-title">${escapeHtml(title)}</h2>
+        <div class="network-copy">${renderParagraphs(body)}</div>
+        ${table}
+      </section>`;
 }
 
 function renderSources(sources) {
@@ -264,12 +297,8 @@ function renderTechnicalData(article) {
     : '';
   return `<section class="tech-section" aria-labelledby="tech-title">
         <details class="tech-details" id="tech-details">
-          <summary><h2 id="tech-title">${escapeHtml(article.uiCopy.asideTitle || 'Dati tecnici')}</h2><span class="tech-hint">Gli indicatori usati nella lettura Pro, spiegati uno per uno</span></summary>
-          ${renderIndicatorTable(article)}
-          <div class="onchain-panel" id="onchain-panel" hidden>
-            <table class="data-table"><caption>Dati della rete Bitcoin nel periodo</caption><thead><tr><th scope="col">Misura</th><th scope="col">Valore</th></tr></thead><tbody id="onchain-list"></tbody></table>
-            <p class="source-note" id="onchain-source"></p>
-          </div>
+          <summary><h2 id="tech-title">${escapeHtml(article.uiCopy.asideTitle)}</h2><span class="tech-hint">Per approfondire: indicatori, livelli e lungo periodo, spiegati uno per uno</span></summary>
+          ${renderTechnicalTables(article)}
         </details>
         <div class="tech-foot">${renderSources(article.sources)}${cycleLink}</div>
       </section>`;
@@ -324,10 +353,11 @@ function renderMainBody(article, allArticles) {
     renderStoryHead(article, allArticles),
     renderReadingLayout(article),
     renderChartSection(article),
+    renderNetworkSection(article),
     renderTechnicalData(article),
-    `<div id="news-host">${renderNewsBlockHtml(article.beginner.newsBlock, article.uiCopy.newsTitle)}</div>`,
+    `<div id="news-host">${renderNewsBlockHtml(article.reading.newsBlock, article.uiCopy.newsTitle)}</div>`,
     renderArchiveSection(article.uiCopy.archiveTitle, allArticles, { currentId: article.id })
-  ].join('\n      ');
+  ].filter(Boolean).join('\n      ');
 }
 
 function renderHead(article) {
@@ -349,7 +379,6 @@ function renderHead(article) {
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">${renderJsonLd(article, SITE_URL)}</script>
   <script src="../data.js" defer></script>
-  <script src="../assets/vendor/qrcode-generator-1.4.4.js" defer></script>
   <script src="../app.js" defer></script>
 </head>`;
 }
@@ -381,7 +410,7 @@ ${renderHead(article)}
 
     ${renderFooter()}
   </div>
-  <noscript><p class="noscript">La lettura Principiante è già visibile. Per il grafico interattivo e la lettura Pro attiva JavaScript nel browser.</p></noscript>
+  <noscript><p class="noscript">I testi e i dati sono già visibili. Per il grafico attiva JavaScript nel browser.</p></noscript>
 </body>
 </html>
 `;

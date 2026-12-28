@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Runs on the machine that hosts the Bitcoin node: writes content/onchain/<id>.json with the aggregates of
-// each closed 1w/1mo period (see lib/onchain.mjs). The GitHub workflow then adds the on-chain section to the
-// Pro reading of the matching article. A period is exported only once it is final: some block after it has
+// each closed month (see lib/onchain.mjs). The GitHub workflow then adds the network section to the
+// matching article. A period is exported only once it is final: some block after it has
 // a median time past past the period end, and its last block has at least `--confirmations` confirmations.
-//   node onlysats-analysis/sync-onchain.mjs [--tf 1w,1mo] [--count 3] [--confirmations 6] [--push] [--dry-run]
+//   node onlysats-analysis/sync-onchain.mjs [--count 3] [--confirmations 6] [--push] [--dry-run]
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify, parseArgs } from 'node:util';

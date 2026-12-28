@@ -1,4 +1,4 @@
-// Beginner reading: three fixed sections in plain Italian, chosen from the data and measured by lib/readability.mjs.
+// Monthly reading: three fixed sections in plain Italian, chosen from the data and measured by lib/readability.mjs.
 // s.price.last is the month close; s.cycle.price is a daily price at s.cycle.asOf, possibly of a day still open.
 // Comparisons use the month close. The daily price appears only when it changes the picture, next to its own date.
 const MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
@@ -42,13 +42,13 @@ const glossary = {
   'Riserva di valore': 'Un bene usato per conservare ricchezza nel tempo. Il prezzo di Bitcoin può comunque oscillare molto.'
 };
 
-const capitalize = text => text[0].toUpperCase() + text.slice(1);
-const joinSentences = sentences => sentences.filter(Boolean).join(' ');
-const joinParagraphs = blocks => blocks.filter(Boolean).join('\n\n');
-const percentFrom = (value, reference) => (value / reference - 1) * 100;
-const inMonth = name => (/^a/.test(name) ? 'ad ' : 'a ') + name;
+export const capitalize = text => text[0].toUpperCase() + text.slice(1);
+export const joinSentences = sentences => sentences.filter(Boolean).join(' ');
+export const joinParagraphs = blocks => blocks.filter(Boolean).join('\n\n');
+export const percentFrom = (value, reference) => (value / reference - 1) * 100;
+export const inMonth = name => (/^a/.test(name) ? 'ad ' : 'a ') + name;
 
-function ofPercent(percent) {
+export function ofPercent(percent) {
   if (/^0/.test(percent)) return `dello ${percent}`;
   return /^(?:8|1(?!\d)|11(?!\d))/.test(percent) ? `dell'${percent}` : `del ${percent}`;
 }
@@ -71,7 +71,7 @@ export function zoneOf({ price, low = price, high = price, highs, lows }) {
     : highs === 0 ? 'lows' : lows === 0 ? 'highs' : 'mixed';
   return { price, low, high, origin };
 }
-export const isInside = (price, zone) => price >= zone.low && price <= zone.high;
+const isInside = (price, zone) => price >= zone.low && price <= zone.high;
 const overlaps = (left, right) => left.low <= right.high && right.low <= left.high;
 function sideReached(price, { support, resistance }) {
   if (price < support.low) return 'support';
@@ -197,7 +197,7 @@ function titlesFor({ f, s, position, month }, label) {
   ];
 }
 
-export function beginnerTitle(ctx, usedTitles) {
+export function writeTitle(ctx, usedTitles) {
   const reading = describeWith(ctx);
   const { name, year } = reading.month;
   const isFresh = title => title && !usedTitles.has(title);
@@ -213,7 +213,7 @@ function writeIntro({ s, f, quote, price, position, month, pickFresh }) {
   const meaning = quote === 'USDT' ? ' (un USDT vale circa un dollaro)' : '';
   const close = `circa ${price(s.price.last)}${meaning}`;
   if (position.direction === 'flat') {
-    return pickFresh('beginner:intro:flat', [
+    return pickFresh('intro:flat', [
       `${capitalize(inMonth(period))} il prezzo di Bitcoin è cambiato poco. Ha chiuso a ${close}, quasi come a fine ${month.previous}.`,
       `Un bitcoin costava ${close} alla fine di ${period}. Un mese prima, a fine ${month.previous}, costava quasi lo stesso.`,
       `${capitalize(period)} è finito quasi dove era cominciato. L'ultimo prezzo del mese è stato di ${close}.`,
@@ -223,7 +223,7 @@ function writeIntro({ s, f, quote, price, position, month, pickFresh }) {
   const words = MOVE_WORDS[position.direction];
   const before = `${f.int(100)} ${quote}`;
   const after = f.int(100 + s.price.changePct);
-  return pickFresh('beginner:intro:move', [
+  return pickFresh('intro:move', [
     `${capitalize(inMonth(period))} Bitcoin ${words.past}: ${before} in bitcoin a fine ${month.previous} ne valevano circa ${after} un mese dopo. Il prezzo ha chiuso a ${close}.`,
     `Chi aveva ${before} in bitcoin a fine ${month.previous} ne aveva circa ${after} a fine ${period}. Alla chiusura del mese un bitcoin costava ${close}.`,
     `Un bitcoin costava ${close} alla fine di ${period}, ${words.compared} che a fine ${month.previous}. In quel mese ${before} in bitcoin sono diventati circa ${after}.`,
@@ -237,13 +237,13 @@ function describeCrossing({ s, price, position, month, pickFresh }) {
   const isDistinct = roundPrice(crossedPrice) !== roundPrice(s.price.last);
   const level = isDistinct ? `, intorno a ${price(crossedPrice)}` : '';
   if (closeCrossed === 'support') {
-    return joinSentences([pickFresh('beginner:crossing:support', [
+    return joinSentences([pickFresh('crossing:support', [
       `Bitcoin ha chiuso ${month.name} sotto il supporto indicato ${inMonth(month.previous)}${level}.`,
       `Il supporto indicato ${inMonth(month.previous)}${level}${level && ','} non ha tenuto: ${month.name} ha chiuso più in basso.`,
       `A fine ${month.name} il prezzo era sceso sotto il supporto indicato ${inMonth(month.previous)}${level}.`
     ]), DEFINITIONS.support[origin]]);
   }
-  return joinSentences([pickFresh('beginner:crossing:resistance', [
+  return joinSentences([pickFresh('crossing:resistance', [
     `Bitcoin ha chiuso ${month.name} sopra la resistenza indicata ${inMonth(month.previous)}${level}.`,
     `La resistenza indicata ${inMonth(month.previous)}${level}${level && ','} è stata superata: ${month.name} ha chiuso più in alto.`,
     `A fine ${month.name} il prezzo era salito sopra la resistenza indicata ${inMonth(month.previous)}${level}.`
@@ -260,7 +260,7 @@ function describeMonthPath({ s, price, position, month, pickFresh }) {
   // The tested zone brings one more price into the reading, so the month extremes go without theirs.
   const showsExtremes = !position.closeTests;
   const amount = value => (showsExtremes ? `, circa ${price(value)}` : '');
-  return pickFresh('beginner:path', [
+  return pickFresh('path', [
     isNearLow && `Bitcoin ha chiuso ${month.name} vicino al prezzo più basso del mese${amount(low)}.`,
     isNearHigh && `Bitcoin ha chiuso ${month.name} vicino al prezzo più alto del mese${amount(high)}.`,
     showsExtremes && recovered && `Durante ${month.name} il prezzo è sceso fino a circa ${price(low)}, ma ha chiuso più in alto di dove era partito.`,
@@ -273,13 +273,13 @@ function describeMonthPath({ s, price, position, month, pickFresh }) {
 function describeActivity({ s, month, pickFresh }) {
   const swing = (s.price.high - s.price.low) / s.volatility.atr;
   if (swing >= 1.25) {
-    return pickFresh('beginner:wild', [
+    return pickFresh('wild', [
       `Per Bitcoin ${month.name} è stato un mese più agitato della media recente.`,
       `Il prezzo di ${month.name} ha oscillato più che nella media degli ultimi mesi.`
     ]);
   }
   if (swing <= 0.75) {
-    return pickFresh('beginner:calm', [
+    return pickFresh('calm', [
       `Per Bitcoin ${month.name} è stato un mese più tranquillo della media recente.`,
       `Il prezzo di ${month.name} ha oscillato meno che nella media degli ultimi mesi.`
     ]);
@@ -293,12 +293,12 @@ function compareWithPreviousMonth({ position, month, pickFresh }) {
   if (previousDirection === 'flat') return `Il mese prima, ${month.previous}, era stato quasi fermo.`;
   const { noun } = MOVE_WORDS[previousDirection];
   if (previousDirection === direction) {
-    return pickFresh('beginner:previous:same', [
+    return pickFresh('previous:same', [
       `Anche ${month.previous} era finito in ${noun}.`,
       `Con ${month.previous}, sono almeno due mesi di fila in ${noun}.`
     ]);
   }
-  return pickFresh('beginner:previous:opposite', [
+  return pickFresh('previous:opposite', [
     `${capitalize(month.previous)} invece era finito in ${noun}.`,
     `Il mese arriva dopo il ${noun} di ${month.previous}.`
   ]);
@@ -309,7 +309,7 @@ function writeRecentPrice({ s, f, price, position, pickFresh }) {
   const day = f.raw(onDay(s.cycle.asOf));
   const recent = price(s.cycle.price);
   const isHigher = position.recentGapPct > 0;
-  return pickFresh('beginner:recent', [
+  return pickFresh('recent', [
     `${capitalize(day)} il prezzo era già ${isHigher ? 'salito' : 'sceso'} a circa ${recent}.`,
     `Dopo la fine del mese il prezzo si è mosso ancora: ${day} era a circa ${recent}.`
   ]);
@@ -328,7 +328,7 @@ function writeAverage({ s, f, price, month, pickFresh }) {
   const isDated = daysAfterMonth(s.meta.asOf, asOf) > AVERAGE_DATE_TOLERANCE_DAYS;
   const value = `intorno a ${price(wma200)}${isDated ? ` ${f.raw(onDay(asOf))}` : ''}`;
   if (Math.abs(percentFrom(last, wma200)) <= ON_AVERAGE_PCT) {
-    return pickFresh('beginner:average:on', [
+    return pickFresh('average:on', [
       `A fine ${month.name} il prezzo era quasi uguale al${AVERAGE}, ${value}.`,
       `Bitcoin ha chiuso ${month.name} a poca distanza dal${AVERAGE}, ${value}.`
     ]);
@@ -336,12 +336,12 @@ function writeAverage({ s, f, price, month, pickFresh }) {
   const isAbove = last > wma200;
   const side = isAbove ? 'sopra' : 'sotto';
   if (isAbove !== open > wma200) {
-    return pickFresh('beginner:average:crossed', [
+    return pickFresh('average:crossed', [
       `Durante ${month.name} Bitcoin è ${isAbove ? 'salito' : 'sceso'} ${side} ${AVERAGE}, ${value}.`,
       `Bitcoin aveva cominciato ${month.name} ${isAbove ? 'sotto' : 'sopra'} ${AVERAGE}, ${value}. Lo ha chiuso ${side}.`
     ]);
   }
-  return pickFresh('beginner:average:side', [
+  return pickFresh('average:side', [
     `Il prezzo ha chiuso ${month.name} ${side} ${AVERAGE}, ${value}.`,
     `Alla fine di ${month.name} il prezzo resta ${side} ${AVERAGE}, ${value}.`,
     `Il prezzo di fine ${month.name} è più ${isAbove ? 'alto' : 'basso'} del${AVERAGE}, ${value}.`,
@@ -355,7 +355,7 @@ function writeRecord({ s, position, month, pickFresh }) {
   const longChange = s.price.change20BarsPct;
   const comparison = !s.cycle && Math.abs(longChange) > FLAT_PCT
     ? `Venti mesi prima di ${month.name} costava di ${longChange > 0 ? 'meno' : 'più'}.` : '';
-  return joinSentences([pickFresh('beginner:record', [
+  return joinSentences([pickFresh('record', [
     `A fine ${month.name} Bitcoin ${record}.`,
     `Il prezzo di fine ${month.name} ${record}.`,
     `Con la chiusura di ${month.name}, Bitcoin ${record}.`
@@ -365,7 +365,7 @@ function writeRecord({ s, position, month, pickFresh }) {
 function writeScarcity({ f, position, pickFresh }) {
   if (position.closeCrossed || position.recentCrossed || position.recentIsNews) return '';
   const supply = `${f.int(21)} milioni`;
-  return pickFresh('beginner:scarcity', [
+  return pickFresh('scarcity', [
     `I bitcoin non saranno mai più di ${supply}: per questo alcuni li considerano un modo per conservare valore nel tempo.`,
     `Esiste un tetto di ${supply} di bitcoin, e chi li vede come riserva di valore parte da questo limite.`,
     'Circa ogni quattro anni l\'halving dimezza i nuovi bitcoin creati, quindi la loro quantità cresce sempre più lentamente.'
@@ -379,7 +379,7 @@ function writeLongTerm(reading) {
   const averageCrossed = Boolean(s.cycle) && (s.price.last > s.cycle.wma200) !== (s.price.open > s.cycle.wma200);
   const opening = averageCrossed ? 'average'
     : position.recordGapPct < NEAR_RECORD_PCT ? 'record'
-      : pickFresh('beginner:horizon', ['average', 'record']);
+      : pickFresh('horizon', ['average', 'record']);
   const facts = opening === 'average' ? [average, record] : [record, average];
   return joinParagraphs([joinSentences(facts), writeScarcity(reading)]);
 }
@@ -403,18 +403,18 @@ function describeLocation({ price, zones, position, month, pickFresh }, kind) {
     return closeTests === kind ? '' : `A fine ${month.name} il calcolo automatico indica la stessa zona come ${words.as}.`;
   }
   if (insideOf === kind) {
-    return pickFresh(`beginner:${kind}:inside`, [
+    return pickFresh(`${kind}:inside`, [
       `Il prezzo di fine ${month.name} è già dentro una zona ${words.of}, intorno a ${level}.`,
       `Alla chiusura di ${month.name} il prezzo si trova in una zona ${words.of}, intorno a ${level}.`
     ]);
   }
   if (closeCrossed && closeCrossed !== kind && overlaps(zones[kind], previousZones[closeCrossed])) {
-    return pickFresh(`beginner:${kind}:flipped`, [
+    return pickFresh(`${kind}:flipped`, [
       `La zona ${words.flipped} ${inMonth(month.name)}, intorno a ${level}, ora è indicata come ${words.as}.`,
       `Intorno a ${level}, la zona ${words.flipped} ${inMonth(month.name)} diventa ${words.a}.`
     ]);
   }
-  return pickFresh(`beginner:${kind}`, [
+  return pickFresh(`${kind}`, [
     `${words.side} la chiusura di ${month.name} c'è ${words.a} intorno a ${level}.`,
     `Intorno a ${level} il calcolo automatico indica ${words.a}.`,
     `Il calcolo automatico colloca ${words.a} intorno a ${level}, ${words.side.toLowerCase()} la chiusura.`
@@ -435,7 +435,7 @@ function writeLevel(reading, kind) {
   const words = LEVEL_WORDS[kind];
   const definition = definitionFor(reading, kind);
   if (!position.isUseful[kind]) {
-    return joinSentences([pickFresh(`beginner:${kind}:far`, [
+    return joinSentences([pickFresh(`${kind}:far`, [
       `${words.side} la chiusura di ${month.name} il calcolo automatico non indica ${words.a} utile a poca distanza.`,
       `Per ${month.name} il calcolo automatico non trova ${words.a} utile a poca distanza dalla chiusura.`
     ]), definition]);
@@ -459,7 +459,7 @@ function describeContinuity({ price, position, month, pickFresh }) {
     ]);
   }
   if (!position.staysBetweenPreviousZones) return '';
-  return pickFresh('beginner:continuity', [
+  return pickFresh('continuity', [
     `${capitalize(month.name)} ha chiuso tra le due zone di prezzo indicate ${inMonth(month.previous)}.`,
     `Le due zone di prezzo indicate ${inMonth(month.previous)} hanno tenuto: ${month.name} ha chiuso nel mezzo.`
   ]);
@@ -468,20 +468,20 @@ function describeContinuity({ price, position, month, pickFresh }) {
 function describeWhatWouldChange({ position, pickFresh }) {
   const { isUseful, insideOf } = position;
   if (isUseful.support && isUseful.resistance) {
-    return pickFresh('beginner:change:both', [
+    return pickFresh('change:both', [
       'Una chiusura mensile oltre una di queste due zone cambierebbe la lettura.',
       'La lettura cambia se un mese chiude sotto il supporto o sopra la resistenza.',
       !insideOf && 'Finché i mesi chiudono tra il supporto e la resistenza, la lettura resta simile.'
     ]);
   }
   if (isUseful.support) {
-    return pickFresh('beginner:change:support', [
+    return pickFresh('change:support', [
       'Un mese chiuso sotto il supporto sarebbe un segno di debolezza.',
       'La lettura peggiorerebbe con una chiusura mensile sotto il supporto.'
     ]);
   }
   if (isUseful.resistance) {
-    return pickFresh('beginner:change:resistance', [
+    return pickFresh('change:resistance', [
       'Un mese chiuso sopra la resistenza sarebbe un segno di forza.',
       'La lettura migliorerebbe con una chiusura mensile sopra la resistenza.'
     ]);
@@ -494,7 +494,7 @@ function writeWhatToWatch(reading) {
   const closest = supDist <= resDist ? 'support' : 'resistance';
   const opening = position.insideOf ?? position.recentCrossed ?? closest;
   const other = opening === 'support' ? 'resistance' : 'support';
-  const disclaimer = pickFresh('beginner:disclaimer', [
+  const disclaimer = pickFresh('disclaimer', [
     'Questa lettura è solo informativa, senza previsioni o consigli di investimento.',
     'Sono dati passati, senza previsioni o consigli di investimento.'
   ]);
@@ -514,7 +514,7 @@ function glossaryFor(texts) {
     .map(([term, meaning]) => ({ term, meaning }));
 }
 
-export function writeBeginnerReading(ctx) {
+export function writeReading(ctx) {
   const reading = describeWith(ctx);
   const intro = writeIntro(reading);
   const bodies = [writeWhatHappened(reading), writeLongTerm(reading), writeWhatToWatch(reading)];
@@ -525,10 +525,10 @@ export function writeBeginnerReading(ctx) {
   };
 }
 
-export function beginnerNewsIntro({ s, f, pickFresh }) {
+export function writeNewsIntro({ s, f, pickFresh }) {
   const { name, year } = monthNames(s.meta.asOf);
   const period = f.raw(`${name} ${year}`);
-  return pickFresh('beginner:news', [
+  return pickFresh('news', [
     `Qui trovi alcune notizie uscite ${inMonth(period)}. Servono come contesto e non vanno lette come la causa dei movimenti del prezzo.`,
     `Queste notizie sono uscite ${inMonth(period)}. Danno un contesto al mese, ma i dati non dicono che abbiano causato i movimenti del prezzo.`
   ]);
