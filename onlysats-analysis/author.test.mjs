@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { makeArticle, buildUiCopy, miniSummary, TEMPLATES, VOICES } from './author.mjs';
-import { DEFINITIONS, SECTION_TITLES } from './lib/beginner.mjs';
+import { DEFINITIONS, SECTION_TITLES, zoneOf } from './lib/beginner.mjs';
 import { createFacts, verifyTokens } from './lib/facts.mjs';
 import { usableItem, selectNews, candleWindow, categorizeNews, loadNews } from './lib/news.mjs';
 import { readabilityProblems } from './lib/readability.mjs';
@@ -30,22 +30,34 @@ assert.throws(() => makeArticle(weeklyReport, paths('btc-1w-2026-10-01'), {}), /
 const beginnerText = ({ beginner }) => [beginner.intro, ...beginner.sections.map(section => section.body)].join('\n\n');
 const sentencesOf = article => [beginnerText(article), article.beginner.newsBlock?.intro ?? '']
   .flatMap(text => text.split(/\n{2,}|(?<=[.!?])\s+/)).filter(Boolean);
-const repeatable = sentence => Object.values(DEFINITIONS).includes(sentence) || /previsioni o consigli/.test(sentence);
+const definitionsOf = kind => Object.values(DEFINITIONS[kind]);
+const allDefinitions = [...definitionsOf('support'), ...definitionsOf('resistance')];
+const repeatable = sentence => allDefinitions.includes(sentence) || /previsioni o consigli/.test(sentence);
 const sharedSentences = (left, right) => {
   const seen = new Set(sentencesOf(left));
   return sentencesOf(right).filter(sentence => seen.has(sentence) && !repeatable(sentence));
 };
-function assertBeginner(article) {
+const originsOf = (summary, kind) => (summary ? [zoneOf(summary.structure[`${kind}s`][0]).origin] : []);
+function assertDefinitions(text, id, summary, previousSummary) {
+  for (const kind of ['support', 'resistance']) {
+    const used = Object.keys(DEFINITIONS[kind]).filter(origin => text.includes(DEFINITIONS[kind][origin]));
+    assert.ok(used.length >= 1, `definizione mancante su ${id}`);
+    const trueOrigins = ['unknown', ...originsOf(summary, kind), ...originsOf(previousSummary, kind)];
+    for (const origin of used) assert.ok(trueOrigins.includes(origin), `definizione falsa (${kind} ${origin}) su ${id}`);
+  }
+  for (const definition of allDefinitions) assert.ok(text.split(definition).length <= 2, `definizione ripetuta su ${id}`);
+}
+function assertBeginner(article, summary, previousSummary) {
   const { title, id, beginner } = article;
   const text = beginnerText(article);
   assert.deepEqual(readabilityProblems({ title, ...beginner }), [], id);
   assert.deepEqual(beginner.sections.map(section => section.title), SECTION_TITLES, id);
   assert.equal([text, beginner.newsBlock?.intro].join('\n').match(/previsioni|consigli/g).length, 2, `una sola avvertenza su ${id}`);
   assert.match(beginner.sections[2].body, /\n\n[^\n]*previsioni o consigli di investimento\.$/, id);
-  for (const definition of Object.values(DEFINITIONS)) assert.equal(text.split(definition).length, 2, `definizione mancante o ripetuta su ${id}`);
+  assertDefinitions(text, id, summary, previousSummary);
   assert.ok(beginner.glossary.length >= 3, id);
   for (const { term } of beginner.glossary) assert.ok(text.toLowerCase().includes(term.toLowerCase()), `${term} assente su ${id}`);
-  assert.doesNotMatch(text, /prim[oa] (?:supporto|resistenza)|conta soprattutto|nuovo record|moderato/, id);
+  assert.doesNotMatch(text, /prim[oa] (?:supporto|resistenza)|nessun altr|non c'è (?:nulla|niente)|conta soprattutto|nuovo record|moderato/, id);
   assert.doesNotMatch(`${title}\n${text}`, /\ba a(?:prile|gosto)|\bdi il\b|\bdel (?:0,|1,|1%|8|11[,%])|undefined|NaN|null|false/, id);
 }
 
@@ -58,7 +70,7 @@ function publishInOrder(reports, news = []) {
   reports.forEach((summary, index) => {
     const id = `btc-1mo-${summary.meta.asOfIso.slice(0, 10)}`;
     const article = makeArticle(summary, paths(id), { news, history: published, previousSummary: reports[index - 1] });
-    assertBeginner(article);
+    assertBeginner(article, summary, reports[index - 1]);
     if (published.length) assert.deepEqual(sharedSentences(published[0], article), [], `frasi ripetute su ${id}`);
     published.unshift(article);
   });
@@ -66,17 +78,28 @@ function publishInOrder(reports, news = []) {
 }
 const realArticles = publishInOrder(summaries, publishedNews);
 const [august, september, october, november] = realArticles.map(beginnerText);
-assert.match(realArticles[3].beginner.sections[0].body, /^[^.]*(?:\.\d{3}[^.]*)?\bsupporto indicato a ottobre, intorno a 64\.400 USDT/, 'il supporto perso apre novembre');
-assert.match(november, /calcolo automatico non (?:indica|trova) un supporto utile a poca distanza/);
-assert.doesNotMatch(november, /16\.[34]\d\d|60\.957|61\.000/);
+assert.match(realArticles[3].beginner.sections[0].body, /^[^.]*(?:\.\d{3}[^.]*)?\bsupporto indicato a ottobre, intorno a 74\.100 USDT/, 'il supporto perso apre novembre');
+assert.match(november, /(?:già dentro|si trova in) una zona di supporto, intorno a 58\.900 USDT/, 'la chiusura cade nella zona 57.800–60.000');
+assert.doesNotMatch(november, /Sotto la chiusura|sotto la chiusura|60\.957|61\.000/);
 assert.match(november, /vale meno della metà del suo record/);
-assert.match(september, /zone di prezzo indicate ad agosto/);
+assert.match(september, /resistenza indicata ad agosto, intorno a 82\.900 USDT/);
+assert.ok(september.includes(DEFINITIONS.support.highs), 'il supporto di settembre è un vecchio massimo superato');
+assert.doesNotMatch(september, /gli acquisti hanno frenato/);
+assert.match(october, /supporto indicato a settembre, intorno a 82\.900 USDT/);
 assert.match(october, /circa 77\.600 USDT/);
 assert.doesNotMatch(august, /ultimi quattro anni|record/);
+
+// The Pro conditions use the outer edges of the zones, as the crossing test in the Beginner reading does.
+const proText = ({ pro }) => [pro.intro, ...pro.sections.map(section => section.body)].join('\n');
+for (const edge of ['57.800', '69.000']) assert.ok(proText(realArticles[3]).includes(edge), `bordo ${edge} assente nella Pro di novembre`);
+assert.match(proText(realArticles[3]), /dentro la zona(?: di supporto)? S1/);
 
 // Without the previous report there is no continuity claim; a report that is not the previous month is refused.
 assert.doesNotMatch(beginnerText(makeArticle(summaries[3], paths('btc-1mo-alone'), {})), /ottobre era|indicat[oaie] a ottobre/);
 assert.throws(() => makeArticle(summaries[3], paths('btc-1mo-gap'), { previousSummary: summaries[1] }), /non contiguo/);
+
+const zone = (price, { halfWidth = 0, highs = 1, lows = 1 } = {}) => ({ price, low: price - halfWidth, high: price + halfWidth, highs, lows });
+const setNearest = (s, kind, level) => Object.assign(s.structure[`${kind}s`][0], level);
 
 // Hypothetical months after November: a month built from the one before, with its own close, levels and daily price.
 function followingMonth(before, { ratio, support, resistance, dailyRatio = 1, day = 1 }) {
@@ -89,36 +112,61 @@ function followingMonth(before, { ratio, support, resistance, dailyRatio = 1, da
   s.meta.asOfIso = `${at(1, 1).toISOString().slice(0, 10)} 00:00 UTC`;
   Object.assign(s.price, { open, last, high: Math.max(open, last) * 1.03, low: Math.min(open, last) * 0.96, changePct: (ratio - 1) * 100 });
   Object.assign(s.cycle, { asOf: `${at(2, day).toISOString().slice(0, 10)} 00:00 UTC`, price: last * dailyRatio });
-  s.structure.supports[0].price = support;
-  s.structure.resistances[0].price = resistance;
+  setNearest(s, 'support', support);
+  setNearest(s, 'resistance', resistance);
   return s;
 }
-const recovery = followingMonth(summaries[3], { ratio: 1.16, support: 64700, resistance: 109588 });
-const relapse = followingMonth(recovery, { ratio: 0.93, support: 57900, resistance: 74000, dailyRatio: 0.95, day: 6 });
+const recovery = followingMonth(summaries[3], { ratio: 1.16, support: zone(64900, { halfWidth: 200 }), resistance: zone(109588, { lows: 0 }) });
+const relapse = followingMonth(recovery, { ratio: 0.93, support: zone(57900), resistance: zone(74000), dailyRatio: 0.95, day: 6 });
 const [, , december, january] = publishInOrder([summaries[2], summaries[3], recovery, relapse]).map(beginnerText);
-assert.match(december, /resistenza indicata a novembre, intorno a 66\.700 USDT/);
+assert.match(december, /resistenza indicata a novembre, intorno a 66\.900 USDT/);
 assert.match(december, /non (?:indica|trova) una resistenza utile a poca distanza/);
 assert.match(january, /supporto indicato a dicembre/);
 assert.match(january, /6 febbraio 2027 (?:il prezzo era già sceso|era) a circa 61\.100 USDT/);
 assert.match(january, /intorno a 68\.400 USDT il 6 febbraio 2027/);
-const still = followingMonth(summaries[3], { ratio: 1.004, support: 16381, resistance: 66737 });
-const slide = followingMonth(still, { ratio: 0.8, support: 40000, resistance: 60000 });
-publishInOrder([summaries[3], still, slide]);
+const still = followingMonth(summaries[3], { ratio: 1.004, support: zone(16381), resistance: zone(66737) });
+const slide = followingMonth(still, { ratio: 0.8, support: zone(40000), resistance: zone(60000) });
+const [, stillText] = publishInOrder([summaries[3], still, slide]).map(beginnerText);
+assert.match(stillText, /calcolo automatico non (?:indica|trova) un supporto utile a poca distanza/);
+assert.doesNotMatch(stillText, /16\.[34]\d\d/);
+assert.match(stillText, /Dicembre ha chiuso dentro il supporto indicato a novembre, intorno a 58\.900 USDT: lo sta mettendo alla prova/);
+
+// A zone counts as lost or passed only beyond its edge; without edges the average price is the reference.
+const close = summaries[3].price.last;
+const afterNovember = (ratio, levels) => {
+  const s = followingMonth(summaries[3], { ratio, ...levels });
+  return beginnerText(publishInOrder([summaries[3], s])[1]);
+};
+const below = zone(48595, { halfWidth: 405 });
+assert.match(afterNovember(58000 / close, { support: below, resistance: zone(58900, { halfWidth: 1100, highs: 0, lows: 2 }) }), /lo sta mettendo alla prova[^]*stessa zona come resistenza/);
+const lost = afterNovember(57000 / close, { support: below, resistance: zone(58900, { halfWidth: 1100, highs: 0, lows: 2 }) });
+assert.match(lost, /supporto indicato a novembre/);
+assert.match(lost, /zona persa a dicembre/);
+assert.ok(lost.includes(DEFINITIONS.resistance.lows), 'una resistenza di soli minimi è un vecchio sostegno');
+assert.match(afterNovember(68000 / close, { support: zone(66927, { halfWidth: 2073, highs: 2, lows: 0 }), resistance: zone(74143) }), /la resistenza indicata a novembre, intorno a 66\.900 USDT: la sta mettendo alla prova/);
+const withoutEdges = summary => {
+  const s = structuredClone(summary);
+  for (const level of [...s.structure.supports, ...s.structure.resistances]) for (const key of ['low', 'high', 'highs', 'lows']) delete level[key];
+  return s;
+};
+const [, , , legacyNovember] = publishInOrder(summaries.map(withoutEdges)).map(beginnerText);
+assert.match(legacyNovember, /supporto indicato a ottobre, intorno a 74\.100 USDT/);
+assert.doesNotMatch(legacyNovember, /dentro|si trova in una zona|gli acquisti hanno frenato/);
 
 // Edge cases around the daily price and the record.
 const variant = change => {
   const s = structuredClone(base[0]);
   change(s);
   const article = makeArticle(s, paths('btc-1mo-variant'), {});
-  assertBeginner(article);
+  assertBeginner(article, s);
   return beginnerText(article);
 };
-assert.match(variant(s => { s.structure.resistances[0].price = s.price.last * 1.1; s.cycle.price = s.price.last * 1.12; }), /Il 1° novembre 2026 il prezzo aveva già superato questa zona: era a circa 86\.900 USDT/);
+assert.match(variant(s => { setNearest(s, 'resistance', zone(s.price.last * 1.1)); s.cycle.price = s.price.last * 1.12; }), /Il 1° novembre 2026 il prezzo aveva già superato questa zona: era a circa 86\.900 USDT/);
 assert.match(variant(s => { s.cycle.price = s.structure.supports[0].price * 0.98; }), /Il 1° novembre 2026 il prezzo era già sceso sotto questa zona/);
 assert.match(variant(s => { s.cycle.athClose = s.price.last; s.cycle.price = s.price.last * 0.99; }), /al suo prezzo di chiusura più alto/);
 assert.match(variant(s => { s.cycle.price = s.cycle.athClose = s.price.last * 1.02; }), /vicino ai suoi prezzi più alti/);
 assert.doesNotMatch(variant(s => { s.cycle.price = s.cycle.athClose = s.price.last * 1.2; }), /record/);
-assert.doesNotMatch(variant(s => { s.price.changePct = 0.4; }), /100 USDT|0,4/);
+assert.doesNotMatch(variant(s => { s.price.changePct = 0.4; }), /(?<!\.)100 USDT|0,4/);
 
 // Telegram summary: month named by its close, plain words, and the line notify-telegram.mjs replaces with the link.
 const telegram = miniSummary(summaries[3], realArticles[3]).split('\n');
@@ -199,13 +247,14 @@ for (let i = 0; i < 40; i++) {
   s.price.changePct = (i - 20) * 1.4;
   s.momentum.rsi = 20 + i * 1.8;
   s.volume.vsSma20 = 0.4 + i * 0.05;
-  s.structure.supports[0].price = s.price.last * (1 - (0.01 + (i % 7) * 0.04));
-  s.structure.resistances[0].price = s.price.last * (1 + (0.01 + (i % 5) * 0.05));
+  const halfWidth = s.price.last * 0.02;
+  setNearest(s, 'support', zone(s.price.last * (1 - (0.01 + (i % 7) * 0.04)), { halfWidth, highs: i % 3, lows: (i + 1) % 3 }));
+  setNearest(s, 'resistance', zone(s.price.last * (1 + (0.01 + (i % 5) * 0.05)), { halfWidth, highs: (i + 1) % 3, lows: i % 3 }));
   const id = `btc-1mo-${s.meta.asOfIso.slice(0, 10)}`;
   const monthDigests = [{ ...digests[0], publishedAt: new Date(Date.UTC(year, month, 15, 19)).toISOString() }];
   const a = makeArticle(s, paths(id), { news: i % 2 ? monthDigests : [], history, previousSummary: previousReport });
+  assertBeginner(a, s, previousReport);
   previousReport = s;
-  assertBeginner(a);
   assert.equal(Boolean(a.beginner.newsBlock), i % 2 === 1);
   assert.ok(TEMPLATES.includes(a.style.template));
   assert.ok(VOICES.includes(a.style.voice));

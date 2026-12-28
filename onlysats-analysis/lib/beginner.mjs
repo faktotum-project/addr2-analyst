@@ -3,9 +3,20 @@
 // Comparisons use the month close. The daily price appears only when it changes the picture, next to its own date.
 const MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 export const SECTION_TITLES = ['Cosa è successo', 'Dove siamo nel lungo periodo', 'Cosa osservare'];
+// A zone is made of past highs, past lows or both, and each case needs a definition that is true for it.
 export const DEFINITIONS = {
-  support: 'Un supporto è una zona in cui in passato gli acquisti hanno frenato la discesa.',
-  resistance: 'Una resistenza è una zona in cui in passato le vendite hanno frenato la salita.'
+  support: {
+    lows: 'Un supporto è una zona in cui in passato gli acquisti hanno frenato la discesa.',
+    highs: 'Qui il supporto è un vecchio ostacolo: una zona che aveva frenato la salita e che, una volta superata, può fare da sostegno.',
+    mixed: 'Un supporto è una zona che può frenare la discesa: qui in passato il prezzo ha cambiato direzione sia scendendo sia salendo.',
+    unknown: 'Un supporto è una zona che può frenare la discesa, perché in passato il prezzo ci ha già cambiato direzione.'
+  },
+  resistance: {
+    highs: 'Una resistenza è una zona in cui in passato le vendite hanno frenato la salita.',
+    lows: 'Qui la resistenza è un vecchio sostegno: una zona che aveva frenato la discesa e che, una volta persa, può fare da ostacolo.',
+    mixed: 'Una resistenza è una zona che può frenare la salita: qui in passato il prezzo ha cambiato direzione sia salendo sia scendendo.',
+    unknown: 'Una resistenza è una zona che può frenare la salita, perché in passato il prezzo ci ha già cambiato direzione.'
+  }
 };
 
 const FLAT_PCT = 2;
@@ -25,8 +36,8 @@ const glossary = {
   'Chiusura': 'L\'ultimo prezzo del periodo. Quella mensile è il prezzo alla fine dell\'ultimo giorno del mese.',
   'USDT': 'Una moneta digitale che segue il valore del dollaro.',
   'Media degli ultimi quattro anni': 'Il prezzo medio di circa quattro anni. Serve a guardare oltre il singolo mese.',
-  'Supporto': 'Zona di prezzo in cui in passato gli acquisti hanno frenato la discesa. Può cedere.',
-  'Resistenza': 'Zona di prezzo in cui in passato le vendite hanno frenato la salita. Può essere superata.',
+  'Supporto': 'Zona di prezzo sotto o attorno alla chiusura che può frenare una discesa. Può cedere.',
+  'Resistenza': 'Zona di prezzo sopra o attorno alla chiusura che può frenare una salita. Può essere superata.',
   'Halving': 'Il dimezzamento dei nuovi bitcoin creati con ogni blocco. Avviene circa ogni quattro anni.',
   'Riserva di valore': 'Un bene usato per conservare ricchezza nel tempo. Il prezzo di Bitcoin può comunque oscillare molto.'
 };
@@ -52,6 +63,19 @@ function onDay(isoDate) {
   const [year, month, day] = String(isoDate).slice(0, 10).split('-').map(Number);
   const article = day === 8 || day === 11 ? 'l\'' : 'il ';
   return `${article}${day === 1 ? '1°' : day} ${MONTHS[month - 1]} ${year}`;
+}
+
+// Reports written before the zones had edges only carry the average price of each level.
+export function zoneOf({ price, low = price, high = price, highs, lows }) {
+  const origin = highs === undefined || lows === undefined ? 'unknown'
+    : highs === 0 ? 'lows' : lows === 0 ? 'highs' : 'mixed';
+  return { price, low, high, origin };
+}
+export const isInside = (price, zone) => price >= zone.low && price <= zone.high;
+const overlaps = (left, right) => left.low <= right.high && right.low <= left.high;
+function sideReached(price, { support, resistance }) {
+  if (price < support.low) return 'support';
+  return price > resistance.high ? 'resistance' : null;
 }
 
 function daysAfterMonth(asOfSeconds, isoDate) {
@@ -105,37 +129,36 @@ function describeRecord({ s, ath }) {
 }
 
 function readPosition(ctx) {
-  const { s, ath, support, resistance, supDist, resDist, previous } = ctx;
+  const { s, ath, zones, supDist, resDist, previous } = ctx;
   const { cycle, price } = s;
   const recent = cycle?.price ?? null;
-  const supportIsUseful = supDist <= USEFUL_LEVEL_PCT;
-  const resistanceIsUseful = resDist <= USEFUL_LEVEL_PCT;
-  const recentCrossed = recent === null ? null
-    : supportIsUseful && recent < support ? 'support'
-      : resistanceIsUseful && recent > resistance ? 'resistance' : null;
+  const isUseful = { support: supDist <= USEFUL_LEVEL_PCT, resistance: resDist <= USEFUL_LEVEL_PCT };
+  const recentSide = recent === null ? null : sideReached(recent, zones);
+  const recentCrossed = isUseful[recentSide] ? recentSide : null;
   const recentGapPct = recent === null ? 0 : percentFrom(recent, price.last);
-  const previousLevels = previous && {
-    support: previous.structure.supports[0].price,
-    resistance: previous.structure.resistances[0].price
+  const previousZones = previous && {
+    support: zoneOf(previous.structure.supports[0]),
+    resistance: zoneOf(previous.structure.resistances[0])
   };
-  const closeCrossed = !previousLevels ? null
-    : price.last < previousLevels.support ? 'support'
-      : price.last > previousLevels.resistance ? 'resistance' : null;
+  const closeCrossed = previousZones ? sideReached(price.last, previousZones) : null;
+  const kinds = ['support', 'resistance'];
+  const closeTests = previousZones ? kinds.find(kind => isInside(price.last, previousZones[kind])) ?? null : null;
   return {
     direction: directionOf(price.changePct),
     previousDirection: previous ? directionOf(previous.price.changePct) : null,
     record: describeRecord(ctx),
     recordGapPct: -percentFrom(price.last, ath),
-    supportIsUseful,
-    resistanceIsUseful,
+    isUseful,
+    insideOf: kinds.find(kind => isInside(price.last, zones[kind])) ?? null,
     recentCrossed,
     recentIsNews: recentCrossed === null && Math.abs(recentGapPct) > DATED_PRICE_GAP_PCT,
     recentGapPct,
-    previousLevels,
+    previousZones,
     closeCrossed,
-    staysBetweenPreviousLevels: Boolean(previous) && closeCrossed === null
-      && previousLevels.support >= previous.price.last * (1 - USEFUL_LEVEL_PCT / 100)
-      && previousLevels.resistance <= previous.price.last * (1 + USEFUL_LEVEL_PCT / 100)
+    closeTests,
+    staysBetweenPreviousZones: Boolean(previous) && closeCrossed === null && closeTests === null
+      && previousZones.support.price >= previous.price.last * (1 - USEFUL_LEVEL_PCT / 100)
+      && previousZones.resistance.price <= previous.price.last * (1 + USEFUL_LEVEL_PCT / 100)
   };
 }
 
@@ -209,8 +232,8 @@ function writeIntro({ s, f, quote, price, position, month, pickFresh }) {
 }
 
 function describeCrossing({ s, price, position, month, pickFresh }) {
-  const { closeCrossed, previousLevels } = position;
-  const crossedPrice = previousLevels[closeCrossed];
+  const { closeCrossed, previousZones } = position;
+  const { price: crossedPrice, origin } = previousZones[closeCrossed];
   const isDistinct = roundPrice(crossedPrice) !== roundPrice(s.price.last);
   const level = isDistinct ? `, intorno a ${price(crossedPrice)}` : '';
   if (closeCrossed === 'support') {
@@ -218,13 +241,13 @@ function describeCrossing({ s, price, position, month, pickFresh }) {
       `Bitcoin ha chiuso ${month.name} sotto il supporto indicato ${inMonth(month.previous)}${level}.`,
       `Il supporto indicato ${inMonth(month.previous)}${level}${level && ','} non ha tenuto: ${month.name} ha chiuso più in basso.`,
       `A fine ${month.name} il prezzo era sceso sotto il supporto indicato ${inMonth(month.previous)}${level}.`
-    ]), DEFINITIONS.support]);
+    ]), DEFINITIONS.support[origin]]);
   }
   return joinSentences([pickFresh('beginner:crossing:resistance', [
     `Bitcoin ha chiuso ${month.name} sopra la resistenza indicata ${inMonth(month.previous)}${level}.`,
     `La resistenza indicata ${inMonth(month.previous)}${level}${level && ','} è stata superata: ${month.name} ha chiuso più in alto.`,
     `A fine ${month.name} il prezzo era salito sopra la resistenza indicata ${inMonth(month.previous)}${level}.`
-  ]), DEFINITIONS.resistance]);
+  ]), DEFINITIONS.resistance[origin]]);
 }
 
 function describeMonthPath({ s, price, position, month, pickFresh }) {
@@ -234,11 +257,14 @@ function describeMonthPath({ s, price, position, month, pickFresh }) {
   const isNearHigh = place >= 0.8 && percentFrom(high, last) <= MONTH_EXTREME_PCT;
   const recovered = position.direction === 'up' && percentFrom(low, open) < -WICK_PCT;
   const faded = position.direction === 'down' && percentFrom(high, open) > WICK_PCT;
+  // The tested zone brings one more price into the reading, so the month extremes go without theirs.
+  const showsExtremes = !position.closeTests;
+  const amount = value => (showsExtremes ? `, circa ${price(value)}` : '');
   return pickFresh('beginner:path', [
-    isNearLow && `Bitcoin ha chiuso ${month.name} vicino al prezzo più basso del mese, circa ${price(low)}.`,
-    isNearHigh && `Bitcoin ha chiuso ${month.name} vicino al prezzo più alto del mese, circa ${price(high)}.`,
-    recovered && `Durante ${month.name} il prezzo è sceso fino a circa ${price(low)}, ma ha chiuso più in alto di dove era partito.`,
-    faded && `${capitalize(inMonth(month.name))} il prezzo è salito fino a circa ${price(high)}, ma ha chiuso più in basso di dove era partito.`,
+    isNearLow && `Bitcoin ha chiuso ${month.name} vicino al prezzo più basso del mese${amount(low)}.`,
+    isNearHigh && `Bitcoin ha chiuso ${month.name} vicino al prezzo più alto del mese${amount(high)}.`,
+    showsExtremes && recovered && `Durante ${month.name} il prezzo è sceso fino a circa ${price(low)}, ma ha chiuso più in alto di dove era partito.`,
+    showsExtremes && faded && `${capitalize(inMonth(month.name))} il prezzo è salito fino a circa ${price(high)}, ma ha chiuso più in basso di dove era partito.`,
     !isNearLow && place < 0.5 && `Il prezzo di fine ${month.name} è più vicino al minimo del mese che al massimo.`,
     !isNearHigh && place >= 0.5 && `Il prezzo di fine ${month.name} è più vicino al massimo del mese che al minimo.`
   ]);
@@ -360,37 +386,79 @@ function writeLongTerm(reading) {
 
 const LEVEL_WORDS = {
   support: {
-    side: 'Sotto', a: 'un supporto', broken: 'era già sceso sotto questa zona'
+    side: 'Sotto', a: 'un supporto', of: 'di supporto', as: 'supporto', that: 'il supporto indicato',
+    test: 'lo sta mettendo alla prova', broken: 'era già sceso sotto questa zona', flipped: 'superata'
   },
   resistance: {
-    side: 'Sopra', a: 'una resistenza', broken: 'aveva già superato questa zona'
+    side: 'Sopra', a: 'una resistenza', of: 'di resistenza', as: 'resistenza', that: 'la resistenza indicata',
+    test: 'la sta mettendo alla prova', broken: 'aveva già superato questa zona', flipped: 'persa'
   }
 };
 
-function writeLevel(reading, kind) {
-  const { s, f, price, position, month, pickFresh } = reading;
+function describeLocation({ price, zones, position, month, pickFresh }, kind) {
+  const { closeCrossed, closeTests, insideOf, previousZones } = position;
   const words = LEVEL_WORDS[kind];
-  const definition = position.closeCrossed === kind ? '' : DEFINITIONS[kind];
-  if (!position[`${kind}IsUseful`]) {
+  const level = price(zones[kind].price);
+  if (closeTests && overlaps(zones[kind], previousZones[closeTests])) {
+    return closeTests === kind ? '' : `A fine ${month.name} il calcolo automatico indica la stessa zona come ${words.as}.`;
+  }
+  if (insideOf === kind) {
+    return pickFresh(`beginner:${kind}:inside`, [
+      `Il prezzo di fine ${month.name} è già dentro una zona ${words.of}, intorno a ${level}.`,
+      `Alla chiusura di ${month.name} il prezzo si trova in una zona ${words.of}, intorno a ${level}.`
+    ]);
+  }
+  if (closeCrossed && closeCrossed !== kind && overlaps(zones[kind], previousZones[closeCrossed])) {
+    return pickFresh(`beginner:${kind}:flipped`, [
+      `La zona ${words.flipped} ${inMonth(month.name)}, intorno a ${level}, ora è indicata come ${words.as}.`,
+      `Intorno a ${level}, la zona ${words.flipped} ${inMonth(month.name)} diventa ${words.a}.`
+    ]);
+  }
+  return pickFresh(`beginner:${kind}`, [
+    `${words.side} la chiusura di ${month.name} c'è ${words.a} intorno a ${level}.`,
+    `Intorno a ${level} il calcolo automatico indica ${words.a}.`,
+    `Il calcolo automatico colloca ${words.a} intorno a ${level}, ${words.side.toLowerCase()} la chiusura.`
+  ]);
+}
+
+// A definition already given for the previous month's zone of the same kind and origin is not repeated.
+function definitionFor({ zones, position }, kind) {
+  const { closeCrossed, closeTests, previousZones, isUseful } = position;
+  const alreadyDefined = [closeCrossed, closeTests].includes(kind);
+  if (!isUseful[kind]) return alreadyDefined ? '' : DEFINITIONS[kind].unknown;
+  const { origin } = zones[kind];
+  return alreadyDefined && previousZones[kind].origin === origin ? '' : DEFINITIONS[kind][origin];
+}
+
+function writeLevel(reading, kind) {
+  const { s, f, price, zones, position, month, pickFresh } = reading;
+  const words = LEVEL_WORDS[kind];
+  const definition = definitionFor(reading, kind);
+  if (!position.isUseful[kind]) {
     return joinSentences([pickFresh(`beginner:${kind}:far`, [
       `${words.side} la chiusura di ${month.name} il calcolo automatico non indica ${words.a} utile a poca distanza.`,
       `Per ${month.name} il calcolo automatico non trova ${words.a} utile a poca distanza dalla chiusura.`
     ]), definition]);
   }
-  const level = price(reading[kind]);
-  const location = pickFresh(`beginner:${kind}`, [
-    `${words.side} la chiusura di ${month.name} c'è ${words.a} intorno a ${level}.`,
-    `Intorno a ${level} il calcolo automatico indica ${words.a}.`,
-    `Il calcolo automatico colloca ${words.a} intorno a ${level}, ${words.side.toLowerCase()} la chiusura.`
-  ]);
-  if (position.recentCrossed !== kind) return joinSentences([location, definition]);
+  const location = describeLocation(reading, kind);
+  const context = location && definition;
+  if (position.recentCrossed !== kind) return joinSentences([location, context]);
   const recent = price(s.cycle.price);
-  const amount = recent === level ? '' : `: era a circa ${recent}`;
-  return joinSentences([location, definition, `${capitalize(f.raw(onDay(s.cycle.asOf)))} il prezzo ${words.broken}${amount}.`]);
+  const amount = position.closeTests || recent === price(zones[kind].price) ? '' : `: era a circa ${recent}`;
+  return joinSentences([location, context, `${capitalize(f.raw(onDay(s.cycle.asOf)))} il prezzo ${words.broken}${amount}.`]);
 }
 
-function describeContinuity({ position, month, pickFresh }) {
-  if (!position.staysBetweenPreviousLevels) return '';
+function describeContinuity({ price, position, month, pickFresh }) {
+  const { closeTests, previousZones } = position;
+  if (closeTests) {
+    const words = LEVEL_WORDS[closeTests];
+    const zone = previousZones[closeTests];
+    return joinSentences([
+      `${capitalize(month.name)} ha chiuso dentro ${words.that} ${inMonth(month.previous)}, intorno a ${price(zone.price)}: ${words.test}.`,
+      DEFINITIONS[closeTests][zone.origin]
+    ]);
+  }
+  if (!position.staysBetweenPreviousZones) return '';
   return pickFresh('beginner:continuity', [
     `${capitalize(month.name)} ha chiuso tra le due zone di prezzo indicate ${inMonth(month.previous)}.`,
     `Le due zone di prezzo indicate ${inMonth(month.previous)} hanno tenuto: ${month.name} ha chiuso nel mezzo.`
@@ -398,21 +466,21 @@ function describeContinuity({ position, month, pickFresh }) {
 }
 
 function describeWhatWouldChange({ position, pickFresh }) {
-  const { supportIsUseful, resistanceIsUseful } = position;
-  if (supportIsUseful && resistanceIsUseful) {
+  const { isUseful, insideOf } = position;
+  if (isUseful.support && isUseful.resistance) {
     return pickFresh('beginner:change:both', [
-      'Una chiusura mensile fuori da queste due zone cambierebbe la lettura.',
+      'Una chiusura mensile oltre una di queste due zone cambierebbe la lettura.',
       'La lettura cambia se un mese chiude sotto il supporto o sopra la resistenza.',
-      'Finché i mesi chiudono tra il supporto e la resistenza, la lettura resta simile.'
+      !insideOf && 'Finché i mesi chiudono tra il supporto e la resistenza, la lettura resta simile.'
     ]);
   }
-  if (supportIsUseful) {
+  if (isUseful.support) {
     return pickFresh('beginner:change:support', [
       'Un mese chiuso sotto il supporto sarebbe un segno di debolezza.',
       'La lettura peggiorerebbe con una chiusura mensile sotto il supporto.'
     ]);
   }
-  if (resistanceIsUseful) {
+  if (isUseful.resistance) {
     return pickFresh('beginner:change:resistance', [
       'Un mese chiuso sopra la resistenza sarebbe un segno di forza.',
       'La lettura migliorerebbe con una chiusura mensile sopra la resistenza.'
@@ -424,14 +492,14 @@ function describeWhatWouldChange({ position, pickFresh }) {
 function writeWhatToWatch(reading) {
   const { supDist, resDist, position, pickFresh } = reading;
   const closest = supDist <= resDist ? 'support' : 'resistance';
-  const opening = position.recentCrossed ?? closest;
+  const opening = position.insideOf ?? position.recentCrossed ?? closest;
   const other = opening === 'support' ? 'resistance' : 'support';
   const disclaimer = pickFresh('beginner:disclaimer', [
     'Questa lettura è solo informativa, senza previsioni o consigli di investimento.',
     'Sono dati passati, senza previsioni o consigli di investimento.'
   ]);
   return joinParagraphs([
-    position.recentCrossed ? '' : describeContinuity(reading),
+    position.recentCrossed && !position.closeTests ? '' : describeContinuity(reading),
     writeLevel(reading, opening),
     writeLevel(reading, other),
     describeWhatWouldChange(reading),

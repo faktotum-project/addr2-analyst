@@ -1,7 +1,22 @@
 // Narrative angles. Each story reads one aspect of the report, says how notable it is (salience),
 // and offers several genuinely distinct phrasings for the Pro reading. Numbers come only
 // from ctx.s (the btc-ta summary) through ctx.f formatters; nothing predicts or explains price moves.
+import { isInside } from './beginner.mjs';
+
 const where = (price, level) => price >= level ? 'sopra' : 'sotto';
+
+const count = (f, value, one, many) => `${f.int(value)} ${value === 1 ? one : many}`;
+
+function describeTouches(f, level) {
+  const total = `${f.int(level.touches)} pivot`;
+  if (level.highs === undefined) return total;
+  const parts = [
+    level.highs && count(f, level.highs, 'massimo', 'massimi'),
+    level.lows && count(f, level.lows, 'minimo', 'minimi')
+  ].filter(Boolean);
+  return `${total} (${parts.join(', ')})`;
+}
+const zoneRange = (q, zone) => (zone.low === zone.high ? '' : `, zona ${q(zone.low)}–${q(zone.high)}`);
 
 export const stories = [
   {
@@ -60,22 +75,27 @@ export const stories = [
   {
     key: 'resistance_near',
     salience: ({ resDist }) => resDist <= 5 ? 1 - resDist / 5.5 : 0,
-    build({ s, f, q, pickFresh, resistance, resDist }) {
-      const r = s.structure.resistances[0];
+    build({ s, f, q, pickFresh, resistance, resDist, zones }) {
+      const level = s.structure.resistances[0];
       const next = s.structure.resistances[1];
-      const nextDist = next ? (next.price / s.price.last - 1) * 100 : null;
+      const inside = isInside(s.price.last, zones.resistance);
+      const range = zoneRange(q, zones.resistance);
+      const touches = describeTouches(f, level);
+      const other = next ? ` Tra i livelli elencati segue R2 a ${q(next.price)} (${f.pct((next.price / s.price.last - 1) * 100)}).` : '';
       return {
         lead: pickFresh('resistance_near:lead', [
-          `Il prezzo è a ${f.abs(resDist)} dalla prima resistenza.`,
-          `La prima resistenza, ${q(resistance)}, si trova molto vicina alla chiusura.`,
-          `Sopra il prezzo attuale resta poco margine prima dell'ostacolo a ${q(resistance)}.`
+          inside && `La chiusura è già dentro la zona di resistenza R1, intorno a ${q(resistance)}.`,
+          inside && `Il prezzo sta mettendo alla prova la zona R1, con media a ${q(resistance)}.`,
+          !inside && `Il prezzo è a ${f.abs(resDist)} dalla media della resistenza più vicina.`,
+          !inside && `La resistenza più vicina, ${q(resistance)}, si trova a ${f.abs(resDist)} dalla chiusura.`,
+          !inside && `Sopra la chiusura resta poco margine prima dell'ostacolo a ${q(resistance)}.`
         ]),
         pro: {
-          title: pickFresh('resistance_near:pt', ['Resistenza prossima', 'R1 e livelli superiori', 'Test della prima resistenza']),
+          title: pickFresh('resistance_near:pt', ['Resistenza prossima', 'R1 e livelli superiori', 'Test della resistenza più vicina']),
           body: pickFresh('resistance_near:p', [
-            `R1 ${q(resistance)} (${f.pct(resDist)}, ${f.int(r.touches)} tocchi, ultimo ${f.date(r.lastTouch)}), forza ${f.n1(r.strength)}.${next ? ` R2 ${q(next.price)} a ${f.pct(nextDist)}.` : ''}`,
-            `Prima resistenza ravvicinata a ${q(resistance)} (${f.pct(resDist)} dal close), testata ${f.int(r.touches)} volte fino al ${f.date(r.lastTouch)} (forza ${f.n1(r.strength)}).${next ? ` Livello successivo ${q(next.price)} (${f.pct(nextDist)}).` : ''}`,
-            `Area di offerta R1 in ${q(resistance)} (+${f.abs(resDist)}), ${f.int(r.touches)} reazioni registrate, ultima il ${f.date(r.lastTouch)}, punteggio forza ${f.n1(r.strength)}.${next ? ` Sopra, R2 a ${q(next.price)} (${f.pct(nextDist)}).` : ''}`
+            `R1 ${q(resistance)} (${f.pct(resDist)})${range}: ${touches}, ultimo ${f.date(level.lastTouch)}, forza ${f.n1(level.strength)}.${other}`,
+            `Resistenza più vicina a ${q(resistance)} (${f.pct(resDist)} dal close)${range}. Contiene ${touches} fino al ${f.date(level.lastTouch)}, con forza ${f.n1(level.strength)}.${other}`,
+            `Zona R1 con media ${q(resistance)} (${f.pct(resDist)})${range}. Pivot raccolti: ${touches}, ultimo ${f.date(level.lastTouch)}; punteggio forza ${f.n1(level.strength)}.${other}`
           ])
         }
       };
@@ -84,22 +104,27 @@ export const stories = [
   {
     key: 'support_near',
     salience: ({ supDist }) => supDist <= 5 ? 1 - supDist / 5.5 : 0,
-    build({ s, f, q, pickFresh, support, supDist }) {
-      const r = s.structure.supports[0];
+    build({ s, f, q, pickFresh, support, supDist, zones }) {
+      const level = s.structure.supports[0];
       const next = s.structure.supports[1];
-      const nextDist = next ? (1 - next.price / s.price.last) * 100 : null;
+      const inside = isInside(s.price.last, zones.support);
+      const range = zoneRange(q, zones.support);
+      const touches = describeTouches(f, level);
+      const other = next ? ` Tra i livelli elencati segue S2 a ${q(next.price)} (${f.pct((next.price / s.price.last - 1) * 100)}).` : '';
       return {
         lead: pickFresh('support_near:lead', [
-          `Il prezzo è a ${f.abs(supDist)} dal supporto più vicino.`,
-          `Il supporto più vicino, ${q(support)}, dista appena ${f.abs(supDist)}.`,
-          `Sotto la chiusura c'è poco spazio prima dell'area di supporto a ${q(support)}.`
+          inside && `La chiusura è già dentro la zona di supporto S1, intorno a ${q(support)}.`,
+          inside && `Il prezzo sta mettendo alla prova la zona S1, con media a ${q(support)}.`,
+          !inside && `Il prezzo è a ${f.abs(supDist)} dalla media del supporto più vicino.`,
+          !inside && `Il supporto più vicino, ${q(support)}, dista ${f.abs(supDist)} dalla chiusura.`,
+          !inside && `Sotto la chiusura c'è poco spazio prima dell'area di supporto a ${q(support)}.`
         ]),
         pro: {
-          title: pickFresh('support_near:pt', ['Supporto prossimo', 'S1 e livelli inferiori', 'Test del primo supporto']),
+          title: pickFresh('support_near:pt', ['Supporto prossimo', 'S1 e livelli inferiori', 'Test del supporto più vicino']),
           body: pickFresh('support_near:p', [
-            `S1 ${q(support)} (${f.pct(-supDist)}, ${f.int(r.touches)} tocchi, ultimo ${f.date(r.lastTouch)}), forza ${f.n1(r.strength)}.${next ? ` S2 ${q(next.price)} a ${f.pct(-nextDist)}.` : ''}`,
-            `Primo supporto ravvicinato a ${q(support)} (${f.pct(-supDist)} dal close), ${f.int(r.touches)} contatti fino al ${f.date(r.lastTouch)}, forza ${f.n1(r.strength)}.${next ? ` Fascia successiva S2 a ${q(next.price)} (${f.pct(-nextDist)}).` : ''}`,
-            `Area di domanda S1 a ${q(support)} (${f.pct(-supDist)}), testata ${f.int(r.touches)} volte, ultimo test ${f.date(r.lastTouch)} (forza ${f.n1(r.strength)}).${next ? ` Sotto, S2 in area ${q(next.price)} (${f.pct(-nextDist)}).` : ''}`
+            `S1 ${q(support)} (${f.pct(-supDist)})${range}: ${touches}, ultimo ${f.date(level.lastTouch)}, forza ${f.n1(level.strength)}.${other}`,
+            `Supporto più vicino a ${q(support)} (${f.pct(-supDist)} dal close)${range}. Contiene ${touches} fino al ${f.date(level.lastTouch)}, con forza ${f.n1(level.strength)}.${other}`,
+            `Zona S1 con media ${q(support)} (${f.pct(-supDist)})${range}. Pivot raccolti: ${touches}, ultimo ${f.date(level.lastTouch)}; punteggio forza ${f.n1(level.strength)}.${other}`
           ])
         }
       };

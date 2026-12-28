@@ -5,7 +5,7 @@
 // Every figure is recorded by lib/facts.mjs and verified before returning.
 import { createFacts, verifyTokens, collectStrings } from './lib/facts.mjs';
 import { stories } from './lib/stories.mjs';
-import { beginnerNewsIntro, beginnerTitle, monthNames, writeBeginnerReading } from './lib/beginner.mjs';
+import { beginnerNewsIntro, beginnerTitle, isInside, monthNames, writeBeginnerReading, zoneOf } from './lib/beginner.mjs';
 import { candleWindow, selectNews } from './lib/news.mjs';
 import { previousPeriodStart } from './lib/onchain.mjs';
 
@@ -27,6 +27,8 @@ const periods = {
 };
 
 const biasName = bias => ({ bullish: 'rialzista', bearish: 'ribassista', neutral: 'neutro' })[bias] || 'neutro';
+// Levels are rounded to the unit in the report, so the average of a zone around the close can land just past it.
+const LEVEL_ROUNDING = 1;
 const amountFormat = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 });
 const percentShort = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -126,13 +128,17 @@ function longTerm(ctx, usedKeys) {
 }
 
 function levels(ctx) {
-  const { f, p, q, pickFresh, support, resistance, supDist, resDist } = ctx;
+  const { s, f, p, q, pickFresh, support, resistance, supDist, resDist, zones } = ctx;
+  const floor = q(zones.support.low);
+  const ceiling = q(zones.resistance.high);
+  const tested = isInside(s.price.last, zones.support) ? 'S1' : isInside(s.price.last, zones.resistance) ? 'R1' : null;
+  const position = tested ? ` La chiusura è già dentro la zona ${tested}.` : '';
   return {
     title: pickFresh('levels:pt', ['Livelli e condizioni', 'Scenario condizionale', 'Soglie operative di lettura', 'Corridoio S1/R1']),
     body: pickFresh('levels:p', [
-      `Supporto ${q(support)} (${f.pct(-supDist)}); resistenza ${q(resistance)} (${f.pct(resDist)}). Una chiusura sopra la resistenza rafforzerebbe la lettura rialzista, una chiusura sotto il supporto la indebolirebbe. Le zone provengono da pivot storici e non sono obiettivi garantiti.`,
-      `Condizioni: close ${p.adj} > ${q(resistance)} rafforza il rialzo; close < ${q(support)} lo indebolisce. Distanze dal prezzo: ${f.pct(resDist)} / ${f.pct(-supDist)}. Livelli da pivot, non target.`,
-      `Mappa pivot: S1 a ${q(support)} (${f.pct(-supDist)}) e R1 a ${q(resistance)} (${f.pct(resDist)}). Finché il close ${p.adj} rimane interno alla fascia, lo scenario resta invariato; la rottura confermata in chiusura impone una rivalutazione.`
+      `Supporto ${q(support)} (${f.pct(-supDist)}); resistenza ${q(resistance)} (${f.pct(resDist)}). Una chiusura sopra ${ceiling}, bordo alto della resistenza, rafforzerebbe la lettura rialzista; una sotto ${floor}, bordo basso del supporto, la indebolirebbe.${position} Le zone provengono da pivot storici e non sono obiettivi garantiti.`,
+      `Condizioni: close ${p.adj} > ${ceiling} rafforza il rialzo; close < ${floor} lo indebolisce (bordi esterni di R1 e S1). Medie delle zone: ${q(resistance)} (${f.pct(resDist)}) e ${q(support)} (${f.pct(-supDist)}).${position} Livelli da pivot, non target.`,
+      `Mappa pivot: S1 a ${q(support)} (${f.pct(-supDist)}) e R1 a ${q(resistance)} (${f.pct(resDist)}). Finché il close ${p.adj} rimane tra ${floor} e ${ceiling}, lo scenario resta invariato;${position && ` la chiusura è già dentro la zona ${tested};`} la rottura confermata in chiusura impone una rivalutazione.`
     ])
   };
 }
@@ -205,7 +211,8 @@ export function makeArticle(summary, paths, options = {}) {
   }
   const support = s.structure.supports?.[0]?.price;
   const resistance = s.structure.resistances?.[0]?.price;
-  if (!Number.isFinite(support) || !Number.isFinite(resistance) || support >= s.price.last || resistance <= s.price.last) {
+  if (!Number.isFinite(support) || !Number.isFinite(resistance)
+    || support > s.price.last + LEVEL_ROUNDING || resistance < s.price.last - LEVEL_ROUNDING) {
     throw new Error('Supporto o resistenza principale non valido nel report.');
   }
   if (!Number.isFinite(s.trend.ema20) || !Number.isFinite(s.momentum.rsi) || !Number.isFinite(s.momentum.macdHist)) {
@@ -247,6 +254,7 @@ export function makeArticle(summary, paths, options = {}) {
   const note = stale ? ` Le metriche di ciclo sono calcolate al ${f.date(s.cycle.asOf)}, con il prezzo a ${q(ref)}.` : '';
   const ctx = {
     s, f, p, q, px, quote, pick, pickFresh, rng, ath, ref, note, support, resistance, previous,
+    zones: { support: zoneOf(s.structure.supports[0]), resistance: zoneOf(s.structure.resistances[0]) },
     up: s.price.changePct >= 0,
     supDist: (1 - support / s.price.last) * 100,
     resDist: (resistance / s.price.last - 1) * 100
