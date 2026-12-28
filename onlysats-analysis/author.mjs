@@ -1,9 +1,11 @@
 // Editorial copy derived only from a btc-ta summary (plus Addr1 digest items for context).
-// No live price or forecast is inferred. Template, voice, angle, title, section order, UI copy
-// and phrasing vary from article to article using recent history to avoid repetition; every
-// figure is recorded by lib/facts.mjs and verified before returning.
+// No live price or forecast is inferred. Template, voice, angle, title and phrasing vary from article
+// to article using recent history to avoid repetition, and so does the section order of the Pro reading.
+// The Beginner reading (lib/beginner.mjs) and the UI copy keep the same structure every month.
+// Every figure is recorded by lib/facts.mjs and verified before returning.
 import { createFacts, verifyTokens, collectStrings } from './lib/facts.mjs';
-import { stories, glossary } from './lib/stories.mjs';
+import { stories } from './lib/stories.mjs';
+import { beginnerNewsIntro, beginnerTitle, writeBeginnerReading } from './lib/beginner.mjs';
 import { candleWindow, selectNews } from './lib/news.mjs';
 
 export const TEMPLATES = ['editorial', 'briefing', 'dossier', 'levels'];
@@ -17,8 +19,8 @@ export const VOICES = ['cronaca', 'mappa', 'contesto'];
 
 const periods = {
   '1mo': {
-    adj: 'mensile', bar: 'mensile', bars: 'barre mensili', pl: 'mesi', unit: 'singoli mesi', label: 'mensile',
-    the: 'il mese', Cap: 'Il mese', a: 'un mese', in: 'nel mese', of: 'del mese', prev: 'il mese precedente', toPrev: 'al mese precedente',
+    adj: 'mensile', pl: 'mesi', label: 'mensile',
+    the: 'il mese', Cap: 'Il mese', in: 'nel mese', of: 'del mese', toPrev: 'al mese precedente',
     count: 120, bigMove: 24, newsMax: 6, newsView: 'timeline'
   }
 };
@@ -73,56 +75,16 @@ function chooseVoice(history, rng) {
   return freshOne[Math.floor(rng() * freshOne.length)];
 }
 
-export function buildUiCopy(template, voice, tf, seed) {
-  const rng = seeded(hash(`${seed}:uicopy:${template}:${voice}`));
-  const pick = list => list[Math.floor(rng() * list.length)];
-  const isMonthly = tf === '1mo';
-  const byTemplate = {
-    editorial: {
-      chartKicker: pick(['IL GRAFICO', 'LA TRAIETTORIA', 'ANDAMENTO CHIUSURE']),
-      chartTitle: pick(['Il prezzo nel suo contesto', 'Dove cade la chiusura sul grafico', 'Il percorso delle ultime barre']),
-      readingKicker: pick(['LA LETTURA', 'I PUNTI CHIAVE', 'ANALISI']),
-      readingTitle: pick(['L\'analisi, passo per passo', 'Cosa raccontano i numeri del periodo', 'Quadro della candela chiusa']),
-      asideKicker: pick(['NEL REPORT', 'DATI IN BREVE', 'INDICATORI'])
-    },
-    briefing: {
-      chartKicker: pick(['CRUSCOTTO GRAFICO', 'CURVA E LIVELLI', 'SERIE DEL PREZZO']),
-      chartTitle: pick(['Prezzo e indicatori a colpo d\'occhio', 'La serie chiusa e i suoi parametri', 'Quadro tecnico del periodo']),
-      readingKicker: pick(['SCHEDE DI LETTURA', 'I BLOCCHI TECNICI', 'DETTAGLIO INDICATORI']),
-      readingTitle: pick(['I blocchi dell\'analisi', 'Ogni segnale, letto uno per uno', 'Scheda completa della candela']),
-      asideKicker: pick(['PARAMETRI', 'QUADRO INDICATORI', 'VALORI CHIAVE'])
-    },
-    dossier: {
-      chartKicker: pick(['ORIZZONTE STORICO', 'LA SERIE LUNGA', 'GRAFICO DI PERIODO']),
-      chartTitle: pick(['Il prezzo sullo sfondo del ciclo', 'La chiusura vista sul medio-lungo periodo', 'Percorso pluriennale e soglie']),
-      readingKicker: pick(['CAPITOLI DEL REPORT', 'DOSSIER', 'LETTURA DI FONDO']),
-      readingTitle: pick(['I capitoli dell\'analisi', 'Oltre la singola barra', 'Lettura ragionata del periodo']),
-      asideKicker: pick(['DATI DI RIFERIMENTO', 'SCHEDA DEL REPORT', 'METRICHE'])
-    },
-    levels: {
-      chartKicker: pick(['MAPPA PREZZO', 'CORRIDOIO E LIVELLI', 'GRAFICO DEI LIVELLI']),
-      chartTitle: pick(['Il corridoio tra supporto e resistenza', 'Dove si muove il prezzo tra le soglie', 'Le aree osservate sul grafico']),
-      readingKicker: pick(['SCENARI E LETTURA', 'ANALISI DEI LIVELLI', 'NOTE SUL QUADRO']),
-      readingTitle: pick(['Come leggere le soglie e il momentum', 'Livelli osservati e contesto tecnico', 'Il quadro attorno al prezzo']),
-      asideKicker: pick(['SOGLIE E METRICHE', 'DATI TECNICI', 'NEL REPORT'])
-    }
-  }[template] || {};
+const NEWS_TITLE = 'Le notizie del mese';
 
-  const glossaryTitle = pick(['Parole da conoscere', 'Glossario essenziale', 'Termini usati qui', 'Piccolo vocabolario']);
-  const newsKicker = isMonthly
-    ? pick(['CRONOLOGIA DEL MESE', 'TIMELINE NOTIZIE', 'FATTI DEL MESE'])
-    : pick(['RASSEGNA SETTIMANALE', 'FUORI DAL GRAFICO', 'DAI DIGEST ONLYSATS']);
-  const newsTitle = isMonthly
-    ? pick(['I fatti del mese, in ordine di data', 'Timeline dai digest OnlySats', 'Cosa è successo lungo il mese'])
-    : pick(['Le notizie della settimana, per tema', 'Rassegna dai digest OnlySats', 'Cosa è accaduto fuori dal grafico']);
-  const archiveTitle = pick(['Tutte le analisi', 'Archivio delle uscite', 'Le analisi precedenti']);
-
+export function buildUiCopy(template, voice) {
   return {
-    ...byTemplate,
-    glossaryTitle,
-    newsKicker,
-    newsTitle,
-    archiveTitle,
+    chartTitle: 'Il prezzo mese per mese',
+    readingTitle: 'La lettura del mese',
+    asideTitle: 'Dati tecnici',
+    glossaryTitle: 'Parole usate qui',
+    newsTitle: NEWS_TITLE,
+    archiveTitle: 'Tutte le analisi',
     templateLabel: TEMPLATE_LABELS[template] || 'Analisi',
     voice
   };
@@ -134,119 +96,44 @@ function longTerm(ctx, usedKeys) {
   const multiple = s.price.last / s.price.rangeLow;
   const gap = (ref / ath - 1) * 100;
   const facets = {
-    minimum: {
-      b: pickFresh('lt:min:b', [
-        `Nelle ${f.int(s.meta.bars)} ${p.bars} del report il prezzo è passato da un minimo di ${q(s.price.rangeLow)} a ${px}: circa ${f.times(multiple)} il minimo della serie.`,
-        `Allargando la finestra a tutte le ${f.int(s.meta.bars)} ${p.bars} del report, il percorso parte da ${q(s.price.rangeLow)} e arriva a ${px}, cioè circa ${f.times(multiple)} quel minimo.`,
-        `Sull'intero arco delle ${f.int(s.meta.bars)} ${p.bars} raccolte nel report, la quota attuale (${px}) vale circa ${f.times(multiple)} il punto più basso di ${q(s.price.rangeLow)}.`
-      ]),
-      p: pickFresh('lt:min:p', [
-        `Minimo della serie ${q(s.price.rangeLow)}, prezzo attuale circa ${f.times(multiple)} quel minimo su ${f.int(s.meta.bars)} barre ${s.meta.timeframe}.`,
-        `Su ${f.int(s.meta.bars)} barre ${s.meta.timeframe}, range storico dal minimo ${q(s.price.rangeLow)} al close ${px} (${f.times(multiple)} il minimo).`
-      ])
-    },
-    drawdown: {
-      b: gap > -0.1
-        ? pickFresh('lt:dd_top:b', [
-            `Il prezzo è sui massimi della serie (${q(ath)}): anche nei momenti più forti conviene ricordare che il percorso non è mai stato lineare.`,
-            `Siamo a ridosso del record di chiusura (${q(ath)}), dopo una storia segnata comunque da ampie correzioni lungo la strada.`
-          ])
-        : pickFresh('lt:dd:b', [
-            `Il percorso non è stato lineare: oggi il prezzo è ancora ${f.abs(gap)} sotto la chiusura più alta della serie (${q(ath)}).`,
-            `Le fasi di ritracciamento restano parte del quadro: rispetto alla chiusura record di ${q(ath)}, oggi lo scarto è del ${f.abs(gap)}.`,
-            `La volatilità si vede anche nello scarto dai massimi: Bitcoin resta ${f.abs(gap)} sotto la chiusura più alta registrata (${q(ath)}).`
-          ]),
-      p: pickFresh('lt:dd:p', [
-        `Drawdown dal massimo di chiusura (${q(ath)}): ${f.pct(gap)}.`,
-        `Distanza dall'ATH di chiusura (${q(ath)}): ${f.pct(gap)}.`
-      ])
-    }
+    minimum: pickFresh('lt:min:p', [
+      `Minimo della serie ${q(s.price.rangeLow)}, prezzo attuale circa ${f.times(multiple)} quel minimo su ${f.int(s.meta.bars)} barre ${s.meta.timeframe}.`,
+      `Su ${f.int(s.meta.bars)} barre ${s.meta.timeframe}, range storico dal minimo ${q(s.price.rangeLow)} al close ${px} (${f.times(multiple)} il minimo).`
+    ]),
+    drawdown: pickFresh('lt:dd:p', [
+      `Drawdown dal massimo di chiusura (${q(ath)}): ${f.pct(gap)}.`,
+      `Distanza dall'ATH di chiusura (${q(ath)}): ${f.pct(gap)}.`
+    ])
   };
   if (c) {
-    facets.halving = {
-      b: pickFresh('lt:halving:b', [
-        `L'ultimo halving, il dimezzamento dei nuovi bitcoin emessi, risale al ${f.date(c.halving.last)}: da allora sono passati ${f.int(c.halving.daysSince)} giorni, circa il ${f.abs(c.halving.cycleProgressPct)} del ciclo stimato.`,
-        `Dal dimezzamento dell'emissione del ${f.date(c.halving.last)} sono trascorsi ${f.int(c.halving.daysSince)} giorni, pari a circa il ${f.abs(c.halving.cycleProgressPct)} del ciclo quadriennale stimato.`,
-        `L'orologio del protocollo segna ${f.int(c.halving.daysSince)} giorni dall'halving del ${f.date(c.halving.last)}, attorno al ${f.abs(c.halving.cycleProgressPct)} del ciclo stimato.`
-      ]),
-      p: pickFresh('lt:halving:p', [
-        `Halving ${f.date(c.halving.last)}, ${f.int(c.halving.daysSince)} giorni fa (${f.abs(c.halving.cycleProgressPct)} del ciclo stimato; prossimo stimato ${f.date(c.halving.nextEstimate)}).`,
-        `Avanzamento ciclo post-halving (${f.date(c.halving.last)}): ${f.int(c.halving.daysSince)} giorni, ${f.abs(c.halving.cycleProgressPct)} del percorso stimato verso ${f.date(c.halving.nextEstimate)}.`
-      ])
-    };
-    facets.wma = {
-      b: pickFresh('lt:wma:b', [
-        `La media delle ultime ${f.int(200)} settimane, una linea che riassume circa quattro anni di prezzi, è a ${q(c.wma200)} ed è cresciuta del ${f.abs(c.wma200GrowthMoMPct)} nell'ultimo mese; il prezzo è ${f.n2(c.priceTo200wMA)} volte quella media.`,
-        `La linea di fondo a ${f.int(200)} settimane passa oggi per ${q(c.wma200)} (+${f.abs(c.wma200GrowthMoMPct)} nel mese), con il prezzo a ${f.n2(c.priceTo200wMA)} volte quel riferimento quadriennale.`,
-        `Su circa quattro anni di dati, la media a ${f.int(200)} settimane vale ${q(c.wma200)} (in crescita del ${f.abs(c.wma200GrowthMoMPct)} mese su mese) e Bitcoin tratta a ${f.n2(c.priceTo200wMA)} volte quel valore.`
-      ]),
-      p: pickFresh('lt:wma:p', [
-        `200WMA ${q(c.wma200)} (${f.pct(c.wma200GrowthMoMPct)} m/m), prezzo/200WMA ${f.n2(c.priceTo200wMA)}; Mayer Multiple ${f.n2(c.mayerMultiple)}. Power law: fair value ${q(c.powerLaw.fairValue)}, residuo al ${f.n1(c.powerLaw.residualPercentile)}° percentile (${c.powerLaw.band}).`,
-        `Riferimento 200WMA a ${q(c.wma200)} (${f.pct(c.wma200GrowthMoMPct)} m/m, multiplo ${f.n2(c.priceTo200wMA)}×); Mayer Multiple ${f.n2(c.mayerMultiple)}; power law fair value ${q(c.powerLaw.fairValue)}, banda ${c.powerLaw.band} (${f.n1(c.powerLaw.residualPercentile)}° pct).`
-      ])
-    };
+    facets.halving = pickFresh('lt:halving:p', [
+      `Halving ${f.date(c.halving.last)}, ${f.int(c.halving.daysSince)} giorni fa (${f.abs(c.halving.cycleProgressPct)} del ciclo stimato; prossimo stimato ${f.date(c.halving.nextEstimate)}).`,
+      `Avanzamento ciclo post-halving (${f.date(c.halving.last)}): ${f.int(c.halving.daysSince)} giorni, ${f.abs(c.halving.cycleProgressPct)} del percorso stimato verso ${f.date(c.halving.nextEstimate)}.`
+    ]);
+    facets.wma = pickFresh('lt:wma:p', [
+      `200WMA ${q(c.wma200)} (${f.pct(c.wma200GrowthMoMPct)} m/m), prezzo/200WMA ${f.n2(c.priceTo200wMA)}; Mayer Multiple ${f.n2(c.mayerMultiple)}. Power law: fair value ${q(c.powerLaw.fairValue)}, residuo al ${f.n1(c.powerLaw.residualPercentile)}° percentile (${c.powerLaw.band}).`,
+      `Riferimento 200WMA a ${q(c.wma200)} (${f.pct(c.wma200GrowthMoMPct)} m/m, multiplo ${f.n2(c.priceTo200wMA)}×); Mayer Multiple ${f.n2(c.mayerMultiple)}; power law fair value ${q(c.powerLaw.fairValue)}, banda ${c.powerLaw.band} (${f.n1(c.powerLaw.residualPercentile)}° pct).`
+    ]);
   }
   const covered = new Set([usedKeys.has('cycle_value') ? 'wma' : null, usedKeys.has('ath_gap') ? 'drawdown' : null].filter(Boolean));
   const keys = Object.keys(facets).filter(key => !covered.has(key));
   const chosen = ['minimum', ...keys.filter(key => key !== 'minimum').sort(() => rng() - 0.5).slice(0, 2)];
-  const scarcity = pickFresh('lt:scarcity', [
-    'Bitcoin ha un\'offerta massima fissata dal protocollo e un\'emissione di nuove monete che si dimezza circa ogni quattro anni: per questo molti lo considerano una riserva di valore, cioè un modo per conservare risparmi su orizzonti lunghi.',
-    'La scarsità programmata è la ragione per cui Bitcoin viene osservato come riserva di valore: il tetto di offerta è scritto nel protocollo e l\'emissione si riduce della metà ogni quattro anni circa.',
-    'Chi guarda Bitcoin sugli anni parte da una regola semplice del protocollo: l\'offerta ha un limite fisso e i nuovi bitcoin messi in circolazione calano a cadenza quadriennale.',
-    'Su un orizzonte pluriennale pesa la politica monetaria immutabile di Bitcoin: quantità massima predefinita ed emissione che si dimezza periodicamente.'
-  ]);
   const cycleUsed = chosen.some(key => key !== 'minimum' && (key !== 'drawdown' || c));
-  const closing = pickFresh('lt:closing', [
-    `Per questo il suo valore si giudica su anni, non su ${p.unit}: i dati passati non garantiscono i risultati futuri.`,
-    `Un orizzonte di anni, quindi, invece di ${p.unit}: le oscillazioni lungo il percorso restano ampie e il passato non garantisce il futuro.`,
-    `Il lungo periodo dà il contesto, senza eliminare la volatilità: ${p.unit} possono discostarsi molto dalla tendenza di fondo.`,
-    `Osservare la serie lunga aiuta a dare proporzione a ${p.unit}, sapendo che la storia non assicura l'andamento futuro.`
-  ]);
   return {
-    keys: chosen,
-    beginner: {
-      title: pickFresh('lt:bt', [
-        'Bitcoin come riserva di valore',
-        'Oltre la candela: lo sguardo lungo',
-        'Perché si guarda Bitcoin sugli anni',
-        'Il contesto di lungo periodo',
-        'Scarsità e orizzonte pluriennale'
-      ]),
-      body: `${scarcity} ${chosen.map(key => facets[key].b).join(' ')}${cycleUsed ? note : ''} ${closing}`
-    },
-    pro: {
-      title: pickFresh('lt:pt', ['Orizzonte lungo', 'Contesto di lungo periodo', 'Scarsità e ciclo', 'Prospettiva pluriennale']),
-      body: `${chosen.map(key => facets[key].p).join(' ')}${cycleUsed ? note : ''} Metriche descrittive di ciclo e di scarsità, non segnali di timing.`
-    }
+    title: pickFresh('lt:pt', ['Orizzonte lungo', 'Contesto di lungo periodo', 'Scarsità e ciclo', 'Prospettiva pluriennale']),
+    body: `${chosen.map(key => facets[key]).join(' ')}${cycleUsed ? note : ''} Metriche descrittive di ciclo e di scarsità, non segnali di timing.`
   };
 }
 
 function levels(ctx) {
-  const { f, p, q, px, pickFresh, support, resistance, supDist, resDist } = ctx;
+  const { f, p, q, pickFresh, support, resistance, supDist, resDist } = ctx;
   return {
-    beginner: {
-      title: pickFresh('levels:bt', [
-        'Le zone da osservare',
-        'Dove si decide la lettura',
-        'Cosa può cambiare il quadro',
-        'Supporti e resistenze in sintesi',
-        'I due confini del prezzo'
-      ]),
-      body: pickFresh('levels:b', [
-        `Il supporto più vicino è ${q(support)}, ${f.abs(supDist)} sotto il prezzo: una zona dove in passato il prezzo ha trovato compratori. La resistenza è ${q(resistance)}, ${f.abs(resDist)} sopra: un'area dove ha incontrato venditori. Se il prezzo supera o perde una zona, è utile attendere la chiusura della candela prima di interpretare il cambiamento.`,
-        `Con il prezzo a ${px}, due livelli fanno da cornice: ${q(support)} in basso (${f.abs(supDist)} sotto) e ${q(resistance)} in alto (${f.abs(resDist)} sopra). Sono ricavati da reazioni passate, quindi orientano la lettura senza offrire garanzie: una chiusura ${p.adj} oltre uno dei due sarebbe il segnale che il quadro cambia.`,
-        `Dove guardare nelle prossime barre? In basso c'è ${q(support)} (${f.abs(supDist)} sotto la chiusura), in alto ${q(resistance)} (${f.abs(resDist)} sopra). Finché il prezzo resta in mezzo, la lettura non cambia; una chiusura ${p.adj} fuori da questo corridoio chiederebbe di rivalutarla.`,
-        `Attorno a ${px} il grafico disegna un corridoio chiaro: il pavimento osservato è a ${q(support)} (${f.abs(supDist)} più giù) e il soffitto a ${q(resistance)} (${f.abs(resDist)} più su). Sono zone storiche, utili come bussola finché una candela chiusa non le supera.`
-      ])
-    },
-    pro: {
-      title: pickFresh('levels:pt', ['Livelli e condizioni', 'Scenario condizionale', 'Soglie operative di lettura', 'Corridoio S1/R1']),
-      body: pickFresh('levels:p', [
-        `Supporto ${q(support)} (${f.pct(-supDist)}); resistenza ${q(resistance)} (${f.pct(resDist)}). Una chiusura sopra la resistenza rafforzerebbe la lettura rialzista, una chiusura sotto il supporto la indebolirebbe. Le zone provengono da pivot storici e non sono obiettivi garantiti.`,
-        `Condizioni: close ${p.adj} > ${q(resistance)} rafforza il rialzo; close < ${q(support)} lo indebolisce. Distanze dal prezzo: ${f.pct(resDist)} / ${f.pct(-supDist)}. Livelli da pivot, non target.`,
-        `Mappa pivot: S1 a ${q(support)} (${f.pct(-supDist)}) e R1 a ${q(resistance)} (${f.pct(resDist)}). Finchè il close ${p.adj} rimane interno alla fascia, lo scenario resta invariato; la rottura confermata in chiusura impone una rivalutazione.`
-      ])
-    }
+    title: pickFresh('levels:pt', ['Livelli e condizioni', 'Scenario condizionale', 'Soglie operative di lettura', 'Corridoio S1/R1']),
+    body: pickFresh('levels:p', [
+      `Supporto ${q(support)} (${f.pct(-supDist)}); resistenza ${q(resistance)} (${f.pct(resDist)}). Una chiusura sopra la resistenza rafforzerebbe la lettura rialzista, una chiusura sotto il supporto la indebolirebbe. Le zone provengono da pivot storici e non sono obiettivi garantiti.`,
+      `Condizioni: close ${p.adj} > ${q(resistance)} rafforza il rialzo; close < ${q(support)} lo indebolisce. Distanze dal prezzo: ${f.pct(resDist)} / ${f.pct(-supDist)}. Livelli da pivot, non target.`,
+      `Mappa pivot: S1 a ${q(support)} (${f.pct(-supDist)}) e R1 a ${q(resistance)} (${f.pct(resDist)}). Finché il close ${p.adj} rimane interno alla fascia, lo scenario resta invariato; la rottura confermata in chiusura impone una rivalutazione.`
+    ])
   };
 }
 
@@ -265,21 +152,13 @@ function newsBlock(ctx, items) {
   const view = p.newsView;
   return {
     beginner: {
-      title: view === 'timeline'
-        ? pickFresh('news:bt:mo', ['Cronologia delle notizie del mese', 'Cosa è successo lungo il mese', 'I fatti del mese dai digest OnlySats'])
-        : pickFresh('news:bt:w', ['Nel frattempo, nelle notizie', 'Cosa è successo fuori dal grafico', `Le notizie ${p.of}`, 'Rassegna dai digest OnlySats']),
-      intro: pickFresh('news:bi', [
-        `I digest OnlySats di ${p.the} hanno raccolto questi fatti, ordinati per tema. Sono affiancati ai numeri solo come contesto: il grafico non dimostra che ne siano la causa.`,
-        `Mentre la candela si formava, queste sono state le notizie principali riprese dai digest. Aiutano a inquadrare il periodo, senza attribuire al prezzo un motivo diretto.`,
-        `Accanto ai numeri, ${p.the} è stata accompagnata da questi eventi riportati nei digest OnlySats. Restano semplice contesto informativo, distinto dai dati tecnici.`
-      ]),
+      title: NEWS_TITLE,
+      intro: beginnerNewsIntro(ctx),
       view,
       items: clean
     },
     pro: {
-      title: view === 'timeline'
-        ? pickFresh('news:pt:mo', ['Timeline dei digest del mese', 'Contesto mensile per data'])
-        : pickFresh('news:pt:w', ['Contesto dai digest', 'Notizie della finestra, per tema', 'Rassegna del periodo']),
+      title: pickFresh('news:pt:mo', ['Timeline dei digest del mese', 'Contesto mensile per data']),
       intro: pickFresh('news:pi', [
         `Selezione di ${f.int(clean.length)} voci dai digest OnlySats pubblicati nella finestra della barra. Contesto informativo: nessun nesso causale con il prezzo è dimostrato dai dati.`,
         `${f.int(clean.length)} eventi dai digest OnlySats della barra, raggruppati per ambito. Lettura di contesto, separata dai segnali tecnici.`
@@ -290,7 +169,7 @@ function newsBlock(ctx, items) {
   };
 }
 
-function buildIntros(ctx, lead, voice) {
+function buildProIntro(ctx, lead, voice) {
   const { s, f, p, px, pickFresh } = ctx;
   const snapshot = f.raw(s.meta.asOfIso);
   const change = f.pct(s.price.changePct);
@@ -298,21 +177,6 @@ function buildIntros(ctx, lead, voice) {
   const score = f.int(s.overall.score);
   const hundred = f.int(100);
   const bias = biasName(s.overall.bias);
-
-  const beginnerByVoice = {
-    cronaca: [
-      `Questa è la lettura ${p.adj} della candela iniziata il ${snapshot}. ${leadSentence} Alla chiusura Bitcoin valeva ${px} (${change} rispetto ${p.toPrev}). È una fotografia del passato, non un prezzo in tempo reale.`,
-      `Candela ${p.adj} chiusa il periodo avviato il ${snapshot}: Bitcoin si ferma a ${px} (${change}). ${leadSentence} Qui sotto trovi i dati spiegati con parole semplici, senza previsioni.`
-    ],
-    mappa: [
-      `A quota ${px} (${change} su ${p.prev}), Bitcoin chiude la barra ${p.adj} iniziata il ${snapshot}. ${leadSentence} Vediamo come si dispongono medie, livelli e momentum su questa fotografia già chiusa.`,
-      `La barra ${p.adj} partita il ${snapshot} consegna una chiusura a ${px} (${change}). ${leadSentence} Ogni numero qui sotto descrive ciò che è già avvenuto sul grafico.`
-    ],
-    contesto: [
-      `${leadSentence} ${p.Cap} iniziata il ${snapshot} si è conclusa a ${px}, ${change} sul periodo precedente: ecco cosa raccontano i numeri, passo per passo.`,
-      `Cosa è successo a Bitcoin ${p.in} iniziata il ${snapshot}? Ha chiuso a ${px} (${change}). ${leadSentence} È una fotografia datata della barra chiusa, utile per orientarsi con calma.`
-    ]
-  };
 
   const proByVoice = {
     cronaca: [
@@ -329,10 +193,7 @@ function buildIntros(ctx, lead, voice) {
     ]
   };
 
-  return {
-    beginner: pickFresh(`intro:b:${voice}`, beginnerByVoice[voice]),
-    pro: pickFresh(`intro:p:${voice}`, proByVoice[voice])
-  };
+  return pickFresh(`intro:p:${voice}`, proByVoice[voice]);
 }
 
 export function makeArticle(summary, paths, options = {}) {
@@ -360,15 +221,14 @@ export function makeArticle(summary, paths, options = {}) {
 
   const recentHistory = history.slice(0, 3);
   const picks = {};
-  const makePicker = target => (slot, list) => {
+  const pickFresh = (slot, list) => {
     const used = new Set(recentHistory.map(entry => entry.style?.picks?.[slot]).filter(v => Number.isInteger(v)));
     const available = list.map((_, idx) => idx).filter(idx => !used.has(idx));
     const pool = available.length ? available : list.map((_, idx) => idx);
     const chosenIndex = pool[Math.floor(rng() * pool.length)];
-    target[slot] = chosenIndex;
+    picks[slot] = chosenIndex;
     return list[chosenIndex];
   };
-  const pickFresh = makePicker(picks);
 
   const quote = s.meta.pair.endsWith('USDT') ? 'USDT' : 'USD';
   const q = value => `${f.int(value)} ${quote}`;
@@ -379,7 +239,7 @@ export function makeArticle(summary, paths, options = {}) {
   const stale = Boolean(s.cycle) && Math.abs(ref / s.price.last - 1) > 0.005;
   const note = stale ? ` Le metriche di ciclo sono calcolate al ${f.date(s.cycle.asOf)}, con il prezzo a ${q(ref)}.` : '';
   const ctx = {
-    s, f, p, q, px, pick, pickFresh, rng, ath, ref, note, support, resistance,
+    s, f, p, q, px, quote, pick, pickFresh, rng, ath, ref, note, support, resistance,
     up: s.price.changePct >= 0,
     supDist: (1 - support / s.price.last) * 100,
     resDist: (resistance / s.price.last - 1) * 100
@@ -392,26 +252,14 @@ export function makeArticle(summary, paths, options = {}) {
     .filter(item => item.score > 0)
     .sort((a, b) => b.score - a.score);
   const usedTitles = new Set(history.map(entry => entry.title));
-  let lead = null;
-  for (const { story } of ranked) {
-    const localPicks = {};
-    const built = story.build({ ...ctx, pickFresh: makePicker(localPicks) });
-    const freshTitles = built.title.filter(candidate => !usedTitles.has(candidate));
-    if (freshTitles.length) {
-      const title = freshTitles[Math.floor(rng() * freshTitles.length)];
-      Object.assign(picks, localPicks);
-      lead = { story, built, title };
-      break;
-    }
-  }
-  if (!lead) throw new Error('Nessun titolo originale disponibile per questa analisi.');
-  const others = ranked.filter(item => item.story !== lead.story).slice(0, 2).map(item => ({ story: item.story, built: item.story.build(ctx) }));
-  const chosen = [lead, ...others];
+  const title = beginnerTitle(ctx, usedTitles);
+  const chosen = ranked.slice(0, 3).map(({ story }) => ({ story, built: story.build(ctx) }));
+  const [lead, second, third] = chosen;
   const usedKeys = new Set(chosen.map(item => item.story.key));
 
   const template = chooseTemplate(tf, lead.story.key, history, rng);
   const voice = chooseVoice(history, rng);
-  const uiCopy = buildUiCopy(template, voice, tf, paths.id);
+  const uiCopy = buildUiCopy(template, voice);
 
   const horizon = longTerm(ctx, usedKeys);
   const zones = levels(ctx);
@@ -428,26 +276,12 @@ export function makeArticle(summary, paths, options = {}) {
   const usedOrders = new Set(recentHistory.slice(0, 2).map(entry => entry.style?.layout).filter(v => Number.isInteger(v)));
   const availOrders = sectionOrders.map((_, i) => i).filter(i => !usedOrders.has(i));
   const layoutIndex = (availOrders.length ? availOrders : sectionOrders.map((_, i) => i))[Math.floor(rng() * (availOrders.length || sectionOrders.length))];
-  const parts = { s1: chosen[0], s2: chosen[1], s3: chosen[2], levels: zones };
-  const section = (mode, key) => (key === 'levels' ? parts[key][mode] : parts[key].built[mode]);
-  const sections = mode => [
-    ...sectionOrders[layoutIndex].map(key => section(mode, key)),
-    horizon[mode]
-  ];
-
-  const intros = buildIntros(ctx, lead, voice);
-
-  const terms = [];
-  const addTerm = term => { if (glossary[term] && !terms.includes(term)) terms.push(term); };
-  for (const item of chosen) for (const term of item.story.glossary) addTerm(term);
-  addTerm('Supporto e resistenza');
-  if (horizon.keys.includes('halving')) addTerm('Halving');
-  addTerm('Riserva di valore');
-  const glossaryItems = terms.slice(0, 6).map(term => ({ term, meaning: glossary[term](p.bar) }));
+  const parts = { s1: lead.built.pro, s2: second.built.pro, s3: third.built.pro, levels: zones };
+  const proSections = [...sectionOrders[layoutIndex].map(key => parts[key]), horizon];
 
   const article = {
     id: paths.id,
-    title: lead.title,
+    title,
     label: `Bitcoin · analisi ${p.adj}`,
     summary: paths.summary,
     candles: paths.candles,
@@ -466,14 +300,12 @@ export function makeArticle(summary, paths, options = {}) {
     },
     uiCopy,
     beginner: {
-      intro: intros.beginner,
-      sections: sections('beginner'),
-      ...(news ? { newsBlock: news.beginner } : {}),
-      glossary: glossaryItems
+      ...writeBeginnerReading(ctx),
+      ...(news ? { newsBlock: news.beginner } : {})
     },
     pro: {
-      intro: intros.pro,
-      sections: sections('pro'),
+      intro: buildProIntro(ctx, lead, voice),
+      sections: proSections,
       ...(news ? { newsBlock: news.pro } : {})
     }
   };
