@@ -149,32 +149,70 @@
   "structure": {
     "supports": [
       {
-        "price": 64442,
-        "distancePct": -22.94,
-        "touches": 9,
-        "strength": 11.04,
+        "price": 82850,
+        "low": 82850,
+        "high": 82850,
+        "distancePct": -0.93,
+        "touches": 1,
+        "highs": 1,
+        "lows": 0,
+        "strength": 1.45,
+        "lastTouch": "2026-05-01 00:00 UTC"
+      },
+      {
+        "price": 74143,
+        "low": 73777,
+        "high": 74508,
+        "distancePct": -11.34,
+        "touches": 2,
+        "highs": 1,
+        "lows": 1,
+        "strength": 2.55,
+        "lastTouch": "2025-04-01 00:00 UTC"
+      },
+      {
+        "price": 58900,
+        "low": 57800,
+        "high": 60000,
+        "distancePct": -29.57,
+        "touches": 2,
+        "highs": 0,
+        "lows": 2,
+        "strength": 2.9,
         "lastTouch": "2026-07-01 00:00 UTC"
       },
       {
-        "price": 16381,
-        "distancePct": -80.41,
-        "touches": 15,
-        "strength": 12.78,
+        "price": 24851,
+        "low": 24800,
+        "high": 24901,
+        "distancePct": -70.28,
+        "touches": 2,
+        "highs": 0,
+        "lows": 2,
+        "strength": 2.3,
         "lastTouch": "2023-09-01 00:00 UTC"
       }
     ],
     "resistances": [
       {
         "price": 109588,
+        "low": 109588,
+        "high": 109588,
         "distancePct": 31.05,
         "touches": 1,
+        "highs": 1,
+        "lows": 0,
         "strength": 1.31,
         "lastTouch": "2025-01-01 00:00 UTC"
       },
       {
         "price": 126200,
+        "low": 126200,
+        "high": 126200,
         "distancePct": 50.91,
         "touches": 1,
+        "highs": 1,
+        "lows": 0,
         "strength": 1.39,
         "lastTouch": "2025-10-01 00:00 UTC"
       }
