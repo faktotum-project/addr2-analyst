@@ -91,13 +91,13 @@ function networkMetrics({ record, previousRecord, f, month }) {
   return [
     ['Blocchi creati', `${f.int(blocks.count)} (${f.int(blocks.expected)} attesi)`],
     ['Tempo medio tra due blocchi', `${f.n2(blocks.avgIntervalMin)} minuti`],
-    ['Potenza di calcolo stimata', `${f.flex(mining.hashrateEhs)} miliardi di miliardi di tentativi al secondo (EH/s)`],
+    ['Potenza di calcolo stimata, in miliardi di miliardi di tentativi al secondo (EH/s)', `${f.flex(mining.hashrateEhs)} EH/s`],
     previousRecord && [`Potenza di calcolo rispetto ${inMonth(month.previous)}`, f.pct(percentFrom(mining.hashrateEhs, previousRecord.mining.hashrateEhs))],
     ['Difficoltà di creare un blocco, da inizio a fine mese', f.pct(mining.difficultyChangePct)],
     ['Transazioni registrate', f.int(activity.txs)],
     ['Spazio usato nei blocchi, in media', f.abs(activity.avgBlockWeightPct)],
     ['Commissioni totali', `${f.n2(fees.totalBtc)} BTC`],
-    ['Commissione tipica per spazio occupato (mediana)', `${f.flex(fees.medianFeerateSatVb)} satoshi per unità di spazio (sat/vB)`],
+    ['Commissione tipica, in satoshi per unità di spazio occupato (sat/vB)', `${f.flex(fees.medianFeerateSatVb)} sat/vB`],
     ['Quota delle commissioni nell\'incasso dei miner', `${f.n2(fees.shareOfRevenuePct)}%`],
     ['Nuovi bitcoin creati', `${f.flex(issuance.subsidyBtc)} BTC`],
     ['Bitcoin creati finora', `${f.int(issuance.supplyEndBtc)} BTC, il ${f.n2(issuance.maxSupplyPct)}% del massimo di ${f.int(MAX_SUPPLY_MILLIONS)} milioni`]

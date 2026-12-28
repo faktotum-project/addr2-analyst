@@ -152,6 +152,7 @@ body[data-template="dossier"] .legend-line { border-color: var(--accent); }
 .data-table td, .data-table thead th:last-child { padding-right: 0; text-align: right; }
 .data-table td { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .data-table thead th { padding: 8px 0; color: var(--muted); font-size: var(--text-label); font-weight: 400; }
+.network-section .data-table td { white-space: normal; }
 .data-table .highlighted th, .data-table .highlighted td { color: var(--accent); }
 .cell-note { display: block; white-space: normal; color: var(--muted); font-size: var(--text-label); font-weight: 400; }
 .tech-tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 40px 64px; align-items: start; padding: 8px 0 32px; }
