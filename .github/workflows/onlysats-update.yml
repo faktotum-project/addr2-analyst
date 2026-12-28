@@ -49,6 +49,7 @@ jobs:
 
       - name: Verifica il generatore degli articoli
         run: |
+          node btc-ta/scripts/levels.test.mjs
           node onlysats-analysis/author.test.mjs
           node onlysats-analysis/onchain.test.mjs
           node onlysats-analysis/pro.test.mjs

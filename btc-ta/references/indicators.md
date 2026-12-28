@@ -37,6 +37,7 @@ Riferimento per leggere i campi di `summary.json`. Le soglie sono convenzioni di
   - Sotto il prezzo attuale il limite si riduce in proporzione: con BTC a 60.000 e un limite di 9.000, una zona che parte da 20.000 può essere larga 3.000. L'ATR attuale, applicato intero a prezzi molto più bassi, unirebbe livelli distanti anche il 100% tra loro.
   - Se il prezzo è dentro una zona, decide la media: sotto la chiusura la zona è un supporto, altrimenti è una resistenza. In quel caso `low` e `high` stanno ai due lati del prezzo, che sta già testando il livello.
   - Un pivot isolato vale solo se è nell'ultimo quarto delle barre caricate. Con due o più pivot la zona vale sempre.
+  - I confini sono approssimativi: due zone separate da poco possono fondersi se l'ATR cambia di pochi punti percentuali. Leggi un livello come un'area, non come un prezzo preciso.
   - Per ogni lato escono al massimo 4 livelli: il più vicino è sempre incluso, gli altri sono i più forti. Tra due livelli elencati possono quindi essercene altri più deboli.
 - **Fibonacci**: calcolato sullo swing dominante delle ultime 150 barre. La zona 0,5–0,618 è quella di ritracciamento più rilevante; un ritracciamento oltre 0,786 mette in discussione lo swing. Le estensioni 1,272 e 1,618 servono come target.
 - **Trendline**: `broken: true` indica che la linea è stata violata di oltre 0,3 ATR sull'ultima barra. Vale di più con 3 tocchi o più (verifica sul grafico).

@@ -110,7 +110,7 @@ function checkContract(name, c, piv, tol, { max, random = seededRandom(1) } = {}
   const result = run(structuredClone(piv));
   const levels = [...result.supports, ...result.resistances];
   check(`${name}: campi`, () => levels.forEach(l => assertLevelShape(l, c, piv)));
-  check(`${name}: larghezza`, () => levels.forEach(l => assert.ok(l.high - l.low <= tol, `zona larga ${l.high - l.low}, tol ${tol}`)));
+  check(`${name}: larghezza`, () => levels.forEach(l => assert.ok(l.high - l.low <= tol * Math.min(1, l.low / c.at(-1).close), `zona larga ${l.high - l.low}, tol ${tol}, minimo ${l.low}`)));
   check(`${name}: lato, ordine, limite`, () => assertSidesAndOrder(result, c.at(-1).close, max ?? DEFAULT_MAX));
   check(`${name}: livello più vicino`, () => assertNearestPresent(result, c, piv, tol));
   check(`${name}: gruppi compatti`, () => assertCompactGroupsKept(result, c, piv, tol));
