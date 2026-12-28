@@ -24,14 +24,21 @@ if (!args['dry-run'] && new URL(siteUrl).protocol !== 'https:') {
   throw new Error('ONLYSATS_SITE_URL deve essere un URL HTTPS pubblico.');
 }
 
-// The deploy starts after the push: poll the public data.js for up to --wait seconds.
+// The deploy starts after the push: poll the public data.js and dedicated HTML page for up to --wait seconds.
 async function waitUntilLive(id) {
   const deadline = Date.now() + Number(args.wait) * 1000;
   const liveDataUrl = new URL('data.js', `${siteUrl}/`);
+  const livePageUrl = new URL(`analisi/${encodeURIComponent(id)}.html`, `${siteUrl}/`);
   for (;;) {
     try {
-      const response = await fetch(liveDataUrl, { cache: 'no-store', signal: AbortSignal.timeout(20000) });
-      if (response.ok && (await response.text()).includes(`"id":"${id}"`)) return true;
+      const [dataRes, pageRes] = await Promise.all([
+        fetch(liveDataUrl, { cache: 'no-store', signal: AbortSignal.timeout(20000) }),
+        fetch(livePageUrl, { cache: 'no-store', signal: AbortSignal.timeout(20000) })
+      ]);
+      if (dataRes.ok && pageRes.ok) {
+        const [dataText, pageText] = await Promise.all([dataRes.text(), pageRes.text()]);
+        if (dataText.includes(`"id":"${id}"`) && pageText.includes(`data-article-id="${id}"`)) return true;
+      }
     } catch {}
     if (Date.now() >= deadline) return false;
     await new Promise(resolve => setTimeout(resolve, 15000));
@@ -47,7 +54,7 @@ for (const file of files) {
     console.log(`Messaggio datato, saltato: ${item.id}`);
     continue;
   }
-  const link = siteUrl ? `${siteUrl}/#${encodeURIComponent(item.id)}` : `[URL del sito]/#${item.id}`;
+  const link = siteUrl ? `${siteUrl}/analisi/${encodeURIComponent(item.id)}.html` : `[URL del sito]/analisi/${item.id}.html`;
   const message = item.text.replace(`Lettura completa: #${item.id}`, `Lettura completa: ${link}`);
   if (message.length > 4096) throw new Error(`Messaggio troppo lungo: ${item.id}`);
   if (args['dry-run']) { console.log(`--- ${item.id} ---\n${message}`); continue; }

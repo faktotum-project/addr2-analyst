@@ -1,16 +1,34 @@
-import { readFile, writeFile, rename, mkdir, copyFile } from 'node:fs/promises';
+import { readFile, writeFile, rename, mkdir, copyFile, readdir, rm } from 'node:fs/promises';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isEnvelope } from './lib/seal.mjs';
+import { TEMPLATES, VOICES, chooseTemplate, buildUiCopy, hash, seeded } from './author.mjs';
+import { renderArticlePage } from './lib/render.mjs';
 
 const siteDir = dirname(fileURLToPath(import.meta.url));
 const sourceFile = process.argv[2] ? resolve(process.argv[2]) : join(siteDir, 'content/articles.json');
 const source = JSON.parse(await readFile(sourceFile, 'utf8'));
 const assetsDir = join(siteDir, 'assets');
+const pagesDir = join(siteDir, 'analisi');
 await mkdir(assetsDir, { recursive: true });
+await mkdir(pagesDir, { recursive: true });
+
+function fallbackAngle(summary) {
+  const sup = summary.structure.supports?.[0]?.price;
+  const res = summary.structure.resistances?.[0]?.price;
+  const px = summary.price.last;
+  const supDist = sup ? (1 - sup / px) * 100 : 99;
+  const resDist = res ? (res / px - 1) * 100 : 99;
+  if (Math.min(supDist, resDist) <= 8) return resDist <= supDist ? 'resistance_near' : 'support_near';
+  if (summary.cycle) return 'cycle_value';
+  if (Math.abs(summary.momentum.rsi - 50) >= 12) return 'rsi';
+  return 'momentum_move';
+}
 
 const seen = new Set();
 const articles = [];
+const assignedHistory = [];
+
 for (const entry of source) {
   if (!/^[a-z0-9-]+$/.test(entry.id) || seen.has(entry.id)) {
     throw new Error(`ID articolo non valido o duplicato: ${entry.id}`);
@@ -25,6 +43,9 @@ for (const entry of source) {
   if (entry.onchainSealed && !isEnvelope(entry.onchainSealed)) throw new Error(`Sezione on-chain cifrata non valida per ${entry.id}`);
 
   const summary = JSON.parse(await readFile(resolve(siteDir, entry.summary), 'utf8'));
+  if (summary.meta?.timeframe !== '1mo') {
+    throw new Error(`Timeframe non supportato per ${entry.id}: il blog pubblica solo analisi mensili (1mo).`);
+  }
   const allCandles = JSON.parse(await readFile(resolve(siteDir, entry.candles), 'utf8'));
   const latest = allCandles.at(-1);
   if (!latest || latest.time !== summary.meta.asOf || Math.abs(latest.close - summary.price.last) > 0.01) {
@@ -52,8 +73,32 @@ for (const entry of source) {
     .filter((item, index, items) => items.findIndex(other => other.name === item.name) === index)
     .map(({ name, attribution, terms }) => ({ name, attribution, terms }));
 
-  articles.push({
+  const rng = seeded(hash(entry.id));
+  const template = TEMPLATES.includes(entry.style?.template)
+    ? entry.style.template
+    : chooseTemplate(summary.meta.timeframe, entry.style?.angle || fallbackAngle(summary), assignedHistory, rng);
+  const voice = VOICES.includes(entry.style?.voice)
+    ? entry.style.voice
+    : VOICES[assignedHistory.length % VOICES.length];
+  const uiCopy = entry.uiCopy || buildUiCopy(template, voice, summary.meta.timeframe, entry.id);
+  const newsView = entry.style?.newsView || (summary.meta.timeframe === '1mo' ? 'timeline' : 'cards');
+
+  const cycle = summary.cycle ? {
+    wma200: summary.cycle.wma200,
+    priceTo200wMA: summary.cycle.priceTo200wMA,
+    athClose: summary.cycle.athClose,
+    mayerMultiple: summary.cycle.mayerMultiple,
+    halvingProgressPct: summary.cycle.halving?.cycleProgressPct ?? null,
+    powerLawBand: summary.cycle.powerLaw?.band ?? null
+  } : null;
+
+  const built = {
     id: entry.id,
+    page: `analisi/${entry.id}.html`,
+    template,
+    voice,
+    newsView,
+    uiCopy,
     title: entry.title,
     label: entry.label,
     pair: summary.meta.pair,
@@ -61,8 +106,11 @@ for (const entry of source) {
     asOf: summary.meta.asOfIso,
     generatedAt: summary.meta.generatedAt,
     lastBarClosed: summary.meta.lastBarClosed,
+    bars: summary.meta.bars,
     price: summary.price.last,
     changePct: summary.price.changePct,
+    rangeLow: summary.price.rangeLow,
+    rangeHigh: summary.price.rangeHigh,
     trend: {
       ema20: summary.trend.ema20,
       ema50: summary.trend.ema50,
@@ -77,6 +125,7 @@ for (const entry of source) {
     volumeVsSma20: summary.volume.vsSma20,
     support: summary.structure.supports[0].price,
     resistance: summary.structure.resistances[0].price,
+    cycle,
     overall: summary.overall,
     sentiment: summary.sentiment,
     sources,
@@ -86,11 +135,39 @@ for (const entry of source) {
     beginner: entry.beginner,
     proSealed: entry.proSealed,
     onchainSealed: entry.onchainSealed ?? null
-  });
+  };
+
+  articles.push(built);
+  assignedHistory.unshift({ id: built.id, style: { template, voice } });
 }
+
+// Sort newest first for consistent navigation across all generated pages.
+const marketTime = article => Date.parse(article.asOf.replace(' UTC', 'Z').replace(' ', 'T'));
+const ordered = [...articles].sort((a, b) => marketTime(b) - marketTime(a));
 
 const dataFile = join(siteDir, 'data.js');
 const temporaryFile = `${dataFile}.tmp`;
-await writeFile(temporaryFile, `window.ONLYSATS_ARTICLES = ${JSON.stringify(articles)};\n`);
+await writeFile(temporaryFile, `window.ONLYSATS_ARTICLES = ${JSON.stringify(ordered)};\n`);
 await rename(temporaryFile, dataFile);
-console.log(`Pubblicate ${articles.length} analisi in onlysats-analysis/data.js`);
+
+const expectedFiles = new Set();
+for (const article of ordered) {
+  const html = renderArticlePage(article, ordered);
+  if (html.includes(article.proSealed.ct)) {
+    throw new Error(`Contenuto Pro cifrato inserito per errore nell'HTML di ${article.id}`);
+  }
+  const fileName = `${article.id}.html`;
+  expectedFiles.add(fileName);
+  const target = join(pagesDir, fileName);
+  const tmp = `${target}.tmp`;
+  await writeFile(tmp, html);
+  await rename(tmp, target);
+}
+
+for (const existing of await readdir(pagesDir)) {
+  if (existing.endsWith('.html') && !expectedFiles.has(existing)) {
+    await rm(join(pagesDir, existing), { force: true });
+  }
+}
+
+console.log(`Pubblicate ${ordered.length} analisi in onlysats-analysis/data.js e onlysats-analysis/analisi/`);
