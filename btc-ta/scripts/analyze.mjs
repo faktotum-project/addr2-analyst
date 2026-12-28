@@ -148,7 +148,7 @@ const overall = { score: r(overallRaw * 100, 0), bias: overallRaw > 0.2 ? 'bulli
 
 // ---- summary ----
 const pctFrom = p => r((p / price - 1) * 100, 2);
-const lvl = l => ({ price: r(l.price, 0), distancePct: pctFrom(l.price), touches: l.touches, strength: l.strength, lastTouch: iso(l.lastTouchTime) });
+const lvl = l => ({ price: r(l.price, 0), low: r(l.low, 0), high: r(l.high, 0), distancePct: pctFrom(l.price), touches: l.touches, highs: l.highs, lows: l.lows, strength: l.strength, lastTouch: iso(l.lastTouchTime) });
 const summary = {
   meta: {
     pair: sources.candles.pair, timeframe: tf, bars: n,

@@ -16,32 +16,55 @@ export function pivots(c, k = 5) {
   return { highs, lows };
 }
 
-// Cluster pivot prices within `tol`; strength = touches weighted by recency.
-export function supportResistance(c, piv, tol, max = 4) {
-  const pts = [...piv.highs.map(p => ({ ...p, kind: 'H' })), ...piv.lows.map(p => ({ ...p, kind: 'L' }))]
-    .sort((a, b) => a.price - b.price);
-  const clusters = [];
-  for (const p of pts) {
-    const last = clusters.at(-1);
-    if (last && p.price - last.prices.at(-1) <= tol) last.prices.push(p.price), last.members.push(p);
-    else clusters.push({ prices: [p.price], members: [p] });
-  }
-  const n = c.length, price = c.at(-1).close;
-  const levels = clusters.map(cl => {
-    const recency = cl.members.reduce((a, m) => a + 0.5 + (m.i / n), 0);
-    const lastTouch = Math.max(...cl.members.map(m => m.i));
-    return {
-      price: cl.prices.reduce((a, b) => a + b, 0) / cl.prices.length,
-      touches: cl.members.length,
-      strength: +recency.toFixed(2),
-      lastTouchTime: c[lastTouch].time,
-      barsSinceTouch: n - 1 - lastTouch,
-    };
-  }).filter(l => l.touches >= 2 || l.barsSinceTouch < n * 0.25);
-  const pick = arr => arr.sort((a, b) => b.strength - a.strength).slice(0, max).sort((a, b) => a.price - b.price);
+// Splits price-sorted points at their widest gap until each zone fits. The limit is `tol` at or above the
+// current price and shrinks proportionally below it, so old low prices keep the same percentage precision.
+function splitIntoZones(points, tol, currentPrice) {
+  const low = points[0].price, width = points.at(-1).price - low;
+  if (points.length < 2 || width <= tol * Math.min(1, low / currentPrice)) return [points];
+  const gapBefore = i => points[i].price - points[i - 1].price;
+  let cut = 1;
+  for (let i = 2; i < points.length; i++) if (gapBefore(i) > gapBefore(cut)) cut = i;
+  return [points.slice(0, cut), points.slice(cut)].flatMap(part => splitIntoZones(part, tol, currentPrice));
+}
+
+function describeZone(points, c) {
+  const n = c.length, lastTouch = Math.max(...points.map(p => p.i));
+  const highs = points.filter(p => p.kind === 'H').length;
   return {
-    supports: pick(levels.filter(l => l.price < price)).reverse(), // nearest first
-    resistances: pick(levels.filter(l => l.price >= price)),
+    price: points.reduce((sum, p) => sum + p.price, 0) / points.length,
+    low: points[0].price,
+    high: points.at(-1).price,
+    touches: points.length,
+    highs,
+    lows: points.length - highs,
+    strength: +points.reduce((sum, p) => sum + 0.5 + p.i / n, 0).toFixed(2),
+    lastTouchTime: c[lastTouch].time,
+    barsSinceTouch: n - 1 - lastTouch,
+  };
+}
+
+// The nearest level always gets a slot; the others go to the strongest. Input and output are nearest first.
+function pickLevels(levels, max) {
+  const [nearest, ...others] = levels;
+  if (!nearest) return [];
+  const chosen = new Set([nearest, ...others.sort((a, b) => b.strength - a.strength)].slice(0, max));
+  return levels.filter(level => chosen.has(level));
+}
+
+// Pivot zones no wider than `tol`; strength = touches weighted by recency. Isolated pivots count only while recent.
+// A zone's mean price decides its side, even when the current price is inside it: below the close it is
+// support, at or above it is resistance.
+export function supportResistance(c, piv, tol, max = 4) {
+  const points = [...piv.highs.map(p => ({ ...p, kind: 'H' })), ...piv.lows.map(p => ({ ...p, kind: 'L' }))]
+    .sort((a, b) => a.price - b.price || a.i - b.i);
+  if (!points.length) return { supports: [], resistances: [] };
+  const n = c.length, price = c.at(-1).close;
+  const levels = splitIntoZones(points, tol, price)
+    .map(zone => describeZone(zone, c))
+    .filter(l => l.touches >= 2 || l.barsSinceTouch < n * 0.25);
+  return {
+    supports: pickLevels(levels.filter(l => l.price < price).reverse(), max),
+    resistances: pickLevels(levels.filter(l => l.price >= price), max),
   };
 }
 
