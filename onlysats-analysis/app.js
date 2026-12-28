@@ -146,21 +146,6 @@
     }
     ctx.textAlign = 'left';
 
-    // Briefing template draws subtle month-to-month return ticks along the baseline.
-    if (template === 'briefing' && rows.length > 2) {
-      const deltas = rows.map((row, idx) => idx ? (row[1] - rows[idx - 1][1]) / Math.max(1, rows[idx - 1][1]) : 0);
-      const maxDelta = Math.max(0.01, ...deltas.map(Math.abs));
-      const barBase = height - bottom;
-      const barMaxH = plotHeight * 0.18;
-      const stepW = Math.max(1, plotWidth / rows.length * 0.65);
-      deltas.forEach((d, idx) => {
-        if (!idx) return;
-        const bh = (Math.abs(d) / maxDelta) * barMaxH;
-        ctx.fillStyle = d >= 0 ? 'rgba(119,211,197,.26)' : 'rgba(220,141,132,.26)';
-        ctx.fillRect(x(idx) - stepW / 2, barBase - bh, stepW, bh);
-      });
-    }
-
     for (const level of labelledLevels) {
       ctx.save();
       ctx.setLineDash(level.dash);
@@ -172,31 +157,18 @@
       ctx.fillText(level.name, width - right + 8, level.labelY);
     }
 
+    const tracePriceLine = () => rows.forEach((row, index) => index ? ctx.lineTo(x(index), y(row[1])) : ctx.moveTo(x(index), y(row[1])));
     const gradient = ctx.createLinearGradient(0, top, 0, height - bottom);
     gradient.addColorStop(0, styles.fillTop);
     gradient.addColorStop(1, styles.fillBot);
     ctx.beginPath();
-    if (template === 'briefing') {
-      rows.forEach((row, index) => {
-        if (!index) ctx.moveTo(x(index), y(row[1]));
-        else { ctx.lineTo(x(index), y(rows[index - 1][1])); ctx.lineTo(x(index), y(row[1])); }
-      });
-    } else {
-      rows.forEach((row, index) => index ? ctx.lineTo(x(index), y(row[1])) : ctx.moveTo(x(index), y(row[1])));
-    }
+    tracePriceLine();
     ctx.lineTo(x(rows.length - 1), height - bottom);
     ctx.lineTo(left, height - bottom);
     ctx.closePath(); ctx.fillStyle = gradient; ctx.fill();
 
     ctx.beginPath();
-    if (template === 'briefing') {
-      rows.forEach((row, index) => {
-        if (!index) ctx.moveTo(x(index), y(row[1]));
-        else { ctx.lineTo(x(index), y(rows[index - 1][1])); ctx.lineTo(x(index), y(row[1])); }
-      });
-    } else {
-      rows.forEach((row, index) => index ? ctx.lineTo(x(index), y(row[1])) : ctx.moveTo(x(index), y(row[1])));
-    }
+    tracePriceLine();
     ctx.strokeStyle = styles.line; ctx.lineWidth = template === 'dossier' ? 2.5 : 2.15; ctx.lineJoin = 'round'; ctx.stroke();
 
     const selected = hoverIndex >= 0 ? hoverIndex : rows.length - 1;
