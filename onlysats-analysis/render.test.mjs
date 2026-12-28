@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { TEMPLATES, buildUiCopy } from './author.mjs';
 import { renderArticlePage, renderNewsBlockHtml } from './lib/render.mjs';
+import { renderHomePage } from './lib/home.mjs';
 
 const dir = dirname(fileURLToPath(import.meta.url));
 
@@ -120,6 +121,48 @@ const corridorMarker = overrides => renderArticlePage({ ...sampleArticle('btc-1m
 assert.equal(corridorMarker({ price: 200000 }), '100.0');
 assert.equal(corridorMarker({ price: 1000 }), '0.0');
 
+// News: the first three stay visible, the others are in the static HTML inside a closed <details>.
+const newsItems = count => Array.from({ length: count }, (_, index) => ({ title: `Notizia ${index + 1}`, source: 'Fonte', date: '2026-10-01', url: `https://example.com/${index + 1}` }));
+const manyNews = renderNewsBlockHtml({ items: newsItems(5) }, 'Notizie');
+const [visibleNews, moreNews] = manyNews.split('<details class="news-more"><summary>Altre notizie del mese</summary>');
+assert.equal(visibleNews.match(/<li /g).length, 3, 'devono essere visibili tre notizie');
+assert.equal(moreNews.match(/<li /g).length, 2, 'le altre notizie devono restare nell HTML');
+assert.ok(!renderNewsBlockHtml({ items: newsItems(3) }, 'Notizie').includes('<details'), 'dettagli vuoti con tre notizie');
+assert.ok(manyNews.includes('>1° ott<'), 'primo giorno del mese senza ordinale');
+
+// Distant levels carry a caution; the corridor draws no conclusion from them.
+const CAUTION = 'non indica dove andrà il prezzo';
+const countCautions = html => html.split(CAUTION).length - 1;
+for (const template of TEMPLATES) {
+  const withLevels = levels => renderArticlePage({ ...sampleArticle(`btc-1mo-${template}`, template), price: 100, ...levels }, all);
+  assert.equal(countCautions(withLevels({ support: 60, resistance: 140 })), 0, `nota superflua in ${template}`);
+  const distant = withLevels({ support: 59, resistance: 141 });
+  assert.equal(countCautions(distant), 2, `nota sul livello distante mancante in ${template}`);
+  assert.doesNotMatch(distant, /più vicin|primo livello/i);
+}
+
+// Number, date and link wording.
+const formatted = renderArticlePage({ ...sampleArticle('btc-1mo-levels', 'levels'), momentum: { rsi: 50, macdHist: -3442 } }, all);
+assert.ok(formatted.includes('−3.442 USDT'), 'migliaia senza separatore');
+assert.ok(formatted.includes('Pubblicata il 1° novembre 2026.'), 'data senza ordinale');
+assert.ok(formatted.includes('Apri il grafico tecnico (per esperti)') && formatted.includes('Apri il grafico del ciclo (per esperti)'));
+
+// Home: complete without JavaScript, escaped, deterministic and free of sealed content.
+const home = renderHomePage(all);
+const homeText = visibleText(home);
+assert.equal(home, renderHomePage(structuredClone(all)), 'home non deterministica');
+for (const content of ['Introduzione mensile di prova sicura.', 'ottobre 2026', '77.582 USDT', '−7,2%', '64.442 USDT', '109.588 USDT', '4 analisi']) {
+  assert.ok(homeText.includes(content), `home statica senza "${content}"`);
+}
+assert.ok(home.includes(`data-featured-id="${all[0].id}"`) && home.includes(`id="open-featured-link" href="${all[0].page}"`));
+for (const article of all) assert.ok(home.includes(`class="archive-card" href="${article.page}"`), `scheda mancante: ${article.id}`);
+assert.match(home, /<p class="retired-notice" id="retired-notice" role="status"><\/p>/, 'avviso per i vecchi link mancante');
+assert.ok(home.includes('<noscript>') && home.includes('href="llms.txt"'));
+assert.ok(!home.includes('<script>alert(1)</script>'), 'escape HTML fallito nella home');
+assert.ok(!home.includes('SECRET_CIPHERTEXT_MUST_NOT_APPEAR'), 'ciphertext Pro trapelato nella home');
+assert.doesNotMatch(home, /<(h1|dd|p)[^>]*id="(?:article|metric|data)[^"]*"[^>]*><\//, 'campo vuoto nella home');
+assert.throws(() => renderHomePage([]), /Nessuna analisi/);
+
 // Verify built pages on disk: strictly monthly (1mo) with distinct templates and zero Pro leaks.
 const articles = JSON.parse(await readFile(join(dir, 'content/articles.json'), 'utf8'));
 const builtTemplates = new Set();
@@ -137,6 +180,12 @@ for (const entry of articles) {
 }
 if (checkedDisk === articles.length && articles.length >= 2) {
   assert.ok(builtTemplates.size >= Math.min(articles.length, 3), `template distinti su disco: ${[...builtTemplates].join(', ')}`);
+}
+
+const homeOnDisk = await readFile(join(dir, 'index.html'), 'utf8');
+for (const entry of articles) {
+  assert.ok(homeOnDisk.includes(`analisi/${entry.id}.html`), `${entry.id} manca nella home: esegui build.mjs`);
+  assert.ok(!homeOnDisk.includes(entry.proSealed.ct), `Pro trapelato nella home per ${entry.id}`);
 }
 
 console.log(`OK: 4 layout HTML mensili verificati (timeline, badge, escape e sicurezza Pro${checkedDisk ? `, ${checkedDisk} pagine su disco con ${builtTemplates.size} layout` : ''})`);
