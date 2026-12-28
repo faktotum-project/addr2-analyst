@@ -13,60 +13,54 @@
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
 </head>
-<body data-page="home" data-base=".">
+<body data-page="home" data-featured-id="btc-1mo-2026-11-01">
   <a class="skip-link" href="#contenuto">Vai alle analisi</a>
   <div class="site-shell">
     <header class="masthead">
       <a class="brand" href="index.html" aria-label="OnlySats Analysis, pagina iniziale">
         <img class="brand-logo" src="assets/onlysats-logo.png" width="453" height="307" alt="OnlySats">
-        <span class="brand-sub">ANALYSIS</span>
+        <span class="brand-sub">Analysis</span>
       </a>
       <div class="masthead-right"><span>Analisi tecniche di <strong>addr2</strong></span><a href="#archivio">Archivio</a></div>
     </header>
 
     <main id="contenuto">
+      <p class="retired-notice" id="retired-notice" role="status"></p>
       <section class="story-head story-head--home" aria-labelledby="article-title">
         <div class="story-heading">
-          <p class="story-label"><span id="article-label">Bitcoin · analisi mensile</span> · <span id="article-month"></span></p>
-          <h1 id="article-title">Analisi Bitcoin</h1>
-          <p class="story-deck" id="article-intro"></p>
-          <p class="data-note" id="data-note"></p>
+          <p class="story-label"><span id="article-label">Bitcoin · analisi mensile</span> · <span id="article-month">novembre 2026</span></p>
+          <h1 id="article-title">Bitcoin scende ancora a novembre</h1>
+          <p class="story-deck" id="article-intro">A novembre 2026 Bitcoin è sceso: 100 USDT in bitcoin a fine ottobre ne valevano circa 77 un mese dopo. Il prezzo ha chiuso a circa 59.600 USDT (un USDT vale circa un dollaro).</p>
+          <p class="data-note" id="data-note">Dati di novembre 2026, a mese chiuso. Pubblicata il 1° dicembre 2026.</p>
           <div class="home-cta-row">
-            <a class="home-cta" id="open-featured-link" href="#archivio">Leggi l'analisi completa</a>
+            <a class="home-cta" id="open-featured-link" href="analisi/btc-1mo-2026-11-01.html">Leggi l'analisi completa</a>
             <a class="home-cta-secondary" href="#archivio">Tutte le analisi</a>
           </div>
         </div>
       </section>
-
-      <section class="metrics" aria-label="Dati principali dell'ultima analisi">
-        <dl class="key-figures">
-          <div class="figure"><dt>Prezzo di chiusura</dt><dd class="accent" id="metric-price"></dd><dd class="figure-note" id="metric-price-note"></dd></div>
-          <div class="figure"><dt>Variazione nel mese</dt><dd id="metric-change"></dd><dd class="figure-note">rispetto al mese precedente</dd></div>
-          <div class="figure"><dt>Zona di supporto</dt><dd id="metric-support"></dd><dd class="figure-note" id="metric-support-note"></dd></div>
-          <div class="figure"><dt>Zona di resistenza</dt><dd id="metric-resistance"></dd><dd class="figure-note" id="metric-resistance-note"></dd></div>
-        </dl>
+      <section class="metrics" aria-label="Dati principali del mese">
+        <dl class="key-figures"><div class="figure"><dt>Prezzo di chiusura</dt><dd class="accent">59.613 USDT</dd><dd class="figure-note">fine novembre 2026</dd></div><div class="figure"><dt>Variazione nel mese</dt><dd class="negative">−23,2%</dd><dd class="figure-note">rispetto al mese precedente</dd></div><div class="figure"><dt>Zona di supporto</dt><dd>16.381 USDT</dd><dd class="figure-note">72,5% sotto la chiusura</dd><dd class="figure-note">Livello molto distante, calcolato su reazioni passate: non indica dove andrà il prezzo.</dd></div><div class="figure"><dt>Zona di resistenza</dt><dd>66.737 USDT</dd><dd class="figure-note">12,0% sopra la chiusura</dd></div></dl>
       </section>
-
       <section class="chart-section" aria-labelledby="chart-title">
         <div class="section-heading">
           <h2 id="chart-title">Il prezzo mese per mese</h2>
-          <a class="chart-link" id="full-chart-link" href="#" target="_blank" rel="noopener">Apri il grafico tecnico <span aria-hidden="true">↗</span></a>
+          <a class="chart-link" id="full-chart-link" href="assets/btc-1mo-2026-11-01-chart.html" target="_blank" rel="noopener">Apri il grafico tecnico (per esperti) <span aria-hidden="true">↗</span></a>
         </div>
         <div class="chart-panel">
-          <div class="chart-topline"><span id="chart-pair"></span><span id="chart-period"></span></div>
-          <div class="canvas-wrap"><canvas id="price-chart" role="img" aria-label="Andamento del prezzo di Bitcoin con supporto e resistenza"></canvas><div id="chart-tooltip" class="chart-tooltip" hidden></div></div>
+          <div class="chart-topline"><span id="chart-pair">Bitcoin in USDT</span><span id="chart-period">da agosto 2017 a novembre 2026</span></div>
+          <div class="canvas-wrap"><canvas id="price-chart" role="img" aria-label="Prezzo di chiusura mensile di Bitcoin da agosto 2017 a novembre 2026. Supporto 16.381 USDT, resistenza 66.737 USDT."></canvas><div id="chart-tooltip" class="chart-tooltip" hidden></div></div>
           <div class="chart-legend"><span><i class="legend-line"></i> Prezzo</span><span><i class="legend-dash support"></i> Supporto</span><span><i class="legend-dash resistance"></i> Resistenza</span></div>
         </div>
+        <p class="chart-caption">Ogni punto è il prezzo di chiusura di un mese. Il grafico tecnico aggiunge candele, indicatori e livelli annotati.</p>
       </section>
-
       <section id="archivio" class="archive-section" aria-labelledby="archive-title">
-        <div class="section-heading"><h2 id="archive-title">Tutte le analisi</h2><span class="archive-count" id="archive-count"></span></div>
-        <div class="archive-grid" id="archive-grid"></div>
+        <div class="section-heading"><h2 id="archive-title">Tutte le analisi</h2><span class="archive-count" id="archive-count">4 analisi</span></div>
+        <div class="archive-grid" id="archive-grid"><a class="archive-card" href="analisi/btc-1mo-2026-11-01.html"><small>Novembre 2026</small><strong>Bitcoin scende ancora a novembre</strong><span class="archive-card-meta">Chiusura a 59.613 USDT<span class="arrow" aria-hidden="true">↗</span></span></a><a class="archive-card" href="analisi/btc-1mo-2026-10-01.html"><small>Ottobre 2026</small><strong>Ottobre in calo per Bitcoin</strong><span class="archive-card-meta">Chiusura a 77.582 USDT<span class="arrow" aria-hidden="true">↗</span></span></a><a class="archive-card" href="analisi/btc-1mo-2026-09-01.html"><small>Settembre 2026</small><strong>Settembre in rialzo per Bitcoin</strong><span class="archive-card-meta">Chiusura a 83.624 USDT<span class="arrow" aria-hidden="true">↗</span></span></a><a class="archive-card" href="analisi/btc-1mo-2026-08-01.html"><small>Agosto 2026</small><strong>Bitcoin guadagna circa un quarto del suo valore ad agosto</strong><span class="archive-card-meta">Chiusura a 78.581 USDT<span class="arrow" aria-hidden="true">↗</span></span></a></div>
       </section>
     </main>
 
-    <footer class="site-footer"><span><strong>ONLYSATS</strong> ANALYSIS · addr2</span><p>Questa pagina descrive dati già registrati, non quotazioni in tempo reale. Non prevede il prezzo e non è un consiglio di investimento.</p></footer>
+    <footer class="site-footer"><span><strong>OnlySats</strong> Analysis · addr2</span><p>Questa pagina descrive dati già registrati, non quotazioni in tempo reale. Non prevede il prezzo e non è un consiglio di investimento.</p></footer>
   </div>
-  <noscript><p class="noscript">Per vedere l'ultima analisi e l'archivio attiva JavaScript nel browser, oppure apri l'<a href="llms.txt">elenco delle analisi in formato testo</a>.</p></noscript>
+  <noscript><p class="noscript">I testi e i dati sono già visibili. Per il grafico attiva JavaScript nel browser. Puoi anche aprire l'<a href="llms.txt">elenco delle analisi in formato testo</a>.</p></noscript>
 </body>
 </html>

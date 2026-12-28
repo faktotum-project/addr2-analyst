@@ -1,7 +1,7 @@
 [
   {
     "id": "btc-1mo-2026-11-01",
-    "title": "Bitcoin scende a novembre e resta lontano dal record",
+    "title": "Bitcoin scende ancora a novembre",
     "label": "Bitcoin · analisi mensile",
     "summary": "content/reports/btc-1mo-2026-11-01/summary.json",
     "candles": "content/reports/btc-1mo-2026-11-01/candles.json",
@@ -25,29 +25,30 @@
         "cycle_value:lead": 2,
         "cycle_value:pt": 0,
         "cycle_value:p": 0,
-        "ath_gap:lead": 1,
+        "ath_gap:lead": 0,
         "ath_gap:pt": 1,
-        "ath_gap:p": 0,
+        "ath_gap:p": 1,
         "lt:min:p": 1,
         "lt:dd:p": 1,
         "lt:halving:p": 0,
         "lt:wma:p": 0,
         "lt:pt": 1,
         "levels:pt": 0,
-        "levels:p": 1,
+        "levels:p": 2,
         "beginner:news": 1,
-        "news:pt:mo": 0,
+        "news:pt:mo": 1,
         "news:pi": 0,
         "beginner:intro:move": 0,
-        "beginner:move": 1,
-        "beginner:range": 0,
-        "beginner:average": 1,
+        "beginner:crossing:support": 1,
+        "beginner:previous:same": 0,
+        "beginner:wild": 1,
+        "beginner:average:crossed": 0,
         "beginner:record": 0,
-        "beginner:scarcity": 0,
-        "beginner:support": 0,
-        "beginner:resistance": 1,
-        "beginner:disclaimer": 0,
-        "intro:p:cronaca": 1
+        "beginner:disclaimer": 1,
+        "beginner:resistance": 2,
+        "beginner:support:far": 0,
+        "beginner:change:resistance": 0,
+        "intro:p:cronaca": 0
       },
       "news": 6,
       "newsView": "timeline"
@@ -63,19 +64,19 @@
       "voice": "cronaca"
     },
     "beginner": {
-      "intro": "A novembre 2026 Bitcoin è sceso del 23,2%. Ha chiuso il mese a 59.613 USDT (un USDT vale circa un dollaro). Il mese finisce sotto la media di lungo periodo.",
+      "intro": "A novembre 2026 Bitcoin è sceso: 100 USDT in bitcoin a fine ottobre ne valevano circa 77 un mese dopo. Il prezzo ha chiuso a circa 59.600 USDT (un USDT vale circa un dollaro).",
       "sections": [
         {
           "title": "Cosa è successo",
-          "body": "Il calo è stato forte: 100 USDT in bitcoin a fine ottobre sono diventati circa 77 a fine novembre.\n\nDurante il mese il prezzo si è mosso tra 55.130 e 81.196 USDT, e ha chiuso più vicino al minimo. Le oscillazioni sono state più ampie del solito.\n\nIl 1° dicembre 2026 il prezzo era a 60.957 USDT, poco più alto della chiusura di novembre."
+          "body": "Il supporto indicato a ottobre, intorno a 64.400 USDT, non ha tenuto: novembre ha chiuso più in basso. Un supporto è una zona in cui in passato gli acquisti hanno frenato la discesa.\n\nAnche ottobre era finito in calo. Il prezzo di novembre ha oscillato più che nella media degli ultimi mesi."
         },
         {
           "title": "Dove siamo nel lungo periodo",
-          "body": "Bitcoin ha chiuso il mese sotto il prezzo medio degli ultimi quattro anni circa, che il 1° dicembre 2026 era 68.386 USDT. La chiusura è il 12,8% più in basso.\n\nLa chiusura giornaliera più alta finora è 124.659 USDT. Quella di fine novembre è il 52,2% più in basso.\n\nI bitcoin saranno al massimo 21 milioni, e circa ogni quattro anni l'halving dimezza la creazione di quelli nuovi. Per questa scarsità c'è chi li considera una riserva di valore."
+          "body": "Durante novembre Bitcoin è sceso sotto la sua media degli ultimi quattro anni circa, intorno a 68.400 USDT. A fine novembre Bitcoin vale meno della metà del suo record."
         },
         {
           "title": "Cosa osservare",
-          "body": "Sotto la chiusura, il primo supporto è molto lontano, intorno a 16.381 USDT, il 72,5% più in basso. Lì in passato chi comprava ha frenato la discesa.\n\nSopra la chiusura, la prima resistenza è intorno a 66.737 USDT, il 12,0% più in alto. In passato, in quella zona, sono arrivati venditori.\n\nNei prossimi mesi conta soprattutto la resistenza: chiudere un mese sopra quella zona sarebbe un segno di forza. Questa lettura è solo informativa, senza previsioni o consigli di investimento."
+          "body": "Il calcolo automatico colloca una resistenza intorno a 66.700 USDT, sopra la chiusura. Una resistenza è una zona in cui in passato le vendite hanno frenato la salita.\n\nSotto la chiusura di novembre il calcolo automatico non indica un supporto utile a poca distanza.\n\nUn mese chiuso sopra la resistenza sarebbe un segno di forza.\n\nSono dati passati, senza previsioni o consigli di investimento."
         }
       ],
       "glossary": [
@@ -88,20 +89,16 @@
           "meaning": "Una moneta digitale che segue il valore del dollaro."
         },
         {
+          "term": "Media degli ultimi quattro anni",
+          "meaning": "Il prezzo medio di circa quattro anni. Serve a guardare oltre il singolo mese."
+        },
+        {
           "term": "Supporto",
-          "meaning": "Zona di prezzo dove in passato sono arrivati compratori. Può cedere."
+          "meaning": "Zona di prezzo in cui in passato gli acquisti hanno frenato la discesa. Può cedere."
         },
         {
           "term": "Resistenza",
-          "meaning": "Zona di prezzo dove in passato sono arrivati venditori. Può essere superata."
-        },
-        {
-          "term": "Halving",
-          "meaning": "Il dimezzamento dei nuovi bitcoin creati con ogni blocco. Avviene circa ogni quattro anni."
-        },
-        {
-          "term": "Riserva di valore",
-          "meaning": "Un bene usato per conservare ricchezza nel tempo. Il prezzo di Bitcoin può comunque oscillare molto."
+          "meaning": "Zona di prezzo in cui in passato le vendite hanno frenato la salita. Può essere superata."
         }
       ],
       "newsBlock": {
@@ -180,7 +177,7 @@
   },
   {
     "id": "btc-1mo-2026-10-01",
-    "title": "Ottobre in calo moderato per Bitcoin",
+    "title": "Ottobre in calo per Bitcoin",
     "label": "Bitcoin · analisi mensile",
     "summary": "content/reports/btc-1mo-2026-10-01/summary.json",
     "candles": "content/reports/btc-1mo-2026-10-01/candles.json",
@@ -207,7 +204,7 @@
         "fibonacci:lead": 1,
         "fibonacci:pt": 0,
         "fibonacci:p": 0,
-        "lt:min:p": 1,
+        "lt:min:p": 0,
         "lt:dd:p": 0,
         "lt:halving:p": 1,
         "lt:wma:p": 1,
@@ -218,15 +215,19 @@
         "news:pt:mo": 0,
         "news:pi": 1,
         "beginner:intro:move": 1,
-        "beginner:move": 2,
-        "beginner:range": 0,
-        "beginner:average": 0,
-        "beginner:record": 1,
-        "beginner:scarcity": 1,
-        "beginner:support": 1,
-        "beginner:resistance": 1,
+        "beginner:path": 0,
+        "beginner:previous:opposite": 0,
+        "beginner:calm": 1,
+        "beginner:average:side": 0,
+        "beginner:record": 2,
+        "beginner:horizon": 1,
+        "beginner:scarcity": 2,
         "beginner:disclaimer": 0,
-        "intro:p:mappa": 1
+        "beginner:continuity": 1,
+        "beginner:support": 2,
+        "beginner:resistance:far": 0,
+        "beginner:change:support": 0,
+        "intro:p:mappa": 0
       },
       "news": 6,
       "newsView": "timeline"
@@ -242,19 +243,19 @@
       "voice": "mappa"
     },
     "beginner": {
-      "intro": "Bitcoin ha chiuso ottobre 2026 a 77.582 USDT (un USDT vale circa un dollaro). In un mese ha perso il 7,2% del suo valore. Il mese finisce sopra la media di lungo periodo.",
+      "intro": "Chi aveva 100 USDT in bitcoin a fine settembre ne aveva circa 93 a fine ottobre 2026. Alla chiusura del mese un bitcoin costava circa 77.600 USDT (un USDT vale circa un dollaro).",
       "sections": [
         {
           "title": "Cosa è successo",
-          "body": "Chi aveva 100 USDT in bitcoin a fine settembre ne aveva circa 93 un mese dopo. È un calo moderato.\n\nDurante il mese il prezzo si è mosso tra 76.326 e 87.220 USDT, e ha chiuso più vicino al minimo. Le oscillazioni sono state più piccole del solito.\n\nIl 1° novembre 2026 il prezzo era a 77.980 USDT, poco più alto della chiusura di ottobre."
+          "body": "Bitcoin ha chiuso ottobre vicino al prezzo più basso del mese, circa 76.300 USDT.\n\nSettembre invece era finito in rialzo. Il prezzo di ottobre ha oscillato meno che nella media degli ultimi mesi."
         },
         {
           "title": "Dove siamo nel lungo periodo",
-          "body": "A fine ottobre Bitcoin era sopra la sua media di circa quattro anni. Il 1° novembre 2026 la media era a 67.389 USDT: la chiusura del mese è il 15,1% più in alto.\n\nIl record di chiusura giornaliera è 124.659 USDT: il prezzo di fine ottobre è il 37,8% più in basso.\n\nNon potranno esistere più di 21 milioni di bitcoin, e l'halving ne dimezza la creazione circa ogni quattro anni. Chi li vede come riserva di valore parte da questa scarsità."
+          "body": "Con la chiusura di ottobre, Bitcoin è più di un terzo sotto il suo record. Il prezzo ha chiuso ottobre sopra la sua media degli ultimi quattro anni circa, intorno a 67.400 USDT.\n\nCirca ogni quattro anni l'halving dimezza i nuovi bitcoin creati, quindi la loro quantità cresce sempre più lentamente."
         },
         {
           "title": "Cosa osservare",
-          "body": "Sotto la chiusura, il primo supporto è intorno a 64.442 USDT, il 16,9% più in basso. In passato, in quella zona, sono arrivati compratori.\n\nSopra la chiusura, la prima resistenza è lontana, intorno a 109.588 USDT, il 41,3% più in alto. In passato, in quella zona, sono arrivati venditori.\n\nNei prossimi mesi conta soprattutto il supporto: chiudere un mese sotto quella zona sarebbe un segno di debolezza. Questa lettura è solo informativa, senza previsioni o consigli di investimento."
+          "body": "Le due zone di prezzo indicate a settembre hanno tenuto: ottobre ha chiuso nel mezzo.\n\nIl calcolo automatico colloca un supporto intorno a 64.400 USDT, sotto la chiusura. Un supporto è una zona in cui in passato gli acquisti hanno frenato la discesa.\n\nSopra la chiusura di ottobre il calcolo automatico non indica una resistenza utile a poca distanza. Una resistenza è una zona in cui in passato le vendite hanno frenato la salita.\n\nUn mese chiuso sotto il supporto sarebbe un segno di debolezza.\n\nQuesta lettura è solo informativa, senza previsioni o consigli di investimento."
         }
       ],
       "glossary": [
@@ -267,20 +268,20 @@
           "meaning": "Una moneta digitale che segue il valore del dollaro."
         },
         {
+          "term": "Media degli ultimi quattro anni",
+          "meaning": "Il prezzo medio di circa quattro anni. Serve a guardare oltre il singolo mese."
+        },
+        {
           "term": "Supporto",
-          "meaning": "Zona di prezzo dove in passato sono arrivati compratori. Può cedere."
+          "meaning": "Zona di prezzo in cui in passato gli acquisti hanno frenato la discesa. Può cedere."
         },
         {
           "term": "Resistenza",
-          "meaning": "Zona di prezzo dove in passato sono arrivati venditori. Può essere superata."
+          "meaning": "Zona di prezzo in cui in passato le vendite hanno frenato la salita. Può essere superata."
         },
         {
           "term": "Halving",
           "meaning": "Il dimezzamento dei nuovi bitcoin creati con ogni blocco. Avviene circa ogni quattro anni."
-        },
-        {
-          "term": "Riserva di valore",
-          "meaning": "Un bene usato per conservare ricchezza nel tempo. Il prezzo di Bitcoin può comunque oscillare molto."
         }
       ],
       "newsBlock": {
@@ -359,7 +360,7 @@
   },
   {
     "id": "btc-1mo-2026-09-01",
-    "title": "Settembre in rialzo moderato per Bitcoin",
+    "title": "Settembre in rialzo per Bitcoin",
     "label": "Bitcoin · analisi mensile",
     "summary": "content/reports/btc-1mo-2026-09-01/summary.json",
     "candles": "content/reports/btc-1mo-2026-09-01/candles.json",
@@ -397,14 +398,17 @@
         "news:pt:mo": 1,
         "news:pi": 0,
         "beginner:intro:move": 3,
-        "beginner:move": 0,
-        "beginner:range": 0,
-        "beginner:average": 1,
+        "beginner:path": 2,
+        "beginner:previous:same": 1,
+        "beginner:average:side": 2,
         "beginner:record": 0,
-        "beginner:scarcity": 0,
+        "beginner:horizon": 0,
+        "beginner:scarcity": 1,
+        "beginner:disclaimer": 1,
+        "beginner:continuity": 0,
         "beginner:support": 1,
         "beginner:resistance": 1,
-        "beginner:disclaimer": 1,
+        "beginner:change:both": 0,
         "intro:p:contesto": 0
       },
       "news": 6,
@@ -421,19 +425,19 @@
       "voice": "contesto"
     },
     "beginner": {
-      "intro": "Un bitcoin costava 83.624 USDT (un USDT vale circa un dollaro) alla fine di settembre 2026, il 6,4% in più rispetto a un mese prima. Il mese finisce sopra la media di lungo periodo.",
+      "intro": "Settembre 2026 è stato un mese in rialzo per Bitcoin, che ha chiuso a circa 83.600 USDT (un USDT vale circa un dollaro). Chi era partito con 100 USDT in bitcoin è arrivato a circa 106.",
       "sections": [
         {
           "title": "Cosa è successo",
-          "body": "È stato un rialzo moderato. Chi aveva 100 USDT in bitcoin a fine agosto ne aveva circa 106 a fine settembre.\n\nDurante il mese il prezzo si è mosso tra 74.968 e 87.396 USDT, e ha chiuso più vicino al massimo.\n\nIl 1° ottobre 2026 il prezzo era a 84.279 USDT, poco più alto della chiusura di settembre."
+          "body": "Durante settembre il prezzo è sceso fino a circa 75.000 USDT, ma ha chiuso più in alto di dove era partito.\n\nCon agosto, sono almeno due mesi di fila in rialzo."
         },
         {
           "title": "Dove siamo nel lungo periodo",
-          "body": "Bitcoin ha chiuso il mese sopra il prezzo medio degli ultimi quattro anni circa, che il 1° ottobre 2026 era 65.947 USDT. La chiusura è il 26,8% più in alto.\n\nLa chiusura giornaliera più alta finora è 124.659 USDT. Quella di fine settembre è il 32,9% più in basso.\n\nI bitcoin saranno al massimo 21 milioni, e circa ogni quattro anni l'halving dimezza la creazione di quelli nuovi. Per questa scarsità c'è chi li considera una riserva di valore."
+          "body": "Il prezzo di fine settembre è più alto della sua media degli ultimi quattro anni circa, intorno a 65.900 USDT. A fine settembre Bitcoin è circa un terzo sotto il suo record.\n\nEsiste un tetto di 21 milioni di bitcoin, e chi li vede come riserva di valore parte da questo limite."
         },
         {
           "title": "Cosa osservare",
-          "body": "Sotto la chiusura, il primo supporto è intorno a 64.442 USDT, il 22,9% più in basso. In passato, in quella zona, sono arrivati compratori.\n\nSopra la chiusura, la prima resistenza è intorno a 109.588 USDT, il 31,0% più in alto. In passato, in quella zona, sono arrivati venditori.\n\nChiudere un mese sopra la resistenza sarebbe un segno di forza, sotto il supporto di debolezza. Sono dati passati, senza previsioni o consigli di investimento."
+          "body": "Settembre ha chiuso tra le due zone di prezzo indicate ad agosto.\n\nIntorno a 64.400 USDT il calcolo automatico indica un supporto. Un supporto è una zona in cui in passato gli acquisti hanno frenato la discesa.\n\nIntorno a 109.600 USDT il calcolo automatico indica una resistenza. Una resistenza è una zona in cui in passato le vendite hanno frenato la salita.\n\nUna chiusura mensile fuori da queste due zone cambierebbe la lettura.\n\nSono dati passati, senza previsioni o consigli di investimento."
         }
       ],
       "glossary": [
@@ -446,16 +450,16 @@
           "meaning": "Una moneta digitale che segue il valore del dollaro."
         },
         {
+          "term": "Media degli ultimi quattro anni",
+          "meaning": "Il prezzo medio di circa quattro anni. Serve a guardare oltre il singolo mese."
+        },
+        {
           "term": "Supporto",
-          "meaning": "Zona di prezzo dove in passato sono arrivati compratori. Può cedere."
+          "meaning": "Zona di prezzo in cui in passato gli acquisti hanno frenato la discesa. Può cedere."
         },
         {
           "term": "Resistenza",
-          "meaning": "Zona di prezzo dove in passato sono arrivati venditori. Può essere superata."
-        },
-        {
-          "term": "Halving",
-          "meaning": "Il dimezzamento dei nuovi bitcoin creati con ogni blocco. Avviene circa ogni quattro anni."
+          "meaning": "Zona di prezzo in cui in passato le vendite hanno frenato la salita. Può essere superata."
         },
         {
           "term": "Riserva di valore",
@@ -575,13 +579,15 @@
         "levels:pt": 3,
         "levels:p": 0,
         "beginner:intro:move": 2,
-        "beginner:move": 1,
-        "beginner:range": 1,
-        "beginner:scarcity": 1,
+        "beginner:path": 1,
+        "beginner:record": 1,
+        "beginner:horizon": 1,
+        "beginner:scarcity": 0,
+        "beginner:disclaimer": 0,
         "beginner:support": 0,
         "beginner:resistance": 0,
-        "beginner:disclaimer": 0,
-        "intro:p:cronaca": 0
+        "beginner:change:both": 1,
+        "intro:p:cronaca": 1
       },
       "news": 0,
       "newsView": "timeline"
@@ -597,19 +603,19 @@
       "voice": "cronaca"
     },
     "beginner": {
-      "intro": "Agosto 2026 si è chiuso in rialzo per Bitcoin, che è salito del 25,0%. A fine mese un bitcoin costava 78.581 USDT (un USDT vale circa un dollaro). Era ancora sotto il suo massimo.",
+      "intro": "Un bitcoin costava circa 78.600 USDT (un USDT vale circa un dollaro) alla fine di agosto 2026, più che a fine luglio. In quel mese 100 USDT in bitcoin sono diventati circa 125.",
       "sections": [
         {
           "title": "Cosa è successo",
-          "body": "Il rialzo è stato forte: 100 USDT in bitcoin a fine luglio sono diventati circa 125 a fine agosto.\n\nNel mese il prezzo ha toccato un minimo di 62.275 e un massimo di 81.479 USDT. Ha chiuso più vicino al massimo."
+          "body": "Bitcoin ha chiuso agosto vicino al prezzo più alto del mese, circa 81.500 USDT."
         },
         {
           "title": "Dove siamo nel lungo periodo",
-          "body": "Il prezzo più alto nei dati raccolti è 126.200 USDT, e la chiusura di agosto è il 37,7% più in basso. Rispetto a venti mesi prima, il prezzo è più basso del 16,0%.\n\nNon potranno esistere più di 21 milioni di bitcoin, e l'halving ne dimezza la creazione circa ogni quattro anni. Chi li vede come riserva di valore parte da questa scarsità."
+          "body": "Il prezzo di fine agosto è più di un terzo sotto il suo massimo. Venti mesi prima di agosto costava di più.\n\nI bitcoin non saranno mai più di 21 milioni: per questo alcuni li considerano un modo per conservare valore nel tempo."
         },
         {
           "title": "Cosa osservare",
-          "body": "Poco sotto la chiusura c'è un supporto, intorno a 70.832 USDT (il 9,9% più in basso). Lì in passato chi comprava ha frenato la discesa.\n\nSopra la chiusura, la prima resistenza è lontana, intorno a 109.588 USDT, il 39,5% più in alto. Lì in passato chi vendeva ha frenato la salita.\n\nNei prossimi mesi conta soprattutto il supporto: chiudere un mese sotto quella zona sarebbe un segno di debolezza. Questa lettura è solo informativa, senza previsioni o consigli di investimento."
+          "body": "Sotto la chiusura di agosto c'è un supporto intorno a 70.800 USDT. Un supporto è una zona in cui in passato gli acquisti hanno frenato la discesa.\n\nSopra la chiusura di agosto c'è una resistenza intorno a 109.600 USDT. Una resistenza è una zona in cui in passato le vendite hanno frenato la salita.\n\nLa lettura cambia se un mese chiude sotto il supporto o sopra la resistenza.\n\nQuesta lettura è solo informativa, senza previsioni o consigli di investimento."
         }
       ],
       "glossary": [
@@ -623,19 +629,11 @@
         },
         {
           "term": "Supporto",
-          "meaning": "Zona di prezzo dove in passato sono arrivati compratori. Può cedere."
+          "meaning": "Zona di prezzo in cui in passato gli acquisti hanno frenato la discesa. Può cedere."
         },
         {
           "term": "Resistenza",
-          "meaning": "Zona di prezzo dove in passato sono arrivati venditori. Può essere superata."
-        },
-        {
-          "term": "Halving",
-          "meaning": "Il dimezzamento dei nuovi bitcoin creati con ogni blocco. Avviene circa ogni quattro anni."
-        },
-        {
-          "term": "Riserva di valore",
-          "meaning": "Un bene usato per conservare ricchezza nel tempo. Il prezzo di Bitcoin può comunque oscillare molto."
+          "meaning": "Zona di prezzo in cui in passato le vendite hanno frenato la salita. Può essere superata."
         }
       ]
     },
