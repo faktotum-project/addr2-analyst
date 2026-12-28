@@ -6,7 +6,7 @@ Ogni analisi riguarda un solo mese ed esce dopo la chiusura della sua candela me
 
 Supporto e resistenza sono livelli ricavati da reazioni passate del prezzo e possono non reggere in futuro. Il sito non fa previsioni e non dà consigli di investimento.
 
-La lettura Principiante è gratuita e si trova nel testo della pagina. La lettura Pro, più tecnica, è cifrata e si sblocca con un pagamento Lightning.
+Ogni analisi è gratuita e completa nel testo della pagina: la lettura del mese in parole semplici, i dati tecnici con una spiegazione e le notizie del periodo.
 
 ## Analisi mensili
 
