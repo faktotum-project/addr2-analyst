@@ -1,10 +1,10 @@
 # OnlySats Analysis
 
-Blog statico in italiano per le analisi BTC di addr2. `index.html` si apre anche come file locale. Ogni articolo offre grafico sintetico, grafico tecnico completo e lettura **Principiante** o **Pro**. Il blog è dedicato al medio-lungo periodo: sono pubblicati solo il settimanale (`1w`) e il mensile (`1mo`, visualizzato come `1M`). Ogni articolo include una sezione su Bitcoin come riserva di valore (scarsità, halving, media a 200 settimane, storico della serie), scritta con i soli numeri del report.
+Blog statico in italiano per le analisi BTC di addr2. `index.html` e le singole pagine in `analisi/<id>.html` si aprono anche come file locali. Ogni report mensile ha una pagina HTML dedicata con uno tra 4 layout grafici a rotazione (`editorial`, `briefing`, `dossier`, `levels`), grafico sintetico adattato, grafico tecnico completo e lettura **Principiante** o **Pro**. Il blog è dedicato al lungo periodo: esce un solo report al mese (`1mo`, visualizzato come `1M`). Ogni articolo include una sezione su Bitcoin come riserva di valore (scarsità, halving, media a 200 settimane, storico della serie), scritta con i soli numeri del report.
 
 ## Aggiornamento autonomo
 
-`update.mjs` esegue `btc-ta` per `1w` e `1mo`, usando solo candele **chiuse**. Per ogni nuova candela crea i due testi italiani dai valori del `summary.json`, copia report e grafico nel blog, aggiorna `data.js` e prepara un mini riassunto in `outbox/`. Una seconda esecuzione con la stessa candela non crea duplicati.
+`update.mjs` esegue `btc-ta` su `1mo` con `--closed-only` e `--no-cache` (dati sempre aggiornati al momento della produzione). Per ogni nuova candela mensile chiusa crea i due testi italiani dai valori del `summary.json`, copia report e grafico nel blog, aggiorna `data.js`, genera la pagina dedicata in `analisi/<id>.html` e prepara un mini riassunto in `outbox/`. Una seconda esecuzione con la stessa candela non crea duplicati.
 
 ```bash
 node onlysats-analysis/update.mjs --run
@@ -98,7 +98,7 @@ Verifiche offline: `node onlysats-analysis/onchain.test.mjs` e `node onlysats-an
 
 ## Aggiornamento pianificato
 
-`.github/workflows/onlysats-update.yml` esegue `update.mjs` su GitHub Actions: ogni lunedì alle 00:20 UTC per `1w` e il giorno 1 alle 00:20 UTC per `1mo`. Se c'è una nuova candela chiusa, il workflow committa su `main` articoli, grafici, `data.js` e `outbox/`, quindi l'archivio si aggiorna da solo. Se un report fallisce, il job fallisce e non pubblica nulla. Dai runner GitHub `api.binance.com` non è raggiungibile, quindi il workflow usa `BTC_TA_BINANCE_SPOT_URL=https://data-api.binance.vision`, l'host pubblico di Binance per gli stessi dati di mercato. Si può avviare a mano da *Actions → OnlySats update → Run workflow*.
+`.github/workflows/onlysats-update.yml` esegue `update.mjs` su GitHub Actions il giorno 1 di ogni mese alle 00:20 UTC per il report mensile `1mo`. Se c'è una nuova candela mensile chiusa, il workflow committa su `main` articoli, pagine `analisi/`, grafici, `data.js` e `outbox/`, quindi l'archivio si aggiorna da solo. Se il report fallisce, il job fallisce e non pubblica nulla. Dai runner GitHub `api.binance.com` non è raggiungibile, quindi il workflow usa `BTC_TA_BINANCE_SPOT_URL=https://data-api.binance.vision`, l'host pubblico di Binance per gli stessi dati di mercato. Si può avviare a mano da *Actions → OnlySats update → Run workflow*.
 
 ## Pubblicazione e Telegram
 
