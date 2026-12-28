@@ -53,6 +53,8 @@ jobs:
           node onlysats-analysis/onchain.test.mjs
           node onlysats-analysis/pro.test.mjs
           node onlysats-analysis/render.test.mjs
+          node onlysats-analysis/readability.test.mjs
+          node onlysats-analysis/structured-data.test.mjs
 
       - name: Genera l'analisi mensile
         if: github.event_name != 'push'
@@ -64,7 +66,7 @@ jobs:
 
       - name: Pubblica nel repository
         run: |
-          git add onlysats-analysis/content onlysats-analysis/assets onlysats-analysis/analisi onlysats-analysis/data.js onlysats-analysis/outbox
+          git add onlysats-analysis/content onlysats-analysis/assets onlysats-analysis/analisi onlysats-analysis/data.js onlysats-analysis/llms.txt onlysats-analysis/outbox
           if git diff --cached --quiet; then
             echo "Nessuna nuova candela mensile chiusa: niente da pubblicare."
             exit 0
