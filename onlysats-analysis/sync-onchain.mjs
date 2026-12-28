@@ -16,7 +16,7 @@ const exec = promisify(execFile);
 const siteDir = dirname(fileURLToPath(import.meta.url));
 const onchainDir = join(siteDir, 'content/onchain');
 const { values: args } = parseArgs({ options: {
-  tf: { type: 'string', default: '1w,1mo' },
+  tf: { type: 'string', default: '1mo' },
   count: { type: 'string', default: '3' },
   confirmations: { type: 'string', default: '6' },
   push: { type: 'boolean', default: false },
@@ -81,7 +81,7 @@ const articles = JSON.parse(await readFile(join(siteDir, 'content/articles.json'
 const targets = new Map();
 const add = (tf, start) => targets.set(periodId(tf, start), { tf, start });
 for (const tf of args.tf.split(',').map(value => value.trim()).filter(Boolean)) {
-  if (!['1w', '1mo'].includes(tf)) throw new Error(`Timeframe non supportato: ${tf}`);
+  if (tf !== '1mo') throw new Error(`Timeframe non supportato: ${tf} (solo 1mo mensile)`);
   for (const start of closedPeriodStarts(tf, Date.now() / 1000, Number(args.count))) add(tf, start);
 }
 for (const entry of articles) {

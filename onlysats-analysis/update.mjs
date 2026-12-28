@@ -22,16 +22,16 @@ const { values: args } = parseArgs({ options: {
   import: { type: 'string' },
   run: { type: 'boolean', default: false },
   'attach-onchain': { type: 'boolean', default: false },
-  tf: { type: 'string', default: '1w,1mo' },
+  tf: { type: 'string', default: '1mo' },
   'dry-run': { type: 'boolean', default: false }
 } });
 if ([args.import, args.run, args['attach-onchain']].filter(Boolean).length !== 1) {
-  throw new Error('Usa --import <cartella-report>, --run [--tf 1w,1mo] oppure --attach-onchain.');
+  throw new Error('Usa --import <cartella-report>, --run [--tf 1mo] oppure --attach-onchain.');
 }
 
 async function analyze(tf) {
   const command = join(projectDir, 'btc-ta/scripts/analyze.mjs');
-  const { stdout } = await exec(process.execPath, [command, '--tf', tf, '--bars', '500', '--out', join(projectDir, 'btc-ta-output'), '--no-png', '--closed-only'], {
+  const { stdout } = await exec(process.execPath, [command, '--tf', tf, '--bars', '500', '--out', join(projectDir, 'btc-ta-output'), '--no-png', '--closed-only', '--no-cache'], {
     cwd: projectDir, timeout: 180000, maxBuffer: 4 * 1024 * 1024
   });
   return JSON.parse(stdout).outDir;
@@ -41,8 +41,8 @@ const reportDirs = args['attach-onchain'] ? [] : args.import
   ? [resolve(args.import)]
   : await (async () => {
       const timeframes = args.tf.split(',').map(value => value.trim()).filter(Boolean);
-      if (!timeframes.length || timeframes.some(value => !['1w', '1mo'].includes(value))) {
-        throw new Error('Timeframe automatici disponibili: 1w, 1mo (solo medio-lungo periodo).');
+      if (!timeframes.length || timeframes.some(value => value !== '1mo')) {
+        throw new Error('Timeframe supportato: solo 1mo (report mensile di lungo periodo).');
       }
       const dirs = [];
       for (const tf of timeframes) dirs.push(await analyze(tf));
@@ -56,6 +56,9 @@ const additions = [];
 for (const reportDir of reportDirs) {
   const summary = JSON.parse(await readFile(join(reportDir, 'summary.json'), 'utf8'));
   if (summary.meta.warnings?.length) throw new Error(`Report con avvisi, pubblicazione fermata: ${summary.meta.warnings.join('; ')}`);
+  if (args.run && Date.now() - Date.parse(summary.meta.generatedAt) > 15 * 60 * 1000) {
+    throw new Error(`Report non aggiornato al momento della produzione (${summary.meta.generatedAt}): pubblicazione fermata.`);
+  }
   const tf = summary.meta.timeframe;
   const id = `btc-${tf}-${summary.meta.asOfIso.slice(0, 10)}`;
   if (ids.has(id)) { console.log(`Già pubblicato: ${id}`); continue; }

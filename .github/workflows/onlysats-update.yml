@@ -1,27 +1,19 @@
-# Pubblica le analisi OnlySats a candela chiusa: 1W ogni lunedì, 1M il primo del mese.
+# Pubblica le analisi OnlySats a candela mensile chiusa: 1M il primo del mese (una volta al mese).
 # Quando il PC del nodo pubblica dati on-chain (sync-onchain.mjs), aggiunge la sezione on-chain alla lettura Pro.
-# Se un report fallisce il job fallisce (GitHub avvisa via email) e non viene pubblicato nulla.
+# Se il report fallisce il job fallisce (GitHub avvisa via email) e non viene pubblicato nulla.
 name: OnlySats update
 
 on:
   schedule:
-    - cron: '20 0 * * 1'   # lunedì 00:20 UTC, dopo la chiusura della candela settimanale
     - cron: '20 0 1 * *'   # giorno 1 alle 00:20 UTC, dopo la chiusura della candela mensile
   push:
     branches: [main]
     paths: ['onlysats-analysis/content/onchain/**']
   workflow_dispatch:
-    inputs:
-      tf:
-        description: 'Timeframe da aggiornare'
-        type: choice
-        options: ['1w,1mo', '1w', '1mo']
-        default: '1w,1mo'
 
 permissions:
   contents: write
 
-# Un lunedì che cade il primo del mese avvia due esecuzioni: vanno in coda, non in parallelo.
 concurrency:
   group: onlysats-update
   cancel-in-progress: false
@@ -55,26 +47,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
 
-      - name: Scegli il timeframe
-        id: tf
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "tf=${{ inputs.tf }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "20 0 1 * *" ]; then
-            echo "tf=1mo" >> "$GITHUB_OUTPUT"
-          else
-            echo "tf=1w" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Verifica il generatore degli articoli
         run: |
           node onlysats-analysis/author.test.mjs
           node onlysats-analysis/onchain.test.mjs
           node onlysats-analysis/pro.test.mjs
+          node onlysats-analysis/render.test.mjs
 
-      - name: Genera le analisi
+      - name: Genera l'analisi mensile
         if: github.event_name != 'push'
-        run: node onlysats-analysis/update.mjs --run --tf "${{ steps.tf.outputs.tf }}"
+        run: node onlysats-analysis/update.mjs --run --tf 1mo
 
       - name: Aggiungi i dati on-chain
         if: github.event_name == 'push'
@@ -82,15 +64,15 @@ jobs:
 
       - name: Pubblica nel repository
         run: |
-          git add onlysats-analysis/content onlysats-analysis/assets onlysats-analysis/data.js onlysats-analysis/outbox
+          git add onlysats-analysis/content onlysats-analysis/assets onlysats-analysis/analisi onlysats-analysis/data.js onlysats-analysis/outbox
           if git diff --cached --quiet; then
-            echo "Nessuna nuova candela chiusa: niente da pubblicare."
+            echo "Nessuna nuova candela mensile chiusa: niente da pubblicare."
             exit 0
           fi
           if [ "${{ github.event_name }}" = "push" ]; then
             git commit -m "OnlySats: sezione on-chain nella lettura Pro ($(date -u +%Y-%m-%d))"
           else
-            git commit -m "OnlySats: nuove analisi ${{ steps.tf.outputs.tf }} ($(date -u +%Y-%m-%d))"
+            git commit -m "OnlySats: nuova analisi mensile ($(date -u +%Y-%m-%d))"
           fi
           git pull --rebase origin main
           git push origin HEAD:main
