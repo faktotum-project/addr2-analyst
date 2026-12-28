@@ -31,6 +31,7 @@ export function renderHomePage(orderedArticles) {
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Elenco delle analisi in formato testo">
+  <script src="comet-text.js" defer></script>
   <script src="data.js" defer></script>
   <script src="graph-light.js" defer></script>
   <script src="app.js" defer></script>

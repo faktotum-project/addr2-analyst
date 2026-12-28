@@ -23,6 +23,11 @@
   --ease: .18s ease-out;
 }
 
+/* Comet text */
+.comet-character { position: relative; }
+.comet-character, .comet-upcoming { -webkit-text-fill-color: transparent; }
+.comet-character i { position: absolute; bottom: .2em; left: 0; height: .72em; background: currentColor; opacity: .55; }
+
 /* Base */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

@@ -202,6 +202,7 @@ if (checkedDisk === articles.length && articles.length >= 2) {
 
 const homeOnDisk = await readFile(join(dir, 'index.html'), 'utf8');
 assert.match(homeOnDisk, /src="graph-light\.js" defer><\/script>\s*<script src="app\.js" defer>/, 'graph-light.js deve precedere app.js');
+assert.match(homeOnDisk, /src="comet-text\.js" defer>/, 'la home deve caricare comet-text.js');
 for (const entry of articles) {
   assert.ok(homeOnDisk.includes(`analisi/${entry.id}.html`), `${entry.id} manca nella home: esegui build.mjs`);
 }

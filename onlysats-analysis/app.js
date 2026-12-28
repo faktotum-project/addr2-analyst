@@ -64,6 +64,7 @@
 
   drawPriceChart();
   if (isHome) {
+    window.OnlySatsCometText?.($('article-intro'));
     followArticleHash();
     window.addEventListener('hashchange', followArticleHash);
   }
