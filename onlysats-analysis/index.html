@@ -8,6 +8,7 @@
   <title>OnlySats Analysis — analisi Bitcoin di addr2</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Elenco delle analisi in formato testo">
   <script src="comet-text.js" defer></script>
@@ -20,10 +21,11 @@
   <div class="site-shell">
     <header class="masthead">
       <a class="brand" href="index.html" aria-label="OnlySats Analysis, pagina iniziale">
-        <img class="brand-logo" src="assets/onlysats-logo.png" width="453" height="307" alt="OnlySats">
+        <img class="brand-logo brand-logo--dark" src="assets/onlysats-logo.png" width="453" height="307" alt="OnlySats">
+        <img class="brand-logo brand-logo--light" src="assets/onlysats-logo-light.png" width="453" height="307" alt="OnlySats">
         <span class="brand-sub">Analysis</span>
       </a>
-      <div class="masthead-right"><span>Analisi tecniche di <strong>addr2</strong></span><a href="#archivio">Archivio</a></div>
+      <div class="masthead-right"><span>Analisi tecniche di <strong>addr2</strong></span><a href="#archivio">Archivio</a><button class="theme-toggle" id="theme-toggle" type="button" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
     </header>
 
     <main id="contenuto">

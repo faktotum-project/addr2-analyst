@@ -376,6 +376,7 @@ function renderHead(article) {
   <title>${pageTitle}</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script src="../theme.js"></script>
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">${renderJsonLd(article, SITE_URL)}</script>
   <script src="../data.js" defer></script>
@@ -387,10 +388,11 @@ function renderHead(article) {
 export function renderMasthead(base) {
   return `<header class="masthead">
       <a class="brand" href="${base}index.html" aria-label="OnlySats Analysis, pagina iniziale">
-        <img class="brand-logo" src="${base}assets/onlysats-logo.png" width="453" height="307" alt="OnlySats">
+        <img class="brand-logo brand-logo--dark" src="${base}assets/onlysats-logo.png" width="453" height="307" alt="OnlySats">
+        <img class="brand-logo brand-logo--light" src="${base}assets/onlysats-logo-light.png" width="453" height="307" alt="OnlySats">
         <span class="brand-sub">Analysis</span>
       </a>
-      <div class="masthead-right"><span>Analisi tecniche di <strong>addr2</strong></span><a href="#archivio">Archivio</a></div>
+      <div class="masthead-right"><span>Analisi tecniche di <strong>addr2</strong></span><a href="#archivio">Archivio</a><button class="theme-toggle" id="theme-toggle" type="button" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
     </header>`;
 }
 

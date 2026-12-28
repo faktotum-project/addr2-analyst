@@ -38,6 +38,8 @@ node onlysats-analysis/refresh.mjs && node onlysats-analysis/build.mjs
 
 Il grafico del prezzo è in `graph-light.js`, una versione in JavaScript semplice del componente React [Graph Light](https://bearerop.in/craft/graph-light). `app.js` gli passa prezzi, livelli e formati italiani. Se WebGL manca o il lettore ha chiesto meno animazioni, resta il grafico senza la luce.
 
+Il sito ha un tema chiaro e uno scuro. `theme.js` usa quello scelto con il pulsante in alto o, senza una scelta, quello del dispositivo. I colori dei due temi, compresi quelli del grafico, sono variabili all'inizio di `style.css`.
+
 Ogni numero passa da `lib/facts.mjs`: una cifra che nel testo finale non proviene dal `summary.json` (o dalle notizie) fa fallire la generazione. Le metriche di ciclo sono calcolate sull'ultimo dato giornaliero al momento del report: se il prezzo differisce dalla chiusura della candela, l'articolo lo dichiara. `node onlysats-analysis/author.test.mjs` controlla verificatore, filtro notizie e varietà su 40 report simulati; gira anche nel workflow prima di generare.
 
 ### Notizie dai digest Addr1

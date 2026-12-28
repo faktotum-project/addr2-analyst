@@ -29,33 +29,40 @@
 
   const unit = current.pair.endsWith('USDT') ? 'USDT' : 'USD';
   const candleDate = candle => new Date(candle[0] * 1000);
-  const LINE_STYLES = {
-    teal: { stroke: '#77d3c5', palette: ['#77d3c5', '#b6f0e4', '#77d3c5', '#f1a15a'] },
-    amber: { stroke: '#f1a15a', palette: ['#f1a15a', '#ffd09c', '#f1a15a', '#77d3c5'] }
-  };
+
+  // The chart takes its colours from the theme in style.css and reads them again when the theme changes.
+  function readChartLook() {
+    const styles = getComputedStyle(document.body);
+    const token = name => styles.getPropertyValue(name).trim();
+    const levels = [
+      { value: current.support, name: 'Supporto', colour: token('--blue'), dash: '6 5' },
+      { value: current.resistance, name: 'Resistenza', colour: token('--accent'), dash: '6 5' }
+    ];
+    if (template === 'dossier' && current.longTermAverage != null) {
+      levels.push({ value: current.longTermAverage, name: 'Media', colour: token('--chart-average'), dash: '3 4' });
+    }
+    const bands = template === 'levels'
+      ? [{ below: current.support, colour: token('--chart-support-band') }, { above: current.resistance, colour: token('--chart-resistance-band') }]
+      : [];
+    return {
+      stroke: token('--chart-line'),
+      palette: token('--chart-palette').split(',').map(colour => colour.trim()),
+      core: Number(token('--chart-core')),
+      levels,
+      bands
+    };
+  }
 
   function drawPriceChart() {
     const chart = $('price-chart');
     if (!chart || !window.OnlySatsGraphLight) return;
-    const levels = [
-      { value: current.support, name: 'Supporto', colour: '#6e9ec3', dash: '6 5' },
-      { value: current.resistance, name: 'Resistenza', colour: '#f1a15a', dash: '6 5' }
-    ];
-    if (template === 'dossier' && current.longTermAverage != null) {
-      levels.push({ value: current.longTermAverage, name: 'Media', colour: '#9fb4c7', dash: '3 4' });
-    }
-    const bands = template === 'levels'
-      ? [{ below: current.support, colour: 'rgba(110,158,195,.09)' }, { above: current.resistance, colour: 'rgba(241,161,90,.09)' }]
-      : [];
     window.OnlySatsGraphLight(chart.parentElement, {
-      ...(template === 'dossier' ? LINE_STYLES.amber : LINE_STYLES.teal),
+      readLook: readChartLook,
       labels: current.candles.map(candle => monthYear.format(candleDate(candle))),
       values: current.candles.map(candle => candle[1]),
       seriesName: 'Prezzo',
       dateHeading: 'Mese',
       halftone: 4,
-      levels,
-      bands,
       formatValue: value => `${number.format(value)} ${unit}`,
       formatTick: value => number.format(value),
       formatAxisDate: index => shortMonthYear.format(candleDate(current.candles[index]))

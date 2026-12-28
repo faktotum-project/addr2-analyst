@@ -110,7 +110,7 @@ for (const art of all) {
   assert.ok(html.includes(signatures[art.template]), `struttura specifica mancante per ${art.template}`);
   assert.ok(!html.includes('<script>alert(1)</script>'), 'escape HTML fallito');
   assert.doesNotMatch(withoutNews(html), RETIRED_READING, `lettura Pro ancora citata in ${art.template}`);
-  assert.doesNotMatch(html, /<button/, `comando senza funzione in ${art.template}`);
+  assert.doesNotMatch(html.replace(/<button class="theme-toggle"[^>]*>/, ''), /<button/, `comando senza funzione in ${art.template}`);
   assert.ok(!html.includes('http://insecure.example/x'), 'URL non HTTPS presente nell HTML');
   assert.ok(html.includes('news-timeline'), 'timeline mensile mancante');
   assert.ok(html.includes('news-badge--mercati'), 'badge categoria mancante');
@@ -203,6 +203,8 @@ if (checkedDisk === articles.length && articles.length >= 2) {
 const homeOnDisk = await readFile(join(dir, 'index.html'), 'utf8');
 assert.match(homeOnDisk, /src="graph-light\.js" defer><\/script>\s*<script src="app\.js" defer>/, 'graph-light.js deve precedere app.js');
 assert.match(homeOnDisk, /src="comet-text\.js" defer>/, 'la home deve caricare comet-text.js');
+assert.match(homeOnDisk, /<script src="theme\.js"><\/script>\s*<link rel="stylesheet"/, 'il tema va scelto prima degli stili');
+assert.match(homeOnDisk, /id="theme-toggle"/, 'la home deve avere il pulsante del tema');
 for (const entry of articles) {
   assert.ok(homeOnDisk.includes(`analisi/${entry.id}.html`), `${entry.id} manca nella home: esegui build.mjs`);
 }

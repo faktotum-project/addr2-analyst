@@ -29,6 +29,7 @@ export function renderHomePage(orderedArticles) {
   <title>OnlySats Analysis — analisi Bitcoin di addr2</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Elenco delle analisi in formato testo">
   <script src="comet-text.js" defer></script>

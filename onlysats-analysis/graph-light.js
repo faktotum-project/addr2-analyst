@@ -30,7 +30,7 @@ precision highp float;
 varying vec2 v;
 uniform sampler2D uMask;
 uniform vec2 uSize;
-uniform float uFront, uBand, uTrail, uSettle, uTime, uWash, uHalftone, uHoverR;
+uniform float uFront, uBand, uTrail, uSettle, uTime, uWash, uHalftone, uHoverR, uCore;
 uniform vec3 uHover;
 uniform vec3 uC0, uC1, uC2, uC3;
 
@@ -59,7 +59,7 @@ void main(){
   float light = (m.r + m.g * 0.8 + m.b * uWash * 0.55) * energy;
 
   vec3 colour = palette(p.x / uSize.x * 0.85 + p.y / uSize.y * 0.15 - uTime * 0.09);
-  colour = mix(colour, vec3(1.0), clamp(m.r * energy, 0.0, 0.85));
+  colour = mix(colour, vec3(1.0), clamp(m.r * energy * uCore, 0.0, 0.85));
 
   if (uHalftone > 0.0) {
     vec2 cell = mod(p, uHalftone) - uHalftone * 0.5;
@@ -135,7 +135,7 @@ void main(){
     return placed;
   }
 
-  function createLight(canvas, size, palette, halftone) {
+  function createLight(canvas, size, { palette, core }, halftone) {
     const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
     if (!gl || gl.isContextLost()) return null;
     const program = gl.createProgram();
@@ -165,6 +165,7 @@ void main(){
     gl.uniform1f(uniform('uWash'), WASH);
     gl.uniform1f(uniform('uHalftone'), halftone);
     gl.uniform1f(uniform('uHoverR'), Math.min(POOL_RADIUS, size.width * 0.12));
+    gl.uniform1f(uniform('uCore'), core);
     const frameUniforms = { front: uniform('uFront'), settle: uniform('uSettle'), time: uniform('uTime'), hover: uniform('uHover') };
 
     const texture = gl.createTexture();
@@ -233,10 +234,11 @@ void main(){
     return surface;
   }
 
-  window.OnlySatsGraphLight = (host, { labels, values, seriesName, dateHeading, stroke, palette, halftone = 0, levels = [], bands = [], formatValue, formatTick, formatAxisDate }) => {
+  window.OnlySatsGraphLight = (host, { labels, values, seriesName, dateHeading, readLook, halftone = 0, formatValue, formatTick, formatAxisDate }) => {
     const svg = host.querySelector('svg');
     if (!svg || values.length < 2) return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let look = readLook();
     const lightCanvas = htmlNode('canvas', 'gl-light');
     lightCanvas.setAttribute('aria-hidden', 'true');
     const card = htmlNode('div', 'gl-card');
@@ -244,7 +246,6 @@ void main(){
     const cardRow = htmlNode('span', 'gl-card-row');
     const swatch = htmlNode('i', 'gl-swatch');
     const cardValue = htmlNode('b', '');
-    swatch.style.background = stroke;
     cardRow.append(swatch, htmlNode('span', '', seriesName), cardValue);
     card.append(cardDate, cardRow);
     const pill = htmlNode('div', 'gl-pill');
@@ -289,7 +290,7 @@ void main(){
       const left = width < NARROW_WIDTH ? 8 : 20;
       const right = width - PAD_RIGHT;
       const base = height - PAD_BOTTOM;
-      const shown = [...values, ...levels.map(level => level.value)];
+      const shown = [...values, ...look.levels.map(level => level.value)];
       const low = Math.min(...shown);
       const high = Math.max(...shown);
       const padding = Math.max(1, (high - low) * 0.09);
@@ -305,6 +306,8 @@ void main(){
 
     function drawChart() {
       const { width, height, left, right, base, min, max, y, xs, ys, line, area } = geometry;
+      const { stroke, levels, bands } = look;
+      swatch.style.background = stroke;
       for (const layer of [svg, cursorLayer]) layer.setAttribute('viewBox', [0, 0, width, height].join(' '));
       const defs = svgNode('defs');
       const fade = svgNode('linearGradient', { id: 'gl-fade', x1: 0, x2: 0, y1: 0, y2: 1 });
@@ -378,7 +381,7 @@ void main(){
       lightCanvas.width = Math.round(size.width * size.dpr);
       lightCanvas.height = Math.round(size.height * size.dpr);
       Object.assign(lightCanvas.style, { left: -LIGHT_BLEED + 'px', top: -LIGHT_BLEED + 'px', width: size.width + 'px', height: size.height + 'px' });
-      light = createLight(lightCanvas, size, palette, halftone);
+      light = createLight(lightCanvas, size, look, halftone);
     }
 
     function revealProgress(now) {
@@ -466,7 +469,15 @@ void main(){
       render(performance.now());
     }
 
+    function refreshLook() {
+      look = readLook();
+      drawChart();
+      buildLight();
+      select(activeIndex);
+    }
+
     layout();
+    window.addEventListener('onlysats-theme', refreshLook);
     host.addEventListener('pointermove', readPointer);
     host.addEventListener('pointerdown', readPointer);
     host.addEventListener('pointerleave', () => select(null));
