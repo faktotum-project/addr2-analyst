@@ -1,0 +1,36 @@
+{
+  "publishedAt": "2026-10-11T19:22:00.000Z",
+  "window": "domenica",
+  "items": [
+    {
+      "title": "Regole ETF della SEC thailandese",
+      "text": "La SEC thailandese ha pubblicato le regole per i primi ETF crypto, limitati a bitcoin e ether, con nuovi requisiti su custody, esposizione e trading in vigore dal 16 ottobre.",
+      "url": "https://www.theblock.co/news/regulation/2026-10-09-thailand-sec-issues-bitcoin-and-ether-etf-rules-set-to-take-effect-oct-16-418132",
+      "source": "The Block"
+    },
+    {
+      "title": "Deflussi ETF bitcoin: 729 milioni in due giorni",
+      "text": "Gli ETF spot bitcoin hanno registrato deflussi netti di 729 milioni di dollari in due giorni, con un riflesso immediato sul prezzo.",
+      "url": "https://bitcoinmagazine.com/markets/bitcoin-etfs-shed-729-million-in-two-days",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "Rischio quantistico: risposta di Poinsot",
+      "text": "Antoine Poinsot di Chaincode Labs risponde al post di Justin Drake, analizzando il rischio quantistico e gli eventuali preparativi.",
+      "url": "https://bitcoinmagazine.com/videos/bitcoin-core-developer-responds-to-ai-quantum-risk",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "Previsione prezzo bitcoin 2030: Koudounis",
+      "text": "Il CEO di Calamos Investments, John Koudounis, dichiara che il prestito bancario istituzionale e l'accesso agli ETF porteranno il prezzo di bitcoin a un milione di dollari entro il 2030.",
+      "url": "https://bitcoinmagazine.com/videos/calamos-investments-ceo-john-koudounis-bitcoin-will-hit-1m-by-2030",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "Liquid Network: riscatti sospesi dopo exploit",
+      "text": "Da 35 giorni i riscatti di LBTC in bitcoin restano sospesi su Liquid Network, dopo che un attaccante ha sfruttato una vulnerabilità del software Elements drenando quasi 4.000 BTC. 3.400 BTC sono stati recuperati; un audit esterno indipendente su Elements v23.3.4 è in corso.",
+      "url": "https://news.bitcoin.com/crypto-news/liquid-network-at-86-backing-as-bitcoin-redemption-freeze-drags-on/",
+      "source": "Bitcoin.com News"
+    }
+  ]
+}

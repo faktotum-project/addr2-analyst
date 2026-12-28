@@ -1,0 +1,42 @@
+{
+  "publishedAt": "2026-10-25T20:59:00.000Z",
+  "window": "domenica",
+  "items": [
+    {
+      "title": "Exit netti ETF bitcoin: IBIT guida le uscite",
+      "text": "Gli ETF spot bitcoin hanno chiuso giovedì con 636 milioni di dollari di flussi netti in uscita; il fondo IBIT di BlackRock ha registrato 254,1 milioni di uscite. Quattro altri fondi hanno registrato uscite nella stessa giornata.",
+      "url": "https://www.theblock.co/news/markets/2026-10-23-bitcoin-etfs-swing-back-to-net-outflows-erase-previous-day-inflows-426483",
+      "source": "The Block"
+    },
+    {
+      "title": "Liquidazioni long per 404 milioni in quattro ore",
+      "text": "Le posizioni long su criptovalute hanno subito 404 milioni di dollari di liquidazioni in quattro ore, mentre il prezzo di Bitcoin è sceso brevemente sotto gli 80.000 dollari. Gli ETF spot bitcoin hanno perso 773 milioni di dollari tra giovedì e venerdì, dopo tre giorni di flussi in entrata, secondo SoSoValue.",
+      "url": "https://www.theblock.co/news/markets/2026-10-24-crypto-longs-lose-404-million-in-four-hours-as-bitcoin-briefly-slips-below-80000-431608",
+      "source": "The Block"
+    },
+    {
+      "title": "Uscite ETF bitcoin dopo il rialzo del petrolio",
+      "text": "Gli ETF bitcoin hanno registrato oltre 635 milioni di dollari di uscite in un giorno, a seguito di un rialzo dei prezzi del petrolio, interrompendo una settimana di acquisti.",
+      "url": "https://bitcoinmagazine.com/news/bitcoin-etfs-lose-over-635-million",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "ETF Franklin Templeton: dividendi convertiti in bitcoin",
+      "text": "Franklin Templeton, gestore da 1,7 trilioni di dollari, ha registrato due fondi quotati su Nasdaq con un rapporto 95/5 tra azioni statunitensi e bitcoin, in cui ogni dividendo acquista ulteriore bitcoin.",
+      "url": "https://bitcoinmagazine.com/news/franklin-templeton-clears-final-hurdle",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "Optech #428: layer 2 a singolo emittente",
+      "text": "La newsletter di Bitcoin Optech descrive un progetto di layer 2 a singolo emittente che consente agli utenti di riscattare i propri bitcoin on-chain senza la cooperazione dell'emittente. Include anche una proposta per includere gli hash preimage nei descrittori degli output script.",
+      "url": "https://bitcoinops.org/en/newsletters/2026/10/23/",
+      "source": "Bitcoin Optech"
+    },
+    {
+      "title": "Uscite ETF venerdì, Zcash allunga la serie",
+      "text": "Gli ETF bitcoin statunitensi hanno chiuso venerdì con 137,94 milioni di dollari di uscite nette, chiudendo una settimana caratterizzata da flussi alternati tra ingressi e uscite. Zcash e NEAR sono state le uniche altre categorie a attrarre nuovo capitale.",
+      "url": "https://news.bitcoin.com/bitcoin-etf/bitcoin-etfs-lose-138m-as-zcash-extends-3-day-inflow-streak/",
+      "source": "Bitcoin.com News"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "publishedAt": "2026-11-15T20:33:00.000Z",
+  "window": "domenica",
+  "items": [
+    {
+      "title": "Proposte tecniche e vulnerabilità nell'ottava Optech",
+      "text": "L'ottava Optech raccoglie proposte tecniche al protocollo per firme resistenti all'estrazione di dati, tre vulnerabilità in vecchie versioni del software che fa girare la maggior parte dei nodi e un piano per minare il blocco genesi di testnet5. Incluse un'indagine sulla ricostruzione dei blocchi compatti e le release di software di infrastruttura.",
+      "url": "https://bitcoinops.org/en/newsletters/2026/11/13/",
+      "source": "Bitcoin Optech"
+    },
+    {
+      "title": "Deflussi dagli ETF spot crypto: 1,55 miliardi",
+      "text": "Gli ETF spot crypto statunitensi hanno registrato deflussi per 1,55 miliardi di dollari, con i fondi Avalanche a 227.000 dollari come unico afflusso tra le 15 categorie tracciate da SoSoValue.",
+      "url": "https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337",
+      "source": "The Block"
+    },
+    {
+      "title": "Posizioni JPMorgan: Strategy e BlackRock in crescita",
+      "text": "JPMorgan ha riportato 224.545 azioni Strategy in più nel terzo trimestre, con le posizioni nell'ETF bitcoin di BlackRock salite a 11,4 milioni di azioni.",
+      "url": "https://www.theblock.co/news/business/2026-11-13-jpmorgan-reports-36-rise-in-strategy-share-holdings-and-540-million-in-blackrocks-bitcoin-etf-439671",
+      "source": "The Block"
+    },
+    {
+      "title": "Saylor: possibile nuovo acquisto bitcoin per Strategy",
+      "text": "Michael Saylor ha lasciato intendere un ulteriore acquisto di bitcoin da parte di Strategy in un momento di forte calo di mercato, con le posizioni della società ancora sotto il costo di acquisizione.",
+      "url": "https://news.bitcoin.com/featured/michael-saylor-hints-at-another-strategy-bitcoin-buy-as-btc-slides/",
+      "source": "Bitcoin.com News"
+    },
+    {
+      "title": "Difficoltà mining in calo del 9,13%",
+      "text": "La difficoltà di mining è scesa del 9,13% al blocco 975744, 23ª regolazione dell'anno, mentre il hashprice si è attestato tra 28 e 30 dollari per petahash al secondo. Il prezzo di bitcoin ha toccato un minimo intraday di 61.947 dollari.",
+      "url": "https://news.bitcoin.com/mining/bitcoin-mining-hits-breaking-point-as-difficulty-plunges-9-13/",
+      "source": "Bitcoin.com News"
+    },
+    {
+      "title": "Nomine SEC e CFTC: due democratici nella rosa",
+      "text": "La Casa Bianca ha inviato al Senato quattro nominati per SEC e CFTC, tra cui l'ex commissaria CFTC Kristin Johnson e due collaboratori che hanno lavorato al Clarity Act.",
+      "url": "https://bitcoinmagazine.com/news/trump-sec-cftc-nominees-bipartisan",
+      "source": "Bitcoin Magazine"
+    }
+  ]
+}

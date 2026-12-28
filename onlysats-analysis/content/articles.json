@@ -1,91 +1,181 @@
 [
   {
-    "id": "btc-weekly-2026-09-24",
-    "title": "La settimana recupera, con una media breve ancora sotto la lunga",
-    "label": "Bitcoin · analisi settimanale",
-    "summary": "content/reports/btc-weekly-2026-09-24/summary.json",
-    "candles": "content/reports/btc-weekly-2026-09-24/candles.json",
-    "chart": "assets/btc-weekly-2026-09-24-chart.html",
-    "cycleChart": "assets/btc-weekly-2026-09-24-cycle.html",
-    "chartBars": 208,
-    "beginner": {
-      "intro": "Guardando una settimana per volta, Bitcoin sta recuperando. È una prospettiva più lenta di quella giornaliera: aiuta a distinguere un movimento duraturo da un'oscillazione di pochi giorni. Anche questa settimana è ancora aperta.",
-      "sections": [
-        {
-          "title": "Il movimento principale",
-          "body": "Il prezzo fotografato è 84.800 USDT, sopra una media di lungo periodo. La media delle ultime 20 settimane, però, è ancora sotto quella delle ultime 50: il recupero recente non ha cancellato tutte le tracce della fase precedente."
-        },
-        {
-          "title": "I livelli da osservare",
-          "body": "L'area di 81.725 USDT è il supporto settimanale più vicino. Verso l'alto, 89.257 USDT è la prima resistenza individuata. Questi valori servono per orientare la lettura del grafico, non sono prezzi garantiti."
-        },
-        {
-          "title": "Cosa manca alla conferma",
-          "body": "L'RSI a 61,8 e il MACD in miglioramento indicano una spinta positiva, ma il volume della settimana è sotto la sua media recente. Prima di dare peso a questi segnali bisogna vedere come chiude la settimana."
-        },
-        {
-          "title": "Bitcoin come riserva di valore",
-          "body": "Bitcoin ha un'offerta massima fissata dal protocollo e un'emissione di nuove monete che si dimezza circa ogni quattro anni: per questo molti lo usano come riserva di valore, cioè per conservare risparmi su orizzonti lunghi. Nelle 476 barre settimanali del report, il prezzo è passato da un minimo di 2817 USDT a 84.800 USDT: circa 30,1 volte il minimo della serie. La media delle ultime 200 settimane, una linea che riassume circa quattro anni di prezzi, è a 65.611 USDT ed è cresciuta del 2,0% nell'ultimo mese; il prezzo è 1,29 volte quella media. L'ultimo halving, il dimezzamento dei nuovi bitcoin emessi, risale al 2024-04-20. Il percorso non è stato lineare: oggi il prezzo è ancora 32,0% sotto la chiusura più alta di sempre (124.659 USDT). Per questo il suo valore si giudica su anni, non su singole settimane: i dati passati non garantiscono i risultati futuri."
-        }
+    "id": "btc-1mo-2026-10-01",
+    "title": "Il prezzo è 0,87 volte la media a 200 settimane",
+    "label": "Bitcoin · analisi mensile",
+    "summary": "content/reports/btc-1mo-2026-10-01/summary.json",
+    "candles": "content/reports/btc-1mo-2026-10-01/candles.json",
+    "chart": "assets/btc-1mo-2026-10-01-chart.html",
+    "cycleChart": "assets/btc-1mo-2026-10-01-cycle.html",
+    "chartBars": 120,
+    "style": {
+      "template": "levels",
+      "voice": "contesto",
+      "angle": "cycle_value",
+      "stories": [
+        "cycle_value",
+        "volatility",
+        "ema_alignment"
       ],
-      "glossary": [
-        {
-          "term": "Grafico settimanale",
-          "meaning": "Ogni punto riassume una settimana di scambi, per mettere in evidenza movimenti più ampi."
-        },
-        {
-          "term": "Volume",
-          "meaning": "Misura quanto è stato scambiato. Una barra ancora aperta non è confrontabile come una settimana conclusa."
-        },
-        {
-          "term": "Halving",
-          "meaning": "Evento del protocollo che dimezza i nuovi bitcoin creati per ogni blocco. Rende l'emissione sempre più scarsa."
-        },
-        {
-          "term": "Riserva di valore",
-          "meaning": "Un bene usato per conservare ricchezza nel tempo. Per Bitcoin è una lettura di lungo periodo, con forti oscillazioni lungo il percorso."
-        }
-      ]
+      "layout": 1,
+      "picks": {
+        "cycle_value:lead": 1,
+        "cycle_value:bt": 3,
+        "cycle_value:b": 0,
+        "cycle_value:pt": 2,
+        "cycle_value:p": 0,
+        "volatility:lead": 1,
+        "volatility:bt": 2,
+        "volatility:b": 0,
+        "volatility:pt": 0,
+        "volatility:p": 0,
+        "ema_alignment:pullback:lead": 2,
+        "ema_alignment:bt": 1,
+        "ema_alignment:b": 2,
+        "ema_alignment:pt": 0,
+        "ema_alignment:p": 1,
+        "lt:min:b": 2,
+        "lt:min:p": 0,
+        "lt:dd:b": 1,
+        "lt:dd:p": 0,
+        "lt:halving:b": 1,
+        "lt:halving:p": 1,
+        "lt:wma:b": 0,
+        "lt:wma:p": 1,
+        "lt:scarcity": 0,
+        "lt:closing": 0,
+        "lt:bt": 1,
+        "lt:pt": 3,
+        "levels:bt": 3,
+        "levels:b": 1,
+        "levels:pt": 0,
+        "levels:p": 1,
+        "news:bt:mo": 1,
+        "news:bi": 0,
+        "news:pt:mo": 0,
+        "news:pi": 0,
+        "intro:b:contesto": 1,
+        "intro:p:contesto": 0
+      },
+      "news": 6,
+      "newsView": "timeline"
     },
-    "proSealed": {
-      "v": 1,
-      "iv": "und/ILQOpFhxXxk0",
-      "ct": "Dyy0qKVTHgDJtJW+7gdZ+VH1MFUTO4zL2fmrsQLSpUnvrj/J2U1J1QGhzpBfBuPZ0F4lACpZPtzYR4RWdlmEfNQWvtAivMfoMrnFjwBhZ5XrCNeH7p3m1meQSJD6onfAc8JYsi5TfGCHhCXC3IcRoAJ2HuAyBOTh4fwPQqhSE37L7c6SjZem8KNkTuiSuMjl2eWynqfpBCSd+AWS5gvLv8nxBuipOfkmHdG85f5k6tieMWirsINMz+VkHvyoyHSL3S4tZiG6gQYFNaxEvGoL5ueU3vcYXkCmCIoWQq4+wtLq5enNhtbq4OvfaPQwZJiTSsRNwbNw+8mv9SdfLShjfQTE3phzkiDCfC1OK0dg9PjwG62pxh13xQ9qHABqqCJemfXEhlo1op4xZVJOyRzEa5VrXajAIkYAWHjtJees6B8+HP4S/qi8tswC6HWM6P24luKIiLcI6GjHqyrooWoMRC7eD0OdgWUv3SXoyBaaH6LtBEEzPvGPJBBP11eFx5zPp9ny9wBWHs7n1cglCW0KLC6PHz/oGRlVByEwEx+VhD3WlSwkUGsA0gecaS0e2mMcEejeyy34ikg2PnXpu14S+eCWWGbpqX/rY9g29HbmLIVILCiYA0eQRAkUQDfsX7zNLoNBvrjjG3qiaqE0X7P+WZX5CmTJLEjdJhKfgV2IAOxNNcOW3oo3UM7PF3+K4szCUuOmtcK3UgmV5QYbNjWzIznbNvDuVn4G1Yqdb74goy1Ef5Qs82M+k9ssYW0YtDHNJiKxbQdifjFjYyWyNp8dU4CaRiygbL0FO7xJhA+pZzaVejosEMe+i6C5MDgL975Ai6xMWxrMgk3RKD1VUSFmqsUe72KYgVsGkuSC5kmeZmTYkfG/TP6XcGYx39TW0lebc9i5uw56HK07CVRb2HcLYoPSOQixUWBbq5vsZOn/KIqemkS/gbpNLFKlYNF7yxaXdWdZd3MKJq60vQpCgg+6QzoBBpAAY/S7CAn7dOXh3kslmPs4qH4RfCUTN3dNSomxuloFBUpxrrwXS+1JeTAs23tWvG2DpHASXb1N0kCWNoJwBq1hoShSDTIaKouh+CHfH6DOt++1cfB4IqQg35ZmOWeR6bnuOPvNO/XzRUuspmcWZ5wfAinbN0qBtr2aNjhTn+RBG+7XNLjYGTIhvVr1QvL48o4/9c9SeqizvejpG4jjLwdLa4ULJoiUzI9gA5ceui8NoZzXJ9VWVwqW3A/H8etzlmKQTnCV48tbuURLzPMo0WAFv5gpP/o9TlcVyJurXmv8w18xuOgZN8y4wMw3BYoc1vvrHQQbwj7vz6S4h+L2Dihgw61WcH04pRe1KGx0BtA9DBccTQ9D/aTIdV2qVOUyU70fLKYBv+ziY2Mb4pojpN7esPNePXq7aRaUWPVahCMhtDbbvJrSog6u//6D0iUI6zZp56uwMuA0DMXCEfx2ARKQBTs+/Qd/QRVq+nrJC64kxqDvuxmEZUxoJAzfiACulp2KX255KOBVp1tu8pKneoVhrRHqL4TiyeUyrmXP+mw09obk9NUKZ1a9I86PyAHF6/eVMt4LZNm35CnEt056UZP4vjbrDezm/DA0hrJN0gJpraoioP3ACiE0rQTgABmo/Jg5gKNcqhv12/1Md8M0LiW9WYByNtwzvZWzE96ijDSIbY/dnQTFBiC+j2IA1H9uK20z+zN4tRLpRprJNW2AQBTrGeGmBehlqLw54DEvL2OkJVM0oOd7pZO89JrTlJcHLzbtq8/Cyx6dBhg1V1oGGYbdlf1hIYegg9IiGYwjcPvgcLArn0vCjDhu4Zvaj95NrDrcCtOtc2xx5zXXQrqevx5WoHd0jqWcZYdIPyjZsaAL8RlBJCJhI+nyvwRtddrd9y3uP6XW2YWYmMO/8x213WWuewrAvZhgSTzEglrEag6PZMz531XbadmP6Ovu+cOwJGj1qDOR8U9j+gsvLLLZWAu86ur5Z5ohbfl1ZzHB3O7MOqGrLpB1rX0lMOK7Y+QMlyPdbM8qmVA0Y5Iif38K142C//FfnRc="
-    }
-  },
-  {
-    "id": "btc-1w-2026-09-14",
-    "title": "Bitcoin, lettura settimanale: segnali prevalentemente positivi",
-    "label": "Bitcoin · analisi settimanale",
-    "summary": "content/reports/btc-1w-2026-09-14/summary.json",
-    "candles": "content/reports/btc-1w-2026-09-14/candles.json",
-    "chart": "assets/btc-1w-2026-09-14-chart.html",
-    "cycleChart": "assets/btc-1w-2026-09-14-cycle.html",
-    "chartBars": 208,
+    "uiCopy": {
+      "chartKicker": "MAPPA PREZZO",
+      "chartTitle": "Le aree osservate sul grafico",
+      "readingKicker": "SCENARI E LETTURA",
+      "readingTitle": "Il quadro attorno al prezzo",
+      "asideKicker": "DATI TECNICI",
+      "glossaryTitle": "Parole da conoscere",
+      "newsKicker": "CRONOLOGIA DEL MESE",
+      "newsTitle": "I fatti del mese, in ordine di data",
+      "archiveTitle": "Tutte le analisi",
+      "templateLabel": "Mappa dei livelli",
+      "voice": "contesto"
+    },
     "beginner": {
-      "intro": "Questa è la lettura settimanale della candela iniziata il 2026-09-14 00:00 UTC. Alla chiusura, Bitcoin valeva 81.178 USDT (+5,6% rispetto alla barra precedente). È una fotografia del passato, non un prezzo in tempo reale.",
+      "intro": "Cosa è successo a Bitcoin nel mese iniziata il 2026-10-01 00:00 UTC? Ha chiuso a 77.582 USDT (−7,2%). Sul ciclo pluriennale, la media a 200 settimane è a 68.352 USDT e la power law colloca Bitcoin tra Fire sale e Buy. È una fotografia datata della barra chiusa, utile per orientarsi con calma.",
       "sections": [
         {
-          "title": "La direzione del prezzo",
-          "body": "Il prezzo è sopra la media delle ultime 20 settimane e sopra la media a 50 settimane. Le medie aiutano a vedere la direzione generale: essere sopra una media non garantisce che il prezzo continui a salire."
+          "title": "Lo sguardo di lungo respiro",
+          "body": "La media delle ultime 200 settimane, una linea che riassume circa quattro anni di prezzi, è a 68.352 USDT ed è cresciuta del 1,5% nell'ultimo mese; il prezzo è 0,87 volte quel valore. Un modello statistico di crescita nel lungo periodo (power law) colloca il prezzo tra Fire sale e Buy, al 3,9° percentile: è una descrizione, non una previsione. Le metriche di ciclo sono calcolate al 2026-11-30, con il prezzo a 59.585 USDT."
         },
         {
-          "title": "La forza del movimento",
-          "body": "L'RSI è a 58,7, in una zona intermedia. Il MACD, un indicatore del ritmo del movimento, è positivo; la sua spinta recente è in aumento. Il volume è 1,0 volte la media delle ultime 20 barre. Nessuno di questi segnali prevede da solo la prossima candela."
+          "title": "Supporti e resistenze in sintesi",
+          "body": "Con il prezzo a 77.582 USDT, due livelli fanno da cornice: 64.442 USDT in basso (16,9% sotto) e 109.588 USDT in alto (41,3% sopra). Sono ricavati da reazioni passate, quindi orientano la lettura senza offrire garanzie: una chiusura mensile oltre uno dei due sarebbe il segnale che il quadro cambia."
         },
         {
-          "title": "Le zone da osservare",
-          "body": "Il supporto più vicino è 57.549 USDT: una zona dove in passato il prezzo ha trovato compratori. La resistenza è 81.725 USDT: un'area dove ha incontrato venditori. Se il prezzo supera o perde una zona, è utile attendere la chiusura della candela prima di interpretare il cambiamento."
+          "title": "La volatilità",
+          "body": "Le Bande di Bollinger disegnano un canale attorno al prezzo: più è stretto, più il mercato è stato calmo. La larghezza attuale è al 10° percentile della sua storia recente, e l'oscillazione media del mese (ATR) è circa il 19,6% del prezzo. La compressione non dice in quale direzione uscirà il prezzo."
         },
         {
-          "title": "Bitcoin come riserva di valore",
-          "body": "Bitcoin ha un'offerta massima fissata dal protocollo e un'emissione di nuove monete che si dimezza circa ogni quattro anni: per questo molti lo usano come riserva di valore, cioè per conservare risparmi su orizzonti lunghi. Nelle 475 barre settimanali del report, il prezzo è passato da un minimo di 2817 USDT a 81.178 USDT: circa 28,8 volte il minimo della serie. La media delle ultime 200 settimane, una linea che riassume circa quattro anni di prezzi, è a 65.707 USDT ed è cresciuta del 2,1% nell'ultimo mese; il prezzo è 1,28 volte quella media. L'ultimo halving, il dimezzamento dei nuovi bitcoin emessi, risale al 2024-04-20. Il percorso non è stato lineare: oggi il prezzo è ancora 32,5% sotto la chiusura più alta di sempre (124.659 USDT). Per questo il suo valore si giudica su anni, non su singole settimane: i dati passati non garantiscono i risultati futuri."
+          "title": "La direzione di fondo",
+          "body": "Le medie mobili servono a filtrare il rumore delle singole barre. Oggi quella breve passa per 78.654 USDT, quella più lenta per 67.101 USDT, e Bitcoin a 77.582 USDT resta sotto la breve e sopra la lunga. La tendenza di fondo resta rialzista nelle medie, ma il prezzo si è staccato dalla media breve: fasi così aiutano a capire se si tratta di una pausa o di un cambio più ampio."
+        },
+        {
+          "title": "Oltre la candela: lo sguardo lungo",
+          "body": "Bitcoin ha un'offerta massima fissata dal protocollo e un'emissione di nuove monete che si dimezza circa ogni quattro anni: per questo molti lo considerano una riserva di valore, cioè un modo per conservare risparmi su orizzonti lunghi. Sull'intero arco delle 111 barre mensili raccolte nel report, la quota attuale (77.582 USDT) vale circa 27,5 volte il punto più basso di 2817 USDT. Dal dimezzamento dell'emissione del 2024-04-20 sono trascorsi 954 giorni, pari a circa il 65,5% del ciclo quadriennale stimato. Le fasi di ritracciamento restano parte del quadro: rispetto alla chiusura record di 124.728 USDT, oggi lo scarto è del 52,2%. Le metriche di ciclo sono calcolate al 2026-11-30, con il prezzo a 59.585 USDT. Per questo il suo valore si giudica su anni, non su singoli mesi: i dati passati non garantiscono i risultati futuri."
         }
       ],
+      "newsBlock": {
+        "title": "Cosa è successo lungo il mese",
+        "intro": "I digest OnlySats di il mese hanno raccolto questi fatti, ordinati per tema. Sono affiancati ai numeri solo come contesto: il grafico non dimostra che ne siano la causa.",
+        "view": "timeline",
+        "items": [
+          {
+            "title": "PCE debole riduce attese di rialzo Fed",
+            "summary": "Il PCE core di agosto sale dello 0,2%, riducendo la pressione per un rialzo dei tassi da parte della Fed a ottobre.",
+            "category": "Macro",
+            "categoryKey": "macro",
+            "url": "https://www.theblock.co/news/markets/2026-09-30-bitcoin-pce-inflation-october-rate-hike-417335",
+            "source": "The Block",
+            "date": "2026-10-01",
+            "window": "giovedì"
+          },
+          {
+            "title": "Programma fedeltà Sazmining: fee di mining ridotte",
+            "summary": "Sazmining, società di mining come servizio fondata nel 2020, ha lanciato il Wild Sats Club, un programma in quattro livelli che riduce la fee di gestione in base al petahash gestito.",
+            "category": "Mining & Rete",
+            "categoryKey": "mining",
+            "url": "https://bitcoinmagazine.com/press-releases/sazmining-launches-the-wild-sats-club-a-loyalty-program-that-discounts-mining-management-fees-as-customer-hashrate-grows",
+            "source": "Bitcoin Magazine",
+            "date": "2026-10-04",
+            "window": "domenica"
+          },
+          {
+            "title": "Vulnerabilità in Eclair: segnalazione e proposta wallet",
+            "summary": "La newsletter Optech #425 riporta la segnalazione responsabile di due vulnerabilità che rendono non rispondenti versioni precedenti di Eclair, il software per la rete di pagamento veloce sopra Bitcoin. Include anche una proposta per sincronizzare le etichette dei wallet tra dispositivi tramite un archivio non fidato.",
+            "category": "Protocollo & Tech",
+            "categoryKey": "protocollo",
+            "url": "https://bitcoinops.org/en/newsletters/2026/10/02/",
+            "source": "Bitcoin Optech",
+            "date": "2026-10-04",
+            "window": "domenica"
+          },
+          {
+            "title": "Rischio quantistico: risposta di Poinsot",
+            "summary": "Antoine Poinsot di Chaincode Labs risponde al post di Justin Drake, analizzando il rischio quantistico e gli eventuali preparativi.",
+            "category": "Contesto",
+            "categoryKey": "contesto",
+            "url": "https://bitcoinmagazine.com/videos/bitcoin-core-developer-responds-to-ai-quantum-risk",
+            "source": "Bitcoin Magazine",
+            "date": "2026-10-11",
+            "window": "domenica"
+          },
+          {
+            "title": "Prestiti in bitcoin: il modello di OranjeBTC in Brasile",
+            "summary": "Gui Gomes, CEO di OranjeBTC, descrive il modello di prestiti garantiti da bitcoin e l'adozione in Brasile.",
+            "category": "Adozione & Aziende",
+            "categoryKey": "adozione",
+            "url": "https://bitcoinmagazine.com/videos/latin-americas-mstr-how-oranjebtc-is-running-the-saylor-playbook-in-brazil-gui-gomes",
+            "source": "Bitcoin Magazine",
+            "date": "2026-10-15",
+            "window": "giovedì"
+          },
+          {
+            "title": "Uscite ETF venerdì, Zcash allunga la serie",
+            "summary": "Gli ETF bitcoin statunitensi hanno chiuso venerdì con 137,94 milioni di dollari di uscite nette, chiudendo una settimana caratterizzata da flussi alternati tra ingressi e uscite. Zcash e NEAR sono state le uniche altre categorie a attrarre nuovo capitale.",
+            "category": "Mercati & ETF",
+            "categoryKey": "mercati",
+            "url": "https://news.bitcoin.com/bitcoin-etf/bitcoin-etfs-lose-138m-as-zcash-extends-3-day-inflow-streak/",
+            "source": "Bitcoin.com News",
+            "date": "2026-10-25",
+            "window": "domenica"
+          }
+        ]
+      },
       "glossary": [
         {
-          "term": "Candela",
-          "meaning": "Riassume apertura, chiusura, massimo e minimo di una barra settimanale."
+          "term": "Media a 200 settimane",
+          "meaning": "Una linea che riassume circa quattro anni di prezzi, usata come riferimento di lungo periodo."
+        },
+        {
+          "term": "Power law",
+          "meaning": "Un modello statistico della crescita di Bitcoin nel lungo periodo. Descrive, non prevede."
+        },
+        {
+          "term": "Bande di Bollinger",
+          "meaning": "Un canale attorno alla media: si stringe quando il mercato è calmo e si allarga quando si muove molto."
         },
         {
           "term": "Media mobile",
@@ -98,25 +188,13 @@
         {
           "term": "Halving",
           "meaning": "Evento del protocollo che dimezza i nuovi bitcoin creati per ogni blocco. Rende l'emissione sempre più scarsa."
-        },
-        {
-          "term": "Riserva di valore",
-          "meaning": "Un bene usato per conservare ricchezza nel tempo. Per Bitcoin è una lettura di lungo periodo, con forti oscillazioni lungo il percorso."
         }
       ]
     },
     "proSealed": {
       "v": 1,
-      "iv": "9vqJWT6jP44huuC2",
-      "ct": "T8UiBB6KSYhOuqjzjgMEdC9LIijGmmBC5AzZ1Xhdb0/mZ1q2n+N01o+Ea/Hty3anwtuUWu00PAa979BbjXMHFytFBhVLR15QJzdTli6WZQK79ZmjJKZzEzcUZXqwkPyBoe2YFhNT9TdtUZcCOBCrDdwZFN/hcEcDw389D9ik3SAwAlbyqKpJAd1evtDL4uHusWUxjvEdGq217uuPKasm7GjBNbvKYAoDuQohAtm13e/7Sd/liSH8X0F0zR4nxkyi9H6oXohFO/Gu3tMkxLAPQwcy8Zo+tDLbp9h+L3MC29ue/DqONgecZ5diPjYM0Bt5JQbBkf+G1G8uryZgejH6FjbJeoXew4SyhAbZe6oIWsoXCJaX0yO107vSA02mV5C4qPJGEu40Vyc6QuFc2Osf9OjaE7RQyPwzUXhhCJieRr9RN2W3CxZcA0J2vIZz32nZyRnfJDU9THnwLm5TBQpGUCx7aOu7rVJwQPixrVHe5JOEC/SBvgfDl7FczlCUHzoT1TBQ5aeQDvV4bWz83j1TAGy0Uy1cc1vvLpYMTxze3z3ck9jXGK3hR2m3AjqO4WsbPdkUre+BhhYZzct3uQTYkTrUon6LZYbzMIjcGQ1akhKiWghmmlw27vV2WkQzquauINDgy8SNY6hAg0bqYjh3aoD7KQsHf8DOM4q5dZeIDtLqoB9vLUzvaV6NVhU06ZMzPUFkSFRLBc0PgIT0DwdA2ZBWnPFSDdPw2qpFSpCACCILAY0zT7VekvG3q/+W9TaKb/1pSLvHbImx8XBZ/KgTyt3fSKrs/3mt4n7ZcSMNNQIxKqZ1w04wT/dPgJmtTs5VUkJ+MhejoWq0tizZqyGrxoKML8qeDIA26yqTYS5NzgutcXud9Pwf0a4GupZ7zUAEfHXn4nDk3HUu4Q0QubdA+i3jQxOP+qSm463BnAoDbeO/LcFwyET6GIFd7Mc2OrWSNMSecrdnJWMquUm+yEeKyTCqnx6WpMbNeOCs4gYnmsvhGCx9/XhOAlOa3hStkIJWpELWlC1dfUDV017BzbGeUfwJ5oDUXooJfG+GS7nZrfmbpW+gM7dRyTju9VZaMUNgUZiGtFYcCt+AMvfrkqlAPljlZdiuQTwJBEJ+RTmJ7E7i2hEO6ZPJZGRuudxMf+ajsxW5Tl5FdaQuMVPw4gYmM/Vw5wRaKtfPDiotG1LZiqutoM/+9g/KW1xcB37tWpp6yM+i/S0bWjeDtMM+s+DpVyPiTFNkYmaUEoHo4wGSyjl5qdImMliOxr7dEMgVnAgH50RW7g9WtC00F+Bqv7GZK+WtZOLsub3yb2ZuvIzSL2mj1TXZcwTKrWvr5Ou7pcFIra7jU6YHIkFx1iRs2XjvEqD+udarAWtUlEY47NWV6zDfqnO4TJIPsnHmF2FCUoc1au5S/nxtCrDF8vV9GmNL1sBDD0csg2lyGkYs7MafP0eosMwrHrOjXErMACziUIoxxOqDR+1Uud1drTqdFXsrZ3p1Ozh9BUEOdbEnEF5PXjLzm/eLtbjOI0TVjmZPsnTBVTqKtkT7T7bYi34GIZBbNYVleLF9WBzGKjOiioVKYyK/ectMPP8folxqwIcIbZCPnsm9H60JojMq7nmaCkdyCQVHWdooIlVgftukH7h7G0Scq5Y+ijAcyyKSzxVYUrqBexfPEawU5+uLAgGm6YlyLqdtrxJWN+95UIIWhQ9APIrOB8ZUEydqZ8ZfszBa64nyDnXIKabbfyvsCFxVpFAEUzmACyj9J9jWZ0pyce7UADb4o0JdJ1W5nBeDVzHs+nXinh8="
-    },
-    "onchainSealed": {
-      "v": 1,
-      "iv": "bJQzFuYtvVDOqRQ8",
-      "ct": "Zq/wKlM3NTbB42lcbu7/LwBqbFcjHeAaCEmMzYcNhVPsB6n889jb9/dGUY0/n2gaQRf03Ghs1e08qPT8xp/IaVqzF8UFMO5E7umr4iC2dzKkRgK9nZFEQYN3bEc80BAo9xlp59AIlJiTYNqmcFV89ZyXUzwOulhl2y7rdedxhhyaleCymtvUnw1yK8d7mbATN+8RnNfFBdOkd6W/+o4jnJsSd9MdRC16enSuFOUz/cR2R72bayBAYQAORrZJoiYsdwSEDdxMxYhgW/3Shn5h0/ur0vFcfZ2ohSPIWvZciJO4H54QmIXDAaIQK9fEtWv8uyA5AtVq1O9qFkeXcn25UYDQQqcfb/7N3sKhBGpTjUi0uJ9pDcHHp96CD6NhrhLlbLaKQ1Aoyaco5A8npPDDWPj22jEV9WA75suuMVUSZ2oWsuMdTW7OhlsREF8SgcQKpS8zORk8aXRgZJwyv7Udwxo0tAssfvnC4YYxQH8nwc6ofxu4Q/dfERznbPDKRdlJTeXv9nFZVSslGRam5b0hCoJcSryFBchPBCD4REzDSQhHwGg6L8U1o62CZmapQaJiLyOjctW/9R1Qjn8Xw0gH88p82PSxGxwwZ8lYAM8RAeuUsIGBkSsd0gruaKotzA0DcagfOAW4V2+dwKlx+yaC9LBXAKbm56HNnzNScVkh6Dk3p3LaEHYQGcm9HXvgnTEOftv4uqb7HYtuAfKeEOE/qlvFGCZf1BVUDD/gcrRGybKWSuMAStOus96NaXYanS7gJFJUHV+1h7B2/ym6AxL5cM+eVKvNu6sOXlZdY7VMNPvVcbRB2hE1bvTMmO85DqK/CYmR3vs/8ptq7jqy2o6NUsTDifqc0IvsP7YVmzy3D4mSy3YHC7Mp1r4ViNzO3nSlz+w3i5JVLHrH+LXD1MvQACA4CAa98/kw5smjOAYzrpIcRxJzfDOvt9ytHaYJjbfr6jJPHdIO/hFD5MWMQRHmNxXK7gKFBAUIvRG4YAdOu162Xih5eNJAiw+H+M5HC7tq+ZTb0hv5w3+br7/5/VsSAmh89Cvt5YIiHmKEfJJ4kJdQJlU+w8fIAlVFWbK5bCA/dLO7RHfI+uWo0VbU94RbJXhcDtNnBb+3NaQYo6nKjiJSpZ0UE/dlvPawgR+nqJmKk0QPK/4qQCQACsNhjksy81E38QWj1JVTlOcpeLNP/CBiU/LGo/dMhLXgWxtc3u+paj/IVC+6W136iHsSnchHa+UNv0oWA8FrNgcQjIGeyRn9bejJJIrsP3wMmkVgoAE/jP9as3PvVBykmKGBzYCNlC7FlTJYJ54Ad8f69OsE90AzmDktY0HGYHMoR2wYMdJ0Y9HvT2DY6U1JMZaCVPJY2iT4aSXtMEkqlsGXu405hr0wyWM9xQU4SrkFQbmKKIJ+jM7MZzHuWq2N1eJOfUbrXD/I91HNEeUW0pV6xJc8ERTA178GBAnjwqu2OQA9EjnS+CXqz79mq/yvi5a+6CJX5MIatZSkBl0sKweQInWRfXrud7lVh7HL6C8wwmjDZroxA5gVpUw5OiGCIXWYRVZBhZAXBReYCi9wTvuMEXSS0JCPBaELI5PTlnbNCen9uzSkQmvYPDgRFVNdRorq7uwbYCNY/mU="
-    },
-    "style": {
-      "onchain": true
+      "iv": "k/lNCOqH+C8v46gk",
+      "ct": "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"
     }
   },
   {

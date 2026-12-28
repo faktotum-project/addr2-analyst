@@ -1,0 +1,42 @@
+{
+  "publishedAt": "2026-11-22T20:37:00.000Z",
+  "window": "domenica",
+  "items": [
+    {
+      "title": "Furto su Chainflip: perdite a 12 milioni di dollari",
+      "text": "Chainflip ha dichiarato il furto di 122,9 BTC, ETH e stablecoin e ha offerto al responsabile un premio del 10% per la restituzione dei 12 milioni di dollari rubati entro lunedì.",
+      "url": "https://www.theblock.co/news/defi/2026-11-22-chainflips-losses-climb-to-12-million-after-protocol-discloses-122-9-btc-theft-offers-hacker-bounty-444829",
+      "source": "The Block"
+    },
+    {
+      "title": "Uscite nette dagli ETF spot bitcoin USA a 582 milioni",
+      "text": "Gli ETF spot bitcoin USA hanno registrato 582 milioni di dollari di uscite nette in un giorno, portando il totale di novembre vicino ai 3,5 miliardi di dollari. L'IBIT di BlackRock ha rappresentato quasi la totalità delle uscite del giorno, mentre l'MSBT di Morgan Stanley ha attirato 49,6 milioni di dollari.",
+      "url": "https://www.theblock.co/news/markets/2026-11-20-us-spot-bitcoin-etfs-see-582-million-in-daily-net-outflows-as-november-total-nears-3-5-billion-444217",
+      "source": "The Block"
+    },
+    {
+      "title": "Newsletter Optech: fix vulnerabilità Eclair e analisi mining pool",
+      "text": "La newsletter di Bitcoin Optech riporta la correzione di una vulnerabilità in Eclair che consentiva di bloccare il servizio, un'analisi dei pagamenti decentralizzati dei mining pool e il dibattito sul relay dei blocchi.",
+      "url": "https://bitcoinops.org/en/newsletters/2026/11/20/",
+      "source": "Bitcoin Optech"
+    },
+    {
+      "title": "Acquisto bitcoin: Saylor lascia aperta la porta a Strategy",
+      "text": "Michael Saylor ha riacceso le speculazioni su un nuovo acquisto di bitcoin da parte di Strategy, le cui posizioni restano al di sotto del costo di acquisizione. Con l'ultimo acquisto dichiarato, Strategy detiene 850.849 BTC.",
+      "url": "https://news.bitcoin.com/featured/the-dots-arent-done-michael-saylor-hints-at-another-strategy-bitcoin-buy/",
+      "source": "Bitcoin.com News"
+    },
+    {
+      "title": "Pressione sui miner: JPMorgan cita il calo del prezzo",
+      "text": "JPMorgan osserva che il calo del prezzo di bitcoin esercita una pressione crescente sui miner.",
+      "url": "https://www.theblock.co/newsletters/the-daily/2026-11-20-jpmorgan-bitcoin-price-drop-miners-senate-passes-death-bets-act-more-crypto-news-444786",
+      "source": "The Block"
+    },
+    {
+      "title": "Bitcoin sotto 60.000 dollari, prima volta da luglio",
+      "text": "Bitcoin è sceso sotto i 60.000 dollari per la prima volta da inizio luglio, in un contesto di vendite sui titoli tecnologici, scommesse su rialzi dei tassi e uscite record dagli ETF.",
+      "url": "https://bitcoinmagazine.com/markets/bitcoin-price-crashes-below-60000",
+      "source": "Bitcoin Magazine"
+    }
+  ]
+}

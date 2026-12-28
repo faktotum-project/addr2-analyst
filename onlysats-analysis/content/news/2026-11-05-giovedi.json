@@ -1,0 +1,42 @@
+{
+  "publishedAt": "2026-11-05T20:36:00.000Z",
+  "window": "giovedì",
+  "items": [
+    {
+      "title": "Payjoin by default su Bull Bitcoin",
+      "text": "Bull Bitcoin è il primo exchange Bitcoin a offrire Payjoin, un metodo in cui acquirente e venditore uniscono le transazioni per oscurare i collegamenti tra input e output, come opzione per depositi e prelievi. Ogni operazione on-chain tramite BULL Wallet esegue Payjoin automaticamente, riducendo le fee di mining future e il numero totale di unità non spese nella rete.",
+      "url": "https://bitcoinmagazine.com/business/bull-bitcoin-becomes-first-exchange-to-add-payjoin-privacy-deposits-withdrawals-and-payjoin-by-default-trading",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "Keel liquida la treasury per 192 milioni di dollari",
+      "text": "Keel ha venduto 2.520 bitcoin nel terzo trimestre, lasciando la treasury vicina a zero. L'azienda dichiara di vendere ora i bitcoin estratti in Quebec ogni giorno, in vista della transizione verso data center per intelligenza artificiale.",
+      "url": "https://bitcoinmagazine.com/news/keel-sells-entire-bitcoin-treasury-192m",
+      "source": "Bitcoin Magazine"
+    },
+    {
+      "title": "Keel Infrastructure accelera l'uscita dal mining",
+      "text": "Keel Infrastructure, ex Bitfarms, ha comunicato giovedì la vendita della treasury per 192 milioni di dollari, in un contesto di vendite più ampie nel mining e nelle azioni AI.",
+      "url": "https://news.bitcoin.com/mining/keel-infrastructure-dumps-entire-bitcoin-treasury-192m-mining-exit/",
+      "source": "Bitcoin.com News"
+    },
+    {
+      "title": "Bitcoin a 80.500 dollari dopo il voto",
+      "text": "Bitcoin è salito del 3,5% a 80.500 dollari e ether del 6% dopo la vittoria dei democratici al Congresso, mentre Bitwise afferma che l'hack di Binance ha avuto impatto limitato sul mercato.",
+      "url": "https://www.theblock.co/news/markets/2026-11-04-bitcoin-price-midterm-elections-binance-hack-recovery-433030",
+      "source": "The Block"
+    },
+    {
+      "title": "Utile trimestrale di 126 milioni per American Bitcoin Corp",
+      "text": "American Bitcoin Corp, co-fondata da Eric Trump, riporta un utile netto di circa 126 milioni di dollari e un adjusted EBITDA di 221 milioni nel terzo trimestre, invertendo le perdite del periodo precedente. Le holdings salgono a 8.427 bitcoin, al 13° posto tra le società quotate con bitcoin in treasury; i costi di mining crescono del 15,3%.",
+      "url": "https://news.bitcoin.com/mining/eric-trumps-american-bitcoin-banks-126m-abtc-shares-dive/",
+      "source": "Bitcoin.com News"
+    },
+    {
+      "title": "Moscow Exchange quoterà bitcoin dal 1° dicembre",
+      "text": "La Moscow Exchange, il principale exchange russo, aprirà il trading di bitcoin il 1° dicembre in base alla nuova legge crypto del paese, con un limite annuo di 300.000 rubli per i clienti retail.",
+      "url": "https://bitcoinmagazine.com/news/moscow-exchange-bitcoin-trading-dec-1",
+      "source": "Bitcoin Magazine"
+    }
+  ]
+}

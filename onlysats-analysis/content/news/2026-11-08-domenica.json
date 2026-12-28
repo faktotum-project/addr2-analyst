@@ -1,0 +1,42 @@
+{
+  "publishedAt": "2026-11-08T20:26:00.000Z",
+  "window": "domenica",
+  "items": [
+    {
+      "title": "Optech #430: hole punching e covenant",
+      "text": "La newsletter Optech #430 riporta la discussione su TCP hole punching per nodi dietro router domestici e una proposta tecnica al protocollo Bitcoin per standardizzare le policy di spesa dei co-firmatari nelle emulazioni di covenant.",
+      "url": "https://bitcoinops.org/en/newsletters/2026/11/06/",
+      "source": "Bitcoin Optech"
+    },
+    {
+      "title": "ETF bitcoin: 1,28 miliardi di deflussi",
+      "text": "Gli ETF bitcoin registrano 1,28 miliardi di dollari di deflussi nella settimana, il peggior dato da giugno, e chiudono il 2026 in negativo. IBIT di BlackRock assorbe il 98% dei deflussi di venerdì, con 403 milioni di dollari usciti dal fondo.",
+      "url": "https://www.theblock.co/news/markets/2026-11-07-bitcoin-etfs-flip-negative-for-2026-after-1-28-billion-outflow-week-worst-since-june-435984",
+      "source": "The Block"
+    },
+    {
+      "title": "TeraWulf: ricavi mining -69%",
+      "text": "TeraWulf riporta un calo del 69% dei ricavi da mining nel trimestre, mentre i ricavi da leasing HPC per l'intelligenza artificiale salgono a 63 milioni di dollari, in crescita del 774% su base annua.",
+      "url": "https://www.theblock.co/news/business/2026-11-06-terawulfs-bitcoin-mining-revenue-falls-69-as-hpc-leasing-surges-amid-anthropic-buildout-435885",
+      "source": "The Block"
+    },
+    {
+      "title": "IREN: ricavi mining -58%, exit annunciata",
+      "text": "IREN riporta un calo del 58% dei ricavi da mining nel trimestre e annuncia l'uscita completa dal settore entro fine anno. Il ricavo da cloud AI sale del 182% nel trimestre a 200 milioni di dollari.",
+      "url": "https://www.theblock.co/news/business/2026-11-05-irens-mining-revenue-drops-435783",
+      "source": "The Block"
+    },
+    {
+      "title": "Saylor: detenzioni Strategy a 64,44 miliardi",
+      "text": "Michael Saylor condivide un grafico che mostra le detenzioni bitcoin di Strategy valutate a 64,44 miliardi di dollari dopo un forte ribasso di mercato. Strategy bilancia gli acquisti di bitcoin con i buyback di azioni preferenziali e le riserve di cassa.",
+      "url": "https://news.bitcoin.com/featured/saylor-shares-64b-bitcoin-chart-stirring-strategy-buy-questions/",
+      "source": "Bitcoin.com News"
+    },
+    {
+      "title": "Strive: utile Q3 di 509 milioni",
+      "text": "Strive riporta un utile di 509 milioni di dollari nel terzo trimestre, trainato dai guadagni sulle detenzioni bitcoin. Le detenzioni raggiungono 43.124 BTC mentre le azioni proseguono in calo nonostante il trimestre in utile.",
+      "url": "https://www.theblock.co/news/business/2026-11-06-strives-bitcoin-gains-509-million-q3-profit-btc-buying-ramps-up-435907",
+      "source": "The Block"
+    }
+  ]
+}
