@@ -1,7 +1,7 @@
 [
   {
     "id": "btc-1mo-2026-11-01",
-    "title": "Passo indietro del 23,2%: i numeri del mese letti con calma",
+    "title": "Bitcoin scende a novembre e resta lontano dal record",
     "label": "Bitcoin · analisi mensile",
     "summary": "content/reports/btc-1mo-2026-11-01/summary.json",
     "candles": "content/reports/btc-1mo-2026-11-01/candles.json",
@@ -10,135 +10,132 @@
     "chartBars": 120,
     "style": {
       "template": "editorial",
-      "voice": "mappa",
+      "voice": "cronaca",
       "angle": "momentum_move",
       "stories": [
         "momentum_move",
         "cycle_value",
         "ath_gap"
       ],
-      "layout": 3,
+      "layout": 1,
       "picks": {
-        "momentum_move:lead": 1,
-        "momentum_move:bt": 3,
-        "momentum_move:b": 1,
-        "momentum_move:pt": 0,
-        "momentum_move:p": 2,
-        "cycle_value:lead": 0,
-        "cycle_value:bt": 2,
-        "cycle_value:b": 2,
+        "momentum_move:lead": 2,
+        "momentum_move:pt": 1,
+        "momentum_move:p": 0,
+        "cycle_value:lead": 2,
         "cycle_value:pt": 0,
-        "cycle_value:p": 1,
+        "cycle_value:p": 0,
         "ath_gap:lead": 1,
-        "ath_gap:bt": 1,
-        "ath_gap:b": 1,
-        "ath_gap:pt": 0,
-        "ath_gap:p": 2,
-        "lt:min:b": 1,
-        "lt:min:p": 0,
-        "lt:dd:b": 2,
+        "ath_gap:pt": 1,
+        "ath_gap:p": 0,
+        "lt:min:p": 1,
         "lt:dd:p": 1,
-        "lt:halving:b": 2,
         "lt:halving:p": 0,
-        "lt:wma:b": 1,
         "lt:wma:p": 0,
-        "lt:scarcity": 2,
-        "lt:closing": 3,
-        "lt:bt": 4,
-        "lt:pt": 2,
-        "levels:bt": 4,
-        "levels:b": 3,
-        "levels:pt": 3,
+        "lt:pt": 1,
+        "levels:pt": 0,
         "levels:p": 1,
-        "news:bt:mo": 2,
-        "news:bi": 2,
-        "news:pt:mo": 1,
-        "news:pi": 1,
-        "intro:b:mappa": 1,
-        "intro:p:mappa": 1
+        "beginner:news": 1,
+        "news:pt:mo": 0,
+        "news:pi": 0,
+        "beginner:intro:move": 0,
+        "beginner:move": 1,
+        "beginner:range": 0,
+        "beginner:average": 1,
+        "beginner:record": 0,
+        "beginner:scarcity": 0,
+        "beginner:support": 0,
+        "beginner:resistance": 1,
+        "beginner:disclaimer": 0,
+        "intro:p:cronaca": 1
       },
       "news": 6,
       "newsView": "timeline"
     },
     "uiCopy": {
-      "chartKicker": "LA TRAIETTORIA",
-      "chartTitle": "Dove cade la chiusura sul grafico",
-      "readingKicker": "LA LETTURA",
-      "readingTitle": "L'analisi, passo per passo",
-      "asideKicker": "NEL REPORT",
-      "glossaryTitle": "Glossario essenziale",
-      "newsKicker": "TIMELINE NOTIZIE",
-      "newsTitle": "I fatti del mese, in ordine di data",
-      "archiveTitle": "Archivio delle uscite",
+      "chartTitle": "Il prezzo mese per mese",
+      "readingTitle": "La lettura del mese",
+      "asideTitle": "Dati tecnici",
+      "glossaryTitle": "Parole usate qui",
+      "newsTitle": "Le notizie del mese",
+      "archiveTitle": "Tutte le analisi",
       "templateLabel": "Focus movimento",
-      "voice": "mappa"
+      "voice": "cronaca"
     },
     "beginner": {
-      "intro": "La barra mensile partita il 2026-11-01 00:00 UTC consegna una chiusura a 59.613 USDT (−23,2%). Il bilancio del mese segna una variazione marcata verso il basso. Ogni numero qui sotto descrive ciò che è già avvenuto sul grafico.",
+      "intro": "A novembre 2026 Bitcoin è sceso del 23,2%. Ha chiuso il mese a 59.613 USDT (un USDT vale circa un dollaro). Il mese finisce sotto la media di lungo periodo.",
       "sections": [
         {
-          "title": "I due confini del prezzo",
-          "body": "Attorno a 59.613 USDT il grafico disegna un corridoio chiaro: il pavimento osservato è a 16.381 USDT (72,5% più giù) e il soffitto a 66.737 USDT (12,0% più su). Sono zone storiche, utili come bussola finché una candela chiusa non le supera."
+          "title": "Cosa è successo",
+          "body": "Il calo è stato forte: 100 USDT in bitcoin a fine ottobre sono diventati circa 77 a fine novembre.\n\nDurante il mese il prezzo si è mosso tra 55.130 e 81.196 USDT, e ha chiuso più vicino al minimo. Le oscillazioni sono state più ampie del solito.\n\nIl 1° dicembre 2026 il prezzo era a 60.957 USDT, poco più alto della chiusura di novembre."
         },
         {
-          "title": "Cosa racconta la chiusura",
-          "body": "Nel corso del mese il prezzo è partito da 77.582 USDT e ha terminato a 59.613 USDT, toccando un massimo a 81.196 USDT e un minimo a 55.130 USDT. Tra i due estremi lo scarto è stato del 47,3%: la chiusura mostra dove si è fermato il movimento, senza anticipare la barra successiva."
+          "title": "Dove siamo nel lungo periodo",
+          "body": "Bitcoin ha chiuso il mese sotto il prezzo medio degli ultimi quattro anni circa, che il 1° dicembre 2026 era 68.386 USDT. La chiusura è il 12,8% più in basso.\n\nLa chiusura giornaliera più alta finora è 124.659 USDT. Quella di fine novembre è il 52,2% più in basso.\n\nI bitcoin saranno al massimo 21 milioni, e circa ogni quattro anni l'halving dimezza la creazione di quelli nuovi. Per questa scarsità c'è chi li considera una riserva di valore."
         },
         {
-          "title": "Dove cade sul ciclo",
-          "body": "Su un orizzonte di circa quattro anni, la linea della 200 settimane segna 68.386 USDT e continua a salire del 1,5% mese su mese. Con un multiplo di 0,89 e una posizione tra Fire sale e Buy nella power law (9,6° percentile), abbiamo una fotografia storica e non un oracolo. Le metriche di ciclo sono calcolate al 2026-12-01, con il prezzo a 60.957 USDT."
+          "title": "Cosa osservare",
+          "body": "Sotto la chiusura, il primo supporto è molto lontano, intorno a 16.381 USDT, il 72,5% più in basso. Lì in passato chi comprava ha frenato la discesa.\n\nSopra la chiusura, la prima resistenza è intorno a 66.737 USDT, il 12,0% più in alto. In passato, in quella zona, sono arrivati venditori.\n\nNei prossimi mesi conta soprattutto la resistenza: chiudere un mese sopra quella zona sarebbe un segno di forza. Questa lettura è solo informativa, senza previsioni o consigli di investimento."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Chiusura",
+          "meaning": "L'ultimo prezzo del periodo. Quella mensile è il prezzo alla fine dell'ultimo giorno del mese."
         },
         {
-          "title": "Quanto manca al record",
-          "body": "Chi osserva la sola candela mensile rischia di perdere le proporzioni: il record di chiusura resta 124.659 USDT e il prezzo si trova 51,1% più in basso. Avvicinarsi ai massimi o allontanarsene fa parte del comportamento di un bene molto volatile. Le metriche di ciclo sono calcolate al 2026-12-01, con il prezzo a 60.957 USDT."
+          "term": "USDT",
+          "meaning": "Una moneta digitale che segue il valore del dollaro."
         },
         {
-          "title": "Scarsità e orizzonte pluriennale",
-          "body": "Chi guarda Bitcoin sugli anni parte da una regola semplice del protocollo: l'offerta ha un limite fisso e i nuovi bitcoin messi in circolazione calano a cadenza quadriennale. Allargando la finestra a tutte le 112 barre mensili del report, il percorso parte da 2817 USDT e arriva a 59.613 USDT, cioè circa 21,2 volte quel minimo. L'orologio del protocollo segna 955 giorni dall'halving del 2024-04-20, attorno al 65,6% del ciclo stimato. Le metriche di ciclo sono calcolate al 2026-12-01, con il prezzo a 60.957 USDT. Osservare la serie lunga aiuta a dare proporzione a singoli mesi, sapendo che la storia non assicura l'andamento futuro."
+          "term": "Supporto",
+          "meaning": "Zona di prezzo dove in passato sono arrivati compratori. Può cedere."
+        },
+        {
+          "term": "Resistenza",
+          "meaning": "Zona di prezzo dove in passato sono arrivati venditori. Può essere superata."
+        },
+        {
+          "term": "Halving",
+          "meaning": "Il dimezzamento dei nuovi bitcoin creati con ogni blocco. Avviene circa ogni quattro anni."
+        },
+        {
+          "term": "Riserva di valore",
+          "meaning": "Un bene usato per conservare ricchezza nel tempo. Il prezzo di Bitcoin può comunque oscillare molto."
         }
       ],
       "newsBlock": {
-        "title": "I fatti del mese dai digest OnlySats",
-        "intro": "Accanto ai numeri, il mese è stata accompagnata da questi eventi riportati nei digest OnlySats. Restano semplice contesto informativo, distinto dai dati tecnici.",
+        "title": "Le notizie del mese",
+        "intro": "Queste notizie sono uscite a novembre 2026. Danno un contesto al mese, ma i dati non dicono che abbiano causato i movimenti del prezzo.",
         "view": "timeline",
         "items": [
           {
-            "title": "Moscow Exchange quoterà bitcoin dal 1° dicembre",
-            "summary": "La Moscow Exchange, il principale exchange russo, aprirà il trading di bitcoin il 1° dicembre in base alla nuova legge crypto del paese, con un limite annuo di 300.000 rubli per i clienti retail.",
-            "category": "Regolamentazione",
-            "categoryKey": "regolamentazione",
-            "url": "https://bitcoinmagazine.com/news/moscow-exchange-bitcoin-trading-dec-1",
-            "source": "Bitcoin Magazine",
-            "date": "2026-11-05",
-            "window": "giovedì"
-          },
-          {
-            "title": "ETF bitcoin: 1,28 miliardi di deflussi",
-            "summary": "Gli ETF bitcoin registrano 1,28 miliardi di dollari di deflussi nella settimana, il peggior dato da giugno, e chiudono il 2026 in negativo. IBIT di BlackRock assorbe il 98% dei deflussi di venerdì, con 403 milioni di dollari usciti dal fondo.",
-            "category": "Mercati & ETF",
-            "categoryKey": "mercati",
-            "url": "https://www.theblock.co/news/markets/2026-11-07-bitcoin-etfs-flip-negative-for-2026-after-1-28-billion-outflow-week-worst-since-june-435984",
-            "source": "The Block",
-            "date": "2026-11-08",
-            "window": "domenica"
-          },
-          {
-            "title": "Tchakarova: Bitcoin come terza via tra dollaro e yuan",
-            "summary": "La strategista geopolitica Velina Tchakarova sostiene che Stati Uniti e Cina stiano costruendo due architetture finanziarie rivali e che Bitcoin rappresenti una terza via tra dollaro e yuan.",
-            "category": "Contesto",
-            "categoryKey": "contesto",
-            "url": "https://bitcoinmagazine.com/videos/geopolitical-strategist-bitcoin-is-the-third-way-between-the-dollar-and-yuan",
+            "title": "Binance dichiara di aver coperto il furto di 6,34 miliardi",
+            "summary": "L'exchange dichiara che gli utenti sono stati integralmente risarciti per il furto del 29 ottobre, con fondi tratti da SAFU, dal fondo di assicurazione futures e dalla treasury. Ha pubblicato uno snapshot proof-of-reserves su 198 token, non ancora verificabile in modo indipendente dagli utenti.",
+            "category": "Macro",
+            "categoryKey": "macro",
+            "url": "https://bitcoinmagazine.com/news/binance-covers-6-34-billion-hack",
             "source": "Bitcoin Magazine",
             "date": "2026-11-12",
             "window": "giovedì"
           },
           {
-            "title": "Proposte tecniche e vulnerabilità nell'ottava Optech",
-            "summary": "L'ottava Optech raccoglie proposte tecniche al protocollo per firme resistenti all'estrazione di dati, tre vulnerabilità in vecchie versioni del software che fa girare la maggior parte dei nodi e un piano per minare il blocco genesi di testnet5. Incluse un'indagine sulla ricostruzione dei blocchi compatti e le release di software di infrastruttura.",
-            "category": "Protocollo & Tech",
-            "categoryKey": "protocollo",
-            "url": "https://bitcoinops.org/en/newsletters/2026/11/13/",
-            "source": "Bitcoin Optech",
+            "title": "Rumble vende due terzi del proprio bitcoin",
+            "summary": "RUM Group deteneva 94,68 bitcoin, pari a 7,9 milioni di dollari, al 30 settembre, in calo dai 293,14 di fine giugno; la divisione Quake AI ha generato ricavi record di 96,6 milioni di dollari.",
+            "category": "Contesto",
+            "categoryKey": "contesto",
+            "url": "https://bitcoinmagazine.com/news/rumble-rum-sells-two-thirds-bitcoin",
+            "source": "Bitcoin Magazine",
+            "date": "2026-11-12",
+            "window": "giovedì"
+          },
+          {
+            "title": "Difficoltà mining in calo del 9,13%",
+            "summary": "La difficoltà di mining è scesa del 9,13% al blocco 975744, 23ª regolazione dell'anno, mentre il hashprice si è attestato tra 28 e 30 dollari per petahash al secondo.",
+            "category": "Mining & Rete",
+            "categoryKey": "mining",
+            "url": "https://news.bitcoin.com/mining/bitcoin-mining-hits-breaking-point-as-difficulty-plunges-9-13/",
+            "source": "Bitcoin.com News",
             "date": "2026-11-15",
             "window": "domenica"
           },
@@ -153,43 +150,27 @@
             "window": "domenica"
           },
           {
-            "title": "Pressione sui miner: JPMorgan cita il calo del prezzo",
-            "summary": "JPMorgan osserva che il calo del prezzo di bitcoin esercita una pressione crescente sui miner.",
-            "category": "Mining & Rete",
-            "categoryKey": "mining",
-            "url": "https://www.theblock.co/newsletters/the-daily/2026-11-20-jpmorgan-bitcoin-price-drop-miners-senate-passes-death-bets-act-more-crypto-news-444786",
-            "source": "The Block",
+            "title": "Newsletter Optech: fix vulnerabilità Eclair e analisi mining pool",
+            "summary": "La newsletter di Bitcoin Optech riporta la correzione di una vulnerabilità in Eclair che consentiva di bloccare il servizio, un'analisi dei pagamenti decentralizzati dei mining pool e il dibattito sul relay dei blocchi.",
+            "category": "Protocollo & Tech",
+            "categoryKey": "protocollo",
+            "url": "https://bitcoinops.org/en/newsletters/2026/11/20/",
+            "source": "Bitcoin Optech",
             "date": "2026-11-22",
             "window": "domenica"
+          },
+          {
+            "title": "Uscite record dagli ETF spot su bitcoin",
+            "summary": "Gli ETF spot su bitcoin registrano a novembre uscite nette mensili record di 5,39 miliardi di dollari, con ancora diversi giorni di negoziazione da chiudere.",
+            "category": "Mercati & ETF",
+            "categoryKey": "mercati",
+            "url": "https://www.theblock.co/news/markets/2026-11-26-spot-bitcoin-etfs-worst-month-november-446814",
+            "source": "The Block",
+            "date": "2026-11-26",
+            "window": "giovedì"
           }
         ]
-      },
-      "glossary": [
-        {
-          "term": "Candela",
-          "meaning": "Riassume apertura, chiusura, massimo e minimo di una barra mensile."
-        },
-        {
-          "term": "Media a 200 settimane",
-          "meaning": "Una linea che riassume circa quattro anni di prezzi, usata come riferimento di lungo periodo."
-        },
-        {
-          "term": "Power law",
-          "meaning": "Un modello statistico della crescita di Bitcoin nel lungo periodo. Descrive, non prevede."
-        },
-        {
-          "term": "Drawdown",
-          "meaning": "La distanza tra il prezzo attuale e il massimo precedente: misura quanto è profondo un ritracciamento."
-        },
-        {
-          "term": "Supporto e resistenza",
-          "meaning": "Zone ricavate dalle reazioni passate del prezzo. Possono essere attraversate."
-        },
-        {
-          "term": "Halving",
-          "meaning": "Evento del protocollo che dimezza i nuovi bitcoin creati per ogni blocco. Rende l'emissione sempre più scarsa."
-        }
-      ]
+      }
     },
     "proSealed": {
       "v": 1,
@@ -199,7 +180,7 @@
   },
   {
     "id": "btc-1mo-2026-10-01",
-    "title": "Sotto la media breve: la pausa mette alla prova il trend",
+    "title": "Ottobre in calo moderato per Bitcoin",
     "label": "Bitcoin · analisi mensile",
     "summary": "content/reports/btc-1mo-2026-10-01/summary.json",
     "candles": "content/reports/btc-1mo-2026-10-01/candles.json",
@@ -208,7 +189,7 @@
     "chartBars": 120,
     "style": {
       "template": "levels",
-      "voice": "cronaca",
+      "voice": "mappa",
       "angle": "ema_alignment",
       "stories": [
         "ema_alignment",
@@ -217,117 +198,124 @@
       ],
       "layout": 2,
       "picks": {
-        "ema_alignment:pullback:lead": 1,
-        "ema_alignment:bt": 3,
-        "ema_alignment:b": 1,
+        "ema_alignment:pullback:lead": 2,
         "ema_alignment:pt": 1,
-        "ema_alignment:p": 0,
-        "ath_gap:lead": 1,
-        "ath_gap:bt": 3,
-        "ath_gap:b": 2,
-        "ath_gap:pt": 0,
-        "ath_gap:p": 1,
+        "ema_alignment:p": 1,
+        "ath_gap:lead": 2,
+        "ath_gap:pt": 2,
+        "ath_gap:p": 0,
         "fibonacci:lead": 1,
-        "fibonacci:bt": 1,
-        "fibonacci:b": 2,
         "fibonacci:pt": 0,
-        "fibonacci:p": 1,
-        "lt:min:b": 0,
-        "lt:min:p": 0,
-        "lt:dd:b": 0,
-        "lt:dd:p": 1,
-        "lt:halving:b": 1,
+        "fibonacci:p": 0,
+        "lt:min:p": 1,
+        "lt:dd:p": 0,
         "lt:halving:p": 1,
-        "lt:wma:b": 0,
-        "lt:wma:p": 0,
-        "lt:scarcity": 1,
-        "lt:closing": 0,
-        "lt:bt": 3,
-        "lt:pt": 3,
-        "levels:bt": 3,
-        "levels:b": 1,
+        "lt:wma:p": 1,
+        "lt:pt": 2,
         "levels:pt": 1,
-        "levels:p": 2,
-        "news:bt:mo": 0,
-        "news:bi": 1,
-        "news:pt:mo": 1,
-        "news:pi": 0,
-        "intro:b:cronaca": 1,
-        "intro:p:cronaca": 0
+        "levels:p": 1,
+        "beginner:news": 0,
+        "news:pt:mo": 0,
+        "news:pi": 1,
+        "beginner:intro:move": 1,
+        "beginner:move": 2,
+        "beginner:range": 0,
+        "beginner:average": 0,
+        "beginner:record": 1,
+        "beginner:scarcity": 1,
+        "beginner:support": 1,
+        "beginner:resistance": 1,
+        "beginner:disclaimer": 0,
+        "intro:p:mappa": 1
       },
       "news": 6,
       "newsView": "timeline"
     },
     "uiCopy": {
-      "chartKicker": "CORRIDOIO E LIVELLI",
-      "chartTitle": "Dove si muove il prezzo tra le soglie",
-      "readingKicker": "ANALISI DEI LIVELLI",
-      "readingTitle": "Livelli osservati e contesto tecnico",
-      "asideKicker": "DATI TECNICI",
-      "glossaryTitle": "Parole da conoscere",
-      "newsKicker": "FATTI DEL MESE",
-      "newsTitle": "Cosa è successo lungo il mese",
-      "archiveTitle": "Archivio delle uscite",
+      "chartTitle": "Il prezzo mese per mese",
+      "readingTitle": "La lettura del mese",
+      "asideTitle": "Dati tecnici",
+      "glossaryTitle": "Parole usate qui",
+      "newsTitle": "Le notizie del mese",
+      "archiveTitle": "Tutte le analisi",
       "templateLabel": "Mappa dei livelli",
-      "voice": "cronaca"
+      "voice": "mappa"
     },
     "beginner": {
-      "intro": "Candela mensile chiusa il periodo avviato il 2026-10-01 00:00 UTC: Bitcoin si ferma a 77.582 USDT (−7,2%). La chiusura scivola sotto la media a breve, senza però invertire il quadro di fondo. Qui sotto trovi i dati spiegati con parole semplici, senza previsioni.",
+      "intro": "Bitcoin ha chiuso ottobre 2026 a 77.582 USDT (un USDT vale circa un dollaro). In un mese ha perso il 7,2% del suo valore. Il mese finisce sopra la media di lungo periodo.",
       "sections": [
         {
-          "title": "L'ordine delle medie",
-          "body": "Confrontando la chiusura (77.582 USDT) con le due medie principali, il prezzo si trova sotto la media a 20 mesi (78.654 USDT) e sopra quella a 50 (67.101 USDT). La tendenza di fondo resta rialzista nelle medie, ma il prezzo si è staccato dalla media breve: fasi così aiutano a capire se si tratta di una pausa o di un cambio più ampio."
+          "title": "Cosa è successo",
+          "body": "Chi aveva 100 USDT in bitcoin a fine settembre ne aveva circa 93 un mese dopo. È un calo moderato.\n\nDurante il mese il prezzo si è mosso tra 76.326 e 87.220 USDT, e ha chiuso più vicino al minimo. Le oscillazioni sono state più piccole del solito.\n\nIl 1° novembre 2026 il prezzo era a 77.980 USDT, poco più alto della chiusura di ottobre."
         },
         {
-          "title": "Dove siamo rispetto al picco",
-          "body": "Per rivedere il record di chiusura di 124.659 USDT manca ancora un recupero di circa 59,9%, dato che lo scarto attuale è del 37,4%. Questo numero aiuta a capire in quale fase del percorso ci troviamo, senza fare previsioni. Le metriche di ciclo sono calcolate al 2026-11-01, con il prezzo a 77.980 USDT."
+          "title": "Dove siamo nel lungo periodo",
+          "body": "A fine ottobre Bitcoin era sopra la sua media di circa quattro anni. Il 1° novembre 2026 la media era a 67.389 USDT: la chiusura del mese è il 15,1% più in alto.\n\nIl record di chiusura giornaliera è 124.659 USDT: il prezzo di fine ottobre è il 37,8% più in basso.\n\nNon potranno esistere più di 21 milioni di bitcoin, e l'halving ne dimezza la creazione circa ogni quattro anni. Chi li vede come riserva di valore parte da questa scarsità."
         },
         {
-          "title": "Supporti e resistenze in sintesi",
-          "body": "Con il prezzo a 77.582 USDT, due livelli fanno da cornice: 64.442 USDT in basso (16,9% sotto) e 109.588 USDT in alto (41,3% sopra). Sono ricavati da reazioni passate, quindi orientano la lettura senza offrire garanzie: una chiusura mensile oltre uno dei due sarebbe il segnale che il quadro cambia."
+          "title": "Cosa osservare",
+          "body": "Sotto la chiusura, il primo supporto è intorno a 64.442 USDT, il 16,9% più in basso. In passato, in quella zona, sono arrivati compratori.\n\nSopra la chiusura, la prima resistenza è lontana, intorno a 109.588 USDT, il 41,3% più in alto. In passato, in quella zona, sono arrivati venditori.\n\nNei prossimi mesi conta soprattutto il supporto: chiudere un mese sotto quella zona sarebbe un segno di debolezza. Questa lettura è solo informativa, senza previsioni o consigli di investimento."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Chiusura",
+          "meaning": "L'ultimo prezzo del periodo. Quella mensile è il prezzo alla fine dell'ultimo giorno del mese."
         },
         {
-          "title": "Il ritracciamento in corso",
-          "body": "A 1,9% dalla chiusura passa il livello Fibonacci 38,2% (79.067 USDT), calcolato sullo swing da 2817 USDT a 126.200 USDT. Serve come riferimento geometrico per leggere l'ampiezza del movimento."
+          "term": "USDT",
+          "meaning": "Una moneta digitale che segue il valore del dollaro."
         },
         {
-          "title": "Il contesto di lungo periodo",
-          "body": "La scarsità programmata è la ragione per cui Bitcoin viene osservato come riserva di valore: il tetto di offerta è scritto nel protocollo e l'emissione si riduce della metà ogni quattro anni circa. Nelle 111 barre mensili del report il prezzo è passato da un minimo di 2817 USDT a 77.582 USDT: circa 27,5 volte il minimo della serie. La media delle ultime 200 settimane, una linea che riassume circa quattro anni di prezzi, è a 67.389 USDT ed è cresciuta del 2,1% nell'ultimo mese; il prezzo è 1,16 volte quella media. Dal dimezzamento dell'emissione del 2024-04-20 sono trascorsi 925 giorni, pari a circa il 63,5% del ciclo quadriennale stimato. Le metriche di ciclo sono calcolate al 2026-11-01, con il prezzo a 77.980 USDT. Per questo il suo valore si giudica su anni, non su singoli mesi: i dati passati non garantiscono i risultati futuri."
+          "term": "Supporto",
+          "meaning": "Zona di prezzo dove in passato sono arrivati compratori. Può cedere."
+        },
+        {
+          "term": "Resistenza",
+          "meaning": "Zona di prezzo dove in passato sono arrivati venditori. Può essere superata."
+        },
+        {
+          "term": "Halving",
+          "meaning": "Il dimezzamento dei nuovi bitcoin creati con ogni blocco. Avviene circa ogni quattro anni."
+        },
+        {
+          "term": "Riserva di valore",
+          "meaning": "Un bene usato per conservare ricchezza nel tempo. Il prezzo di Bitcoin può comunque oscillare molto."
         }
       ],
       "newsBlock": {
-        "title": "Cronologia delle notizie del mese",
-        "intro": "Mentre la candela si formava, queste sono state le notizie principali riprese dai digest. Aiutano a inquadrare il periodo, senza attribuire al prezzo un motivo diretto.",
+        "title": "Le notizie del mese",
+        "intro": "Qui trovi alcune notizie uscite a ottobre 2026. Servono come contesto e non vanno lette come la causa dei movimenti del prezzo.",
         "view": "timeline",
         "items": [
           {
-            "title": "PCE debole riduce attese di rialzo Fed",
-            "summary": "Il PCE core di agosto sale dello 0,2%, riducendo la pressione per un rialzo dei tassi da parte della Fed a ottobre.",
+            "title": "Bitcoin: miglior trimestre da fine 2024",
+            "summary": "Il prezzo di bitcoin registra un guadagno del 40%, il migliore trimestre da fine 2024, in gran parte dopo l'annuncio del programma di riacquisto del debito da parte del Treasury.",
             "category": "Macro",
             "categoryKey": "macro",
-            "url": "https://www.theblock.co/news/markets/2026-09-30-bitcoin-pce-inflation-october-rate-hike-417335",
-            "source": "The Block",
+            "url": "https://bitcoinmagazine.com/news/bitcoin-has-its-best-quarter-since-2024",
+            "source": "Bitcoin Magazine",
             "date": "2026-10-01",
             "window": "giovedì"
           },
           {
-            "title": "Programma fedeltà Sazmining: fee di mining ridotte",
-            "summary": "Sazmining, società di mining come servizio fondata nel 2020, ha lanciato il Wild Sats Club, un programma in quattro livelli che riduce la fee di gestione in base al petahash gestito.",
-            "category": "Mining & Rete",
-            "categoryKey": "mining",
-            "url": "https://bitcoinmagazine.com/press-releases/sazmining-launches-the-wild-sats-club-a-loyalty-program-that-discounts-mining-management-fees-as-customer-hashrate-grows",
-            "source": "Bitcoin Magazine",
+            "title": "ETF bitcoin 3x: la SEC ne approva la quotazione",
+            "summary": "La SEC ha approvato la quotazione di un fondo bitcoin che replica tre volte la performance giornaliera del proprio benchmark futures. La decisione copre un paniere più ampio di commodity e mantiene la supervisione degli exchange.",
+            "category": "Regolamentazione",
+            "categoryKey": "regolamentazione",
+            "url": "https://news.bitcoin.com/regulation-and-legal/sec-approves-listing-of-bitcoin-etf-targeting-3x-daily-futures-moves/",
+            "source": "Bitcoin.com News",
             "date": "2026-10-04",
             "window": "domenica"
           },
           {
-            "title": "Vulnerabilità in Eclair: segnalazione e proposta wallet",
-            "summary": "La newsletter Optech #425 riporta la segnalazione responsabile di due vulnerabilità che rendono non rispondenti versioni precedenti di Eclair, il software per la rete di pagamento veloce sopra Bitcoin. Include anche una proposta per sincronizzare le etichette dei wallet tra dispositivi tramite un archivio non fidato.",
+            "title": "Liquid Network: riscatti sospesi dopo exploit",
+            "summary": "Da 35 giorni i riscatti di LBTC in bitcoin restano sospesi su Liquid Network, dopo che un attaccante ha sfruttato una vulnerabilità del software Elements drenando quasi 4.000 BTC. 3.400 BTC sono stati recuperati; un audit esterno indipendente su Elements v23.3.4 è in corso.",
             "category": "Protocollo & Tech",
             "categoryKey": "protocollo",
-            "url": "https://bitcoinops.org/en/newsletters/2026/10/02/",
-            "source": "Bitcoin Optech",
-            "date": "2026-10-04",
+            "url": "https://news.bitcoin.com/crypto-news/liquid-network-at-86-backing-as-bitcoin-redemption-freeze-drags-on/",
+            "source": "Bitcoin.com News",
+            "date": "2026-10-11",
             "window": "domenica"
           },
           {
@@ -351,43 +339,17 @@
             "window": "giovedì"
           },
           {
-            "title": "Uscite ETF venerdì, Zcash allunga la serie",
-            "summary": "Gli ETF bitcoin statunitensi hanno chiuso venerdì con 137,94 milioni di dollari di uscite nette, chiudendo una settimana caratterizzata da flussi alternati tra ingressi e uscite. Zcash e NEAR sono state le uniche altre categorie a attrarre nuovo capitale.",
+            "title": "Flussi netti positivi negli ETF spot bitcoin",
+            "summary": "Gli ETF spot bitcoin hanno attratto 528 milioni di dollari mercoledì, con BlackRock e Fidelity in testa al rientro della domanda istituzionale.",
             "category": "Mercati & ETF",
             "categoryKey": "mercati",
-            "url": "https://news.bitcoin.com/bitcoin-etf/bitcoin-etfs-lose-138m-as-zcash-extends-3-day-inflow-streak/",
-            "source": "Bitcoin.com News",
-            "date": "2026-10-25",
-            "window": "domenica"
+            "url": "https://www.theblock.co/news/markets/2026-10-22-bitcoin-etfs-draw-528-million-as-ether-funds-snap-five-day-outflow-streak-421904",
+            "source": "The Block",
+            "date": "2026-10-22",
+            "window": "giovedì"
           }
         ]
-      },
-      "glossary": [
-        {
-          "term": "Media mobile",
-          "meaning": "Una linea che riassume i prezzi di un certo numero di barre. Descrive ciò che è già accaduto."
-        },
-        {
-          "term": "Drawdown",
-          "meaning": "La distanza tra il prezzo attuale e il massimo precedente: misura quanto è profondo un ritracciamento."
-        },
-        {
-          "term": "Ritracciamento di Fibonacci",
-          "meaning": "Livelli ricavati da un movimento precedente, spesso osservati come possibili zone di reazione."
-        },
-        {
-          "term": "Supporto e resistenza",
-          "meaning": "Zone ricavate dalle reazioni passate del prezzo. Possono essere attraversate."
-        },
-        {
-          "term": "Halving",
-          "meaning": "Evento del protocollo che dimezza i nuovi bitcoin creati per ogni blocco. Rende l'emissione sempre più scarsa."
-        },
-        {
-          "term": "Riserva di valore",
-          "meaning": "Un bene usato per conservare ricchezza nel tempo. Per Bitcoin è una lettura di lungo periodo, con forti oscillazioni lungo il percorso."
-        }
-      ]
+      }
     },
     "proSealed": {
       "v": 1,
@@ -397,7 +359,7 @@
   },
   {
     "id": "btc-1mo-2026-09-01",
-    "title": "Bande di Bollinger strette: la volatilità si comprime",
+    "title": "Settembre in rialzo moderato per Bitcoin",
     "label": "Bitcoin · analisi mensile",
     "summary": "content/reports/btc-1mo-2026-09-01/summary.json",
     "candles": "content/reports/btc-1mo-2026-09-01/candles.json",
@@ -413,90 +375,96 @@
         "ath_gap",
         "cycle_value"
       ],
-      "layout": 0,
+      "layout": 3,
       "picks": {
-        "volatility:lead": 0,
-        "volatility:bt": 2,
-        "volatility:b": 0,
-        "volatility:pt": 2,
-        "volatility:p": 1,
-        "ath_gap:lead": 2,
-        "ath_gap:bt": 2,
-        "ath_gap:b": 1,
-        "ath_gap:pt": 1,
+        "volatility:lead": 1,
+        "volatility:pt": 1,
+        "volatility:p": 2,
+        "ath_gap:lead": 0,
+        "ath_gap:pt": 0,
         "ath_gap:p": 2,
-        "cycle_value:lead": 2,
-        "cycle_value:bt": 1,
-        "cycle_value:b": 1,
+        "cycle_value:lead": 1,
         "cycle_value:pt": 1,
         "cycle_value:p": 2,
-        "lt:min:b": 1,
-        "lt:min:p": 0,
-        "lt:dd:b": 2,
-        "lt:dd:p": 0,
-        "lt:halving:b": 0,
+        "lt:min:p": 1,
+        "lt:dd:p": 1,
         "lt:halving:p": 0,
-        "lt:wma:b": 2,
-        "lt:wma:p": 1,
-        "lt:scarcity": 3,
-        "lt:closing": 2,
-        "lt:bt": 1,
-        "lt:pt": 1,
-        "levels:bt": 1,
-        "levels:b": 0,
+        "lt:wma:p": 0,
+        "lt:pt": 3,
         "levels:pt": 2,
-        "levels:p": 1,
-        "news:bt:mo": 1,
-        "news:bi": 0,
-        "news:pt:mo": 0,
-        "news:pi": 1,
-        "intro:b:contesto": 1,
-        "intro:p:contesto": 1
+        "levels:p": 2,
+        "beginner:news": 1,
+        "news:pt:mo": 1,
+        "news:pi": 0,
+        "beginner:intro:move": 3,
+        "beginner:move": 0,
+        "beginner:range": 0,
+        "beginner:average": 1,
+        "beginner:record": 0,
+        "beginner:scarcity": 0,
+        "beginner:support": 1,
+        "beginner:resistance": 1,
+        "beginner:disclaimer": 1,
+        "intro:p:contesto": 0
       },
       "news": 6,
-      "newsView": "timeline",
-      "onchain": true
+      "newsView": "timeline"
     },
     "uiCopy": {
-      "chartKicker": "CURVA E LIVELLI",
-      "chartTitle": "Prezzo e indicatori a colpo d'occhio",
-      "readingKicker": "I BLOCCHI TECNICI",
-      "readingTitle": "Ogni segnale, letto uno per uno",
-      "asideKicker": "QUADRO INDICATORI",
-      "glossaryTitle": "Glossario essenziale",
-      "newsKicker": "CRONOLOGIA DEL MESE",
-      "newsTitle": "Cosa è successo lungo il mese",
+      "chartTitle": "Il prezzo mese per mese",
+      "readingTitle": "La lettura del mese",
+      "asideTitle": "Dati tecnici",
+      "glossaryTitle": "Parole usate qui",
+      "newsTitle": "Le notizie del mese",
       "archiveTitle": "Tutte le analisi",
       "templateLabel": "Scheda tecnica",
       "voice": "contesto"
     },
     "beginner": {
-      "intro": "Cosa è successo a Bitcoin nel mese iniziata il 2026-09-01 00:00 UTC? Ha chiuso a 83.624 USDT (+6,4%). La volatilità si è compressa. È una fotografia datata della barra chiusa, utile per orientarsi con calma.",
+      "intro": "Un bitcoin costava 83.624 USDT (un USDT vale circa un dollaro) alla fine di settembre 2026, il 6,4% in più rispetto a un mese prima. Il mese finisce sopra la media di lungo periodo.",
       "sections": [
         {
-          "title": "La volatilità",
-          "body": "Le Bande di Bollinger disegnano un canale attorno al prezzo: più è stretto, più il mercato è stato calmo. La larghezza attuale è al 8° percentile della sua storia recente, e l'oscillazione media del mese (ATR) è circa il 18,6% del prezzo. La compressione non dice in quale direzione uscirà il prezzo."
+          "title": "Cosa è successo",
+          "body": "È stato un rialzo moderato. Chi aveva 100 USDT in bitcoin a fine agosto ne aveva circa 106 a fine settembre.\n\nDurante il mese il prezzo si è mosso tra 74.968 e 87.396 USDT, e ha chiuso più vicino al massimo.\n\nIl 1° ottobre 2026 il prezzo era a 84.279 USDT, poco più alto della chiusura di settembre."
         },
         {
-          "title": "Il confronto con i massimi",
-          "body": "Chi osserva la sola candela mensile rischia di perdere le proporzioni: il record di chiusura resta 124.659 USDT e il prezzo si trova 32,4% più in basso. Avvicinarsi ai massimi o allontanarsene fa parte del comportamento di un bene molto volatile. Le metriche di ciclo sono calcolate al 2026-10-01, con il prezzo a 84.279 USDT."
+          "title": "Dove siamo nel lungo periodo",
+          "body": "Bitcoin ha chiuso il mese sopra il prezzo medio degli ultimi quattro anni circa, che il 1° ottobre 2026 era 65.947 USDT. La chiusura è il 26,8% più in alto.\n\nLa chiusura giornaliera più alta finora è 124.659 USDT. Quella di fine settembre è il 32,9% più in basso.\n\nI bitcoin saranno al massimo 21 milioni, e circa ogni quattro anni l'halving dimezza la creazione di quelli nuovi. Per questa scarsità c'è chi li considera una riserva di valore."
         },
         {
-          "title": "Il confronto con il lungo periodo",
-          "body": "Se si fa un passo indietro, la media di riferimento a 200 settimane passa a 65.947 USDT (+2,1% nell'ultimo mese). Il prezzo attuale vale 1,28 volte questa linea di fondo, mentre la fascia statistica della power law lo situa tra Accumulate e Fair value (40,3° percentile). Le metriche di ciclo sono calcolate al 2026-10-01, con il prezzo a 84.279 USDT."
+          "title": "Cosa osservare",
+          "body": "Sotto la chiusura, il primo supporto è intorno a 64.442 USDT, il 22,9% più in basso. In passato, in quella zona, sono arrivati compratori.\n\nSopra la chiusura, la prima resistenza è intorno a 109.588 USDT, il 31,0% più in alto. In passato, in quella zona, sono arrivati venditori.\n\nChiudere un mese sopra la resistenza sarebbe un segno di forza, sotto il supporto di debolezza. Sono dati passati, senza previsioni o consigli di investimento."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Chiusura",
+          "meaning": "L'ultimo prezzo del periodo. Quella mensile è il prezzo alla fine dell'ultimo giorno del mese."
         },
         {
-          "title": "Dove si decide la lettura",
-          "body": "Il supporto più vicino è 64.442 USDT, 22,9% sotto il prezzo: una zona dove in passato il prezzo ha trovato compratori. La resistenza è 109.588 USDT, 31,0% sopra: un'area dove ha incontrato venditori. Se il prezzo supera o perde una zona, è utile attendere la chiusura della candela prima di interpretare il cambiamento."
+          "term": "USDT",
+          "meaning": "Una moneta digitale che segue il valore del dollaro."
         },
         {
-          "title": "Oltre la candela: lo sguardo lungo",
-          "body": "Su un orizzonte pluriennale pesa la politica monetaria immutabile di Bitcoin: quantità massima predefinita ed emissione che si dimezza periodicamente. Allargando la finestra a tutte le 110 barre mensili del report, il percorso parte da 2817 USDT e arriva a 83.624 USDT, cioè circa 29,7 volte quel minimo. L'ultimo halving, il dimezzamento dei nuovi bitcoin emessi, risale al 2024-04-20: da allora sono passati 894 giorni, circa il 61,4% del ciclo stimato. Le metriche di ciclo sono calcolate al 2026-10-01, con il prezzo a 84.279 USDT. Il lungo periodo dà il contesto, senza eliminare la volatilità: singoli mesi possono discostarsi molto dalla tendenza di fondo."
+          "term": "Supporto",
+          "meaning": "Zona di prezzo dove in passato sono arrivati compratori. Può cedere."
+        },
+        {
+          "term": "Resistenza",
+          "meaning": "Zona di prezzo dove in passato sono arrivati venditori. Può essere superata."
+        },
+        {
+          "term": "Halving",
+          "meaning": "Il dimezzamento dei nuovi bitcoin creati con ogni blocco. Avviene circa ogni quattro anni."
+        },
+        {
+          "term": "Riserva di valore",
+          "meaning": "Un bene usato per conservare ricchezza nel tempo. Il prezzo di Bitcoin può comunque oscillare molto."
         }
       ],
       "newsBlock": {
-        "title": "Cosa è successo lungo il mese",
-        "intro": "I digest OnlySats di il mese hanno raccolto questi fatti, ordinati per tema. Sono affiancati ai numeri solo come contesto: il grafico non dimostra che ne siano la causa.",
+        "title": "Le notizie del mese",
+        "intro": "Queste notizie sono uscite a settembre 2026. Danno un contesto al mese, ma i dati non dicono che abbiano causato i movimenti del prezzo.",
         "view": "timeline",
         "items": [
           {
@@ -520,11 +488,31 @@
             "window": "domenica"
           },
           {
+            "title": "Bitcoin: calo settimanale dopo la scommessa sul rialzo",
+            "summary": "Il bitcoin è in calo nell'ultima settimana, dopo che i trader avevano scommesso su un rialzo dei tassi da parte della banca centrale.",
+            "category": "Adozione & Aziende",
+            "categoryKey": "adozione",
+            "url": "https://bitcoinmagazine.com/news/bitcoin-price-wobbles-after-rate-hike",
+            "source": "Bitcoin Magazine",
+            "date": "2026-09-17",
+            "window": "giovedì"
+          },
+          {
             "title": "JPMorgan: bitcoin più supportato dell'oro se calano gli hedge",
             "summary": "Secondo gli analisti di JPMorgan, il bitcoin potrebbe beneficiare di più supporto rispetto all'oro se gli investitori riducessero gli hedge sugli ETF.",
             "category": "Mercati & ETF",
             "categoryKey": "mercati",
             "url": "https://www.theblock.co/news/markets/2026-09-17-jpmorgan-bitcoin-gold-415421",
+            "source": "The Block",
+            "date": "2026-09-17",
+            "window": "giovedì"
+          },
+          {
+            "title": "Rialzo Fed: bitcoin ed ether in forte oscillazione",
+            "summary": "La Federal Reserve ha effettuato il primo rialzo dei tassi in oltre tre anni, provocando forti oscillazioni su bitcoin ed ether.",
+            "category": "Macro",
+            "categoryKey": "macro",
+            "url": "https://www.theblock.co/news/markets/2026-09-16-bitcoin-ether-swing-unanimous-quarter-point-fed-rate-hike-warsh-aim-inflation-415307",
             "source": "The Block",
             "date": "2026-09-17",
             "window": "giovedì"
@@ -538,55 +526,9 @@
             "source": "The Block",
             "date": "2026-09-17",
             "window": "giovedì"
-          },
-          {
-            "title": "Schiff: la Fed ha già perso la battaglia sull'inflazione",
-            "summary": "Peter Schiff sostiene che il mercato obbligazionario non si è rotto di recente, ma si è rotto nel 2020 e da allora è in un lento disfacimento.",
-            "category": "Macro",
-            "categoryKey": "macro",
-            "url": "https://bitcoinmagazine.com/videos/peter-schiff-the-fed-has-already-lost-the-battle",
-            "source": "Bitcoin Magazine",
-            "date": "2026-09-17",
-            "window": "giovedì"
-          },
-          {
-            "title": "Saylor segnala nuovo acquisto bitcoin per Strategy",
-            "summary": "Michael Saylor rilancia le ipotesi di un nuovo acquisto di bitcoin da parte di Strategy con un segnale e un grafico aggiornati delle partecipazioni. La mossa segue una pausa di due settimane, durante la quale la società ha mantenuto 845.050 BTC e miliardi di dollari in cassa.",
-            "category": "Adozione & Aziende",
-            "categoryKey": "adozione",
-            "url": "https://news.bitcoin.com/featured/a-little-more-orange-saylor-signals-fresh-strategy-bitcoin-buy/",
-            "source": "Bitcoin.com News",
-            "date": "2026-09-20",
-            "window": "domenica"
           }
         ]
-      },
-      "glossary": [
-        {
-          "term": "Bande di Bollinger",
-          "meaning": "Un canale attorno alla media: si stringe quando il mercato è calmo e si allarga quando si muove molto."
-        },
-        {
-          "term": "Drawdown",
-          "meaning": "La distanza tra il prezzo attuale e il massimo precedente: misura quanto è profondo un ritracciamento."
-        },
-        {
-          "term": "Media a 200 settimane",
-          "meaning": "Una linea che riassume circa quattro anni di prezzi, usata come riferimento di lungo periodo."
-        },
-        {
-          "term": "Power law",
-          "meaning": "Un modello statistico della crescita di Bitcoin nel lungo periodo. Descrive, non prevede."
-        },
-        {
-          "term": "Supporto e resistenza",
-          "meaning": "Zone ricavate dalle reazioni passate del prezzo. Possono essere attraversate."
-        },
-        {
-          "term": "Halving",
-          "meaning": "Evento del protocollo che dimezza i nuovi bitcoin creati per ogni blocco. Rende l'emissione sempre più scarsa."
-        }
-      ]
+      }
     },
     "proSealed": {
       "v": 1,
@@ -601,7 +543,7 @@
   },
   {
     "id": "btc-1mo-2026-08-01",
-    "title": "Bitcoin sale del 25,0% in un mese, ma il quadro chiede conferme",
+    "title": "Bitcoin guadagna circa un quarto del suo valore ad agosto",
     "label": "Bitcoin · analisi mensile",
     "summary": "content/reports/btc-1mo-2026-08-01/summary.json",
     "candles": "content/reports/btc-1mo-2026-08-01/candles.json",
@@ -609,7 +551,7 @@
     "chartBars": 120,
     "style": {
       "template": "editorial",
-      "voice": "mappa",
+      "voice": "cronaca",
       "angle": "momentum_move",
       "stories": [
         "momentum_move",
@@ -618,96 +560,82 @@
       ],
       "layout": 1,
       "picks": {
-        "momentum_move:lead": 2,
-        "momentum_move:bt": 1,
-        "momentum_move:b": 3,
-        "momentum_move:pt": 2,
-        "momentum_move:p": 0,
-        "volatility:lead": 1,
-        "volatility:bt": 1,
-        "volatility:b": 1,
-        "volatility:pt": 1,
-        "volatility:p": 0,
-        "ath_gap:lead": 0,
-        "ath_gap:bt": 0,
-        "ath_gap:b": 0,
-        "ath_gap:pt": 2,
-        "ath_gap:p": 0,
-        "lt:min:b": 2,
-        "lt:min:p": 1,
-        "lt:dd:b": 1,
-        "lt:dd:p": 1,
-        "lt:scarcity": 0,
-        "lt:closing": 1,
-        "lt:bt": 0,
+        "momentum_move:lead": 1,
+        "momentum_move:pt": 3,
+        "momentum_move:p": 1,
+        "volatility:lead": 0,
+        "volatility:pt": 0,
+        "volatility:p": 1,
+        "ath_gap:lead": 1,
+        "ath_gap:pt": 1,
+        "ath_gap:p": 1,
+        "lt:min:p": 0,
+        "lt:dd:p": 0,
         "lt:pt": 0,
-        "levels:bt": 2,
-        "levels:b": 2,
-        "levels:pt": 0,
+        "levels:pt": 3,
         "levels:p": 0,
-        "intro:b:mappa": 0,
-        "intro:p:mappa": 0
+        "beginner:intro:move": 2,
+        "beginner:move": 1,
+        "beginner:range": 1,
+        "beginner:scarcity": 1,
+        "beginner:support": 0,
+        "beginner:resistance": 0,
+        "beginner:disclaimer": 0,
+        "intro:p:cronaca": 0
       },
       "news": 0,
       "newsView": "timeline"
     },
     "uiCopy": {
-      "chartKicker": "LA TRAIETTORIA",
-      "chartTitle": "Il percorso delle ultime barre",
-      "readingKicker": "ANALISI",
-      "readingTitle": "Cosa raccontano i numeri del periodo",
-      "asideKicker": "INDICATORI",
-      "glossaryTitle": "Parole da conoscere",
-      "newsKicker": "CRONOLOGIA DEL MESE",
-      "newsTitle": "I fatti del mese, in ordine di data",
+      "chartTitle": "Il prezzo mese per mese",
+      "readingTitle": "La lettura del mese",
+      "asideTitle": "Dati tecnici",
+      "glossaryTitle": "Parole usate qui",
+      "newsTitle": "Le notizie del mese",
       "archiveTitle": "Tutte le analisi",
       "templateLabel": "Focus movimento",
-      "voice": "mappa"
+      "voice": "cronaca"
     },
     "beginner": {
-      "intro": "A quota 78.581 USDT (+25,0% su il mese precedente), Bitcoin chiude la barra mensile iniziata il 2026-08-01 00:00 UTC. Sulla candela appena conclusa il saldo è positivo, con uno spostamento ampio. Vediamo come si dispongono medie, livelli e momentum su questa fotografia già chiusa.",
+      "intro": "Agosto 2026 si è chiuso in rialzo per Bitcoin, che è salito del 25,0%. A fine mese un bitcoin costava 78.581 USDT (un USDT vale circa un dollaro). Era ancora sotto il suo massimo.",
       "sections": [
         {
-          "title": "Com'è andata nel mese",
-          "body": "Partito da 62.888 USDT, il prezzo si è mosso verso l'alto fino a chiudere a 78.581 USDT (+25,0%). Uno spostamento ampio descrive l'esito degli scambi appena conclusi, mentre le prossime chiusure diranno se avrà seguito."
+          "title": "Cosa è successo",
+          "body": "Il rialzo è stato forte: 100 USDT in bitcoin a fine luglio sono diventati circa 125 a fine agosto.\n\nNel mese il prezzo ha toccato un minimo di 62.275 e un massimo di 81.479 USDT. Ha chiuso più vicino al massimo."
         },
         {
-          "title": "Cosa può cambiare il quadro",
-          "body": "Dove guardare nelle prossime barre? In basso c'è 70.832 USDT (9,9% sotto la chiusura), in alto 109.588 USDT (39,5% sopra). Finché il prezzo resta in mezzo, la lettura non cambia; una chiusura mensile fuori da questo corridoio chiederebbe di rivalutarla."
+          "title": "Dove siamo nel lungo periodo",
+          "body": "Il prezzo più alto nei dati raccolti è 126.200 USDT, e la chiusura di agosto è il 37,7% più in basso. Rispetto a venti mesi prima, il prezzo è più basso del 16,0%.\n\nNon potranno esistere più di 21 milioni di bitcoin, e l'halving ne dimezza la creazione circa ogni quattro anni. Chi li vede come riserva di valore parte da questa scarsità."
         },
         {
-          "title": "Calma o tempesta?",
-          "body": "Quanto si muove in media Bitcoin in un mese? L'indicatore ATR oggi segna il 20,1% del prezzo, mentre le Bande di Bollinger sono al 8° percentile di ampiezza. Quando il canale si restringe così tanto, prima o poi il respiro torna ad ampliarsi, ma senza indicare la direzione."
-        },
-        {
-          "title": "La distanza dal massimo",
-          "body": "La chiusura più alta della serie è 126.200 USDT. Oggi Bitcoin è 37,7% sotto quel livello: per tornarci servirebbe un rialzo di circa 60,6%. La distanza dal massimo misura quanto è stato profondo il ritracciamento, senza indicare tempi di recupero."
-        },
-        {
-          "title": "Bitcoin come riserva di valore",
-          "body": "Bitcoin ha un'offerta massima fissata dal protocollo e un'emissione di nuove monete che si dimezza circa ogni quattro anni: per questo molti lo considerano una riserva di valore, cioè un modo per conservare risparmi su orizzonti lunghi. Sull'intero arco delle 109 barre mensili raccolte nel report, la quota attuale (78.581 USDT) vale circa 27,9 volte il punto più basso di 2817 USDT. Un orizzonte di anni, quindi, invece di singoli mesi: le oscillazioni lungo il percorso restano ampie e il passato non garantisce il futuro."
+          "title": "Cosa osservare",
+          "body": "Poco sotto la chiusura c'è un supporto, intorno a 70.832 USDT (il 9,9% più in basso). Lì in passato chi comprava ha frenato la discesa.\n\nSopra la chiusura, la prima resistenza è lontana, intorno a 109.588 USDT, il 39,5% più in alto. Lì in passato chi vendeva ha frenato la salita.\n\nNei prossimi mesi conta soprattutto il supporto: chiudere un mese sotto quella zona sarebbe un segno di debolezza. Questa lettura è solo informativa, senza previsioni o consigli di investimento."
         }
       ],
       "glossary": [
         {
-          "term": "Candela",
-          "meaning": "Riassume apertura, chiusura, massimo e minimo di una barra mensile."
+          "term": "Chiusura",
+          "meaning": "L'ultimo prezzo del periodo. Quella mensile è il prezzo alla fine dell'ultimo giorno del mese."
         },
         {
-          "term": "Bande di Bollinger",
-          "meaning": "Un canale attorno alla media: si stringe quando il mercato è calmo e si allarga quando si muove molto."
+          "term": "USDT",
+          "meaning": "Una moneta digitale che segue il valore del dollaro."
         },
         {
-          "term": "Drawdown",
-          "meaning": "La distanza tra il prezzo attuale e il massimo precedente: misura quanto è profondo un ritracciamento."
+          "term": "Supporto",
+          "meaning": "Zona di prezzo dove in passato sono arrivati compratori. Può cedere."
         },
         {
-          "term": "Supporto e resistenza",
-          "meaning": "Zone ricavate dalle reazioni passate del prezzo. Possono essere attraversate."
+          "term": "Resistenza",
+          "meaning": "Zona di prezzo dove in passato sono arrivati venditori. Può essere superata."
+        },
+        {
+          "term": "Halving",
+          "meaning": "Il dimezzamento dei nuovi bitcoin creati con ogni blocco. Avviene circa ogni quattro anni."
         },
         {
           "term": "Riserva di valore",
-          "meaning": "Un bene usato per conservare ricchezza nel tempo. Per Bitcoin è una lettura di lungo periodo, con forti oscillazioni lungo il percorso."
+          "meaning": "Un bene usato per conservare ricchezza nel tempo. Il prezzo di Bitcoin può comunque oscillare molto."
         }
       ]
     },

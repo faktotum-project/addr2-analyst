@@ -1,0 +1,20 @@
+# OnlySats Analysis
+
+> Blog in italiano che ogni mese racconta l'andamento di Bitcoin sul lungo periodo.
+
+Ogni analisi riguarda un solo mese ed esce dopo la chiusura della sua candela mensile. La chiusura è l'ultimo prezzo di quel mese (ora UTC), quindi può essere lontana dal prezzo di oggi. I prezzi vengono da Binance.
+
+Supporto e resistenza sono livelli ricavati da reazioni passate del prezzo e possono non reggere in futuro. Il sito non fa previsioni e non dà consigli di investimento.
+
+La lettura Principiante è gratuita e si trova nel testo della pagina. La lettura Pro, più tecnica, è cifrata e si sblocca con un pagamento Lightning.
+
+## Analisi mensili
+
+- [Novembre 2026](https://addr2-analyst.vercel.app/analisi/btc-1mo-2026-11-01.html): chiusura a 59.613 USDT, in calo del 23,2% nel mese
+- [Ottobre 2026](https://addr2-analyst.vercel.app/analisi/btc-1mo-2026-10-01.html): chiusura a 77.582 USDT, in calo del 7,2% nel mese
+- [Settembre 2026](https://addr2-analyst.vercel.app/analisi/btc-1mo-2026-09-01.html): chiusura a 83.624 USDT, in rialzo del 6,4% nel mese
+- [Agosto 2026](https://addr2-analyst.vercel.app/analisi/btc-1mo-2026-08-01.html): chiusura a 78.581 USDT, in rialzo del 25,0% nel mese
+
+## Sito
+
+- [Pagina iniziale](https://addr2-analyst.vercel.app/): l'analisi più recente e l'archivio
