@@ -3,37 +3,31 @@
   if (!articles.length) return;
 
   const $ = id => document.getElementById(id);
-  const number = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 });
-  const decimal = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const number = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0, useGrouping: 'always' });
   const dateTime = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const shortDate = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const monthYear = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const shortMonthYear = new Intl.DateTimeFormat('it-IT', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-  const base = document.body.dataset.base || '.';
   const pageArticleId = document.body.dataset.articleId || null;
-  const isHome = document.body.dataset.page === 'home' || !pageArticleId;
-  const pageHref = article => (base === '.' ? (article.page || `analisi/${article.id}.html`) : `${article.id}.html`);
-  const assetHref = rel => (base === '.' ? rel : `${base}/${rel}`);
+  const isHome = !pageArticleId;
+  const findArticle = id => articles.find(article => article.id === id);
 
-  const marketTime = article => Date.parse(article.asOf.replace(' UTC', 'Z').replace(' ', 'T'));
-  const sorted = [...articles].sort((a, b) => marketTime(b) - marketTime(a));
-  const featured = sorted[0];
-
-  // Backward compatibility: old links like index.html#<id> redirect directly to analisi/<id>.html.
-  if (isHome && location.hash.length > 1) {
-    const hashId = decodeURIComponent(location.hash.slice(1));
-    const target = articles.find(article => article.id === hashId);
-    if (target) {
-      location.replace(pageHref(target));
+  // Old Telegram links look like index.html#<id>: open the dedicated page, or say that the analysis was retired.
+  function followArticleHash() {
+    const hashId = location.hash.slice(1);
+    const linked = findArticle(hashId);
+    if (linked) {
+      location.replace(linked.page);
       return;
     }
+    const isArticleId = /^btc-[a-z0-9]+-\d{4}-\d{2}-\d{2}/.test(hashId);
+    const kind = hashId.startsWith('btc-1w-') ? 'Questa analisi settimanale' : 'Questa analisi';
+    text('retired-notice', isArticleId ? `${kind} non è più pubblicata. Qui trovi l'ultima analisi mensile.` : '');
   }
 
-  const current = pageArticleId
-    ? (articles.find(article => article.id === pageArticleId) || featured)
-    : featured;
-  const template = document.body.dataset.template || current.template || 'editorial';
+  const current = findArticle(pageArticleId || document.body.dataset.featuredId) || articles[0];
+  const template = document.body.dataset.template || 'editorial';
 
   const chartCanvas = $('price-chart');
   const chartWrap = chartCanvas?.parentElement || null;
@@ -41,8 +35,10 @@
   const modeButtons = [...document.querySelectorAll('.mode-button')];
   let hoverIndex = -1;
   let mode = 'beginner';
-  let modeShownInDetails = null;
-  try { mode = localStorage.getItem('onlysats-reading-mode') === 'pro' ? 'pro' : 'beginner'; } catch {}
+  let modeChosen = false;
+  let modeShownInDetails = mode;
+  let shownContent = current.beginner;
+  let shownNews = current.beginner.newsBlock;
 
   const store = {
     get: key => { try { return localStorage.getItem(key); } catch { return null; } },
@@ -62,7 +58,7 @@
     polling: false
   };
 
-  const text = (id, value) => { const el = $(id); if (el) el.textContent = value; };
+  const text = (id, value) => { const el = $(id); if (el && el.textContent !== value) el.textContent = value; };
   const node = (tag, className, value) => {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -72,27 +68,11 @@
   const price = value => value == null ? '—' : number.format(value);
   const unit = article => article.pair.endsWith('USDT') ? 'USDT' : 'USD';
   const fullPrice = (article, value) => value == null ? 'non disponibile' : `${price(value)} ${unit(article)}`;
-  const formatChange = value => `${value > 0 ? '+' : ''}${decimal.format(value).replace('-', '−')}%`;
-  const capitalize = value => value.charAt(0).toUpperCase() + value.slice(1);
-  const analysedMonth = article => monthYear.format(new Date(marketTime(article)));
   const candleMonth = candle => monthYear.format(new Date(candle[0] * 1000));
-  const chartPeriod = candles => `da ${candleMonth(candles[0])} a ${candleMonth(candles.at(-1))}`;
   const splitParagraphs = body => String(body ?? '').split(/\n\s*\n/).map(paragraph => paragraph.trim()).filter(Boolean);
   const isSafeUrl = url => typeof url === 'string' && /^https:\/\//.test(url);
-  const formatNewsDay = day => shortDate.format(new Date(`${day}T00:00:00Z`));
-
-  function distanceFromClose(article, level) {
-    if (level == null) return '';
-    const percent = (level / article.price - 1) * 100;
-    return `${decimal.format(Math.abs(percent))}% ${percent < 0 ? 'sotto' : 'sopra'} la chiusura`;
-  }
-
-  function describeDataMonth(article) {
-    const month = analysedMonth(article);
-    return article.lastBarClosed
-      ? `Dati di ${month}, a mese chiuso. Pubblicata il ${dateTime.format(new Date(article.generatedAt))}.`
-      : `Dati di ${month}, a mese ancora in corso: i valori possono cambiare.`;
-  }
+  const withOrdinalFirst = date => date.replace(/^1 /, '1° ');
+  const formatNewsDay = day => withOrdinalFirst(shortDate.format(new Date(`${day}T00:00:00Z`)));
 
   function externalLink(url, label) {
     const link = node('a', '', label);
@@ -106,6 +86,18 @@
     try { return JSON.parse(atob(token.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))).exp || 0; } catch { return 0; }
   };
   const proActive = () => Boolean(pro.token) && tokenExp(pro.token) > Date.now() / 1000;
+
+  // The Pro preference survives a visit only with an active access or a payment under way.
+  const wantsPro = () => store.get('onlysats-reading-mode') === 'pro' && (proActive() || Boolean(pro.pending));
+  const rememberMode = () => store.set('onlysats-reading-mode', mode === 'pro' && (proActive() || pro.pending) ? 'pro' : null);
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    modeChosen = true;
+    rememberMode();
+    refreshArticle();
+  }
+
   const bytes = base64 => Uint8Array.from(atob(base64), char => char.charCodeAt(0));
 
   async function openEnvelope(key, id, field, envelope) {
@@ -182,6 +174,7 @@
           setToken(status.token);
           setPending(null);
           await unlockAll();
+          if (wantsPro()) mode = 'pro';
           break;
         }
         if (status.expired) { setPending(null); pro.message = 'Questo pagamento ha già esaurito il periodo di accesso.'; break; }
@@ -200,6 +193,7 @@
       const invoice = await api('/api/pro/invoice', { method: 'POST' });
       setPending({ hash: invoice.paymentHash, until: Date.now() + (invoice.expiresInSec + 60) * 1000 });
       pro.invoice = invoice;
+      rememberMode();
       pollInvoice();
     } catch (error) {
       pro.message = error.message;
@@ -218,13 +212,22 @@
     } else {
       await unlockAll();
     }
+    rememberMode();
     refreshArticle();
+  }
+
+  function continueFreeReading() {
+    pro.message = '';
+    setMode('beginner');
+    const heading = $('reading-title');
+    heading.tabIndex = -1;
+    heading.focus();
   }
 
   function renderPaywall(host) {
     const box = node('div', 'paywall');
     box.append(node('span', 'paywall-brand', 'OnlySats Pro'), node('h3', '', 'Lettura Pro con i dati on-chain del nostro full node'));
-    box.append(node('p', '', 'Indicatori, livelli e scenari condizionali, più una sezione on-chain calcolata sui blocchi del periodo dal nostro nodo Bitcoin: hashrate, difficoltà, commissioni, uso dei blocchi ed emissione. Un pagamento Lightning sblocca tutte le analisi, anche quelle in archivio.'));
+    box.append(node('p', '', 'La lettura Pro di questa analisi è riservata agli abbonati. Indicatori, livelli e scenari condizionali, più una sezione on-chain calcolata sui blocchi del periodo dal nostro nodo Bitcoin: hashrate, difficoltà, commissioni, uso dei blocchi ed emissione. Un pagamento Lightning sblocca tutte le analisi, anche quelle in archivio.'));
     if (pro.offer) {
       box.append(node('p', 'paywall-price', `${number.format(pro.offer.priceSats)} sats · ${pro.offer.days} giorni di accesso`));
     } else if (pro.offer === false) {
@@ -272,7 +275,10 @@
     form.append(input, submit);
     form.addEventListener('submit', event => { event.preventDefault(); useCode(input.value); });
     restore.append(node('summary', '', 'Hai già un codice di accesso?'), form);
-    box.append(restore);
+    const free = node('button', 'paywall-secondary paywall-free', 'Continua con la lettura gratuita');
+    free.type = 'button';
+    free.addEventListener('click', continueFreeReading);
+    box.append(restore, free);
     host.append(box);
     if (pro.offer === null) {
       pro.offer = undefined;
@@ -284,14 +290,17 @@
     const host = $('pro-status');
     if (!host) return;
     host.replaceChildren();
+    if (mode === 'beginner' && pro.message) host.append(node('span', '', `${pro.message} `));
     if (!proActive()) return;
-    host.append(node('span', '', `Pro attivo fino al ${dateTime.format(new Date(tokenExp(pro.token) * 1000))}. `));
+    host.append(node('span', '', `Pro attivo fino al ${withOrdinalFirst(dateTime.format(new Date(tokenExp(pro.token) * 1000)))}. `));
     const copy = node('button', 'link-button', 'Copia il codice di accesso');
     copy.type = 'button';
     copy.title = 'Serve per usare Pro su un altro dispositivo';
     copy.addEventListener('click', () => navigator.clipboard?.writeText(pro.token).then(() => { copy.textContent = 'Codice copiato'; }));
     host.append(copy);
   }
+
+  const FEATURED_NEWS = 3;
 
   function newsItem(item) {
     const key = item.categoryKey || 'contesto';
@@ -312,8 +321,21 @@
     return row;
   }
 
+  function newsList(items) {
+    const list = node('ol', 'news-timeline');
+    list.append(...items.map(newsItem));
+    return list;
+  }
+
+  function moreNews(items) {
+    const more = node('details', 'news-more');
+    more.append(node('summary', '', 'Altre notizie del mese'), newsList(items));
+    return more;
+  }
+
   function renderNewsBlock(host, newsBlock) {
-    if (!host) return;
+    if (!host || newsBlock === shownNews) return;
+    shownNews = newsBlock;
     host.replaceChildren();
     const items = (newsBlock?.items ?? []).filter(item => isSafeUrl(item.url));
     if (!items.length) return;
@@ -323,9 +345,8 @@
     heading.id = 'news-title';
     section.append(heading);
     if (newsBlock.intro) section.append(node('p', 'news-intro', newsBlock.intro));
-    const list = node('ol', 'news-timeline');
-    list.append(...items.map(newsItem));
-    section.append(list);
+    section.append(newsList(items.slice(0, FEATURED_NEWS)));
+    if (items.length > FEATURED_NEWS) section.append(moreNews(items.slice(FEATURED_NEWS)));
     host.append(section);
   }
 
@@ -371,21 +392,18 @@
     renderProStatus();
   }
 
+  // The static page already holds the Beginner reading: the DOM changes only when the content does.
   function renderCopy() {
     renderModeSwitch();
-    const sections = $('article-sections');
-    if (!sections) return;
     const content = mode === 'pro' ? proContent(current) : current.beginner;
+    if (content && content === shownContent) return;
+    shownContent = content;
+    const sections = $('article-sections');
+    text('article-intro', content?.intro ?? current.beginner.intro);
     renderNewsBlock($('news-host'), content?.newsBlock || current.beginner.newsBlock);
     renderGlossary($('glossary'), content?.glossary);
-    if (!content) {
-      text('article-intro', 'La lettura Pro di questa analisi è riservata agli abbonati OnlySats Pro.');
-      sections.replaceChildren();
-      renderPaywall(sections);
-      return;
-    }
-    text('article-intro', content.intro);
-    sections.replaceChildren(...content.sections.map(analysisSection));
+    sections.replaceChildren(...(content?.sections ?? []).map(analysisSection));
+    if (!content) renderPaywall(sections);
   }
 
   function onchainRow([label, value]) {
@@ -419,44 +437,6 @@
     renderCopy();
     renderOnchainData();
     syncTechnicalDetails();
-  }
-
-  function archiveCard(article) {
-    const card = node('a', 'archive-card');
-    card.href = pageHref(article);
-    const meta = node('span', 'archive-card-meta', `Chiusura a ${fullPrice(article, article.price)}`);
-    const arrow = node('span', 'arrow', '↗');
-    arrow.setAttribute('aria-hidden', 'true');
-    meta.append(arrow);
-    card.append(node('small', '', capitalize(analysedMonth(article))), node('strong', '', article.title), meta);
-    return card;
-  }
-
-  function renderHomeFigures() {
-    text('metric-price', fullPrice(featured, featured.price));
-    text('metric-price-note', `fine ${analysedMonth(featured)}`);
-    text('metric-change', formatChange(featured.changePct));
-    $('metric-change').className = featured.changePct >= 0 ? 'positive' : 'negative';
-    text('metric-support', fullPrice(featured, featured.support));
-    text('metric-support-note', distanceFromClose(featured, featured.support));
-    text('metric-resistance', fullPrice(featured, featured.resistance));
-    text('metric-resistance-note', distanceFromClose(featured, featured.resistance));
-  }
-
-  function renderHome() {
-    text('article-label', featured.label);
-    text('article-month', analysedMonth(featured));
-    text('article-title', featured.title);
-    text('article-intro', featured.beginner.intro);
-    text('data-note', describeDataMonth(featured));
-    renderHomeFigures();
-    text('chart-pair', `Bitcoin in ${unit(featured)}`);
-    text('chart-period', chartPeriod(featured.candles));
-    chartCanvas.setAttribute('aria-label', `Prezzo di chiusura mensile di Bitcoin ${chartPeriod(featured.candles)}. Supporto ${fullPrice(featured, featured.support)}, resistenza ${fullPrice(featured, featured.resistance)}.`);
-    $('open-featured-link').href = pageHref(featured);
-    $('full-chart-link').href = assetHref(featured.chart);
-    text('archive-count', sorted.length === 1 ? '1 analisi' : `${sorted.length} analisi`);
-    $('archive-grid').replaceChildren(...sorted.map(archiveCard));
   }
 
   // Moves axis labels apart when two levels are almost at the same height.
@@ -494,7 +474,7 @@
 
     const rows = current.candles;
     const prices = rows.map(row => row[1]);
-    const wma = template === 'dossier' && !isHome ? current.cycle?.wma200 : null;
+    const wma = template === 'dossier' ? current.cycle?.wma200 : null;
     const extra = wma != null ? [wma] : [];
     const low = Math.min(...prices, current.support, current.resistance, ...extra);
     const high = Math.max(...prices, current.support, current.resistance, ...extra);
@@ -642,24 +622,28 @@
     chartCanvas.addEventListener('pointerleave', () => { hoverIndex = -1; tooltip.hidden = true; drawChart(); });
   }
 
-  modeButtons.forEach(button => button.addEventListener('click', () => {
-    mode = button.dataset.mode;
-    try { localStorage.setItem('onlysats-reading-mode', mode); } catch {}
-    refreshArticle();
-  }));
+  modeButtons.forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
 
   if (chartWrap) {
     if ('ResizeObserver' in window) new ResizeObserver(drawChart).observe(chartWrap);
     else window.addEventListener('resize', drawChart);
   }
 
-  if (isHome) {
-    renderHome();
-    drawChart();
-  } else {
+  async function restoreReading() {
+    const restorePro = wantsPro();
+    if (!restorePro) rememberMode();
     refreshArticle();
-    drawChart();
-    unlockAll().then(() => { if (pro.opened.size || pro.message) refreshArticle(); });
     pollInvoice();
+    await unlockAll();
+    if (restorePro && !modeChosen && pro.opened.has(current.id)) mode = 'pro';
+    if (pro.opened.size || pro.message) refreshArticle();
+  }
+
+  drawChart();
+  if (isHome) {
+    followArticleHash();
+    window.addEventListener('hashchange', followArticleHash);
+  } else {
+    restoreReading();
   }
 })();

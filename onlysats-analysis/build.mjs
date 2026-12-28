@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { isEnvelope } from './lib/seal.mjs';
 import { TEMPLATES, VOICES, chooseTemplate, buildUiCopy, hash, seeded } from './author.mjs';
 import { renderArticlePage } from './lib/render.mjs';
+import { renderHomePage } from './lib/home.mjs';
 import { SITE_URL, renderLlmsTxt } from './lib/structured-data.mjs';
 
 const siteDir = dirname(fileURLToPath(import.meta.url));
@@ -13,6 +14,19 @@ const assetsDir = join(siteDir, 'assets');
 const pagesDir = join(siteDir, 'analisi');
 await mkdir(assetsDir, { recursive: true });
 await mkdir(pagesDir, { recursive: true });
+
+async function writeAtomically(target, content) {
+  const temporaryFile = `${target}.tmp`;
+  await writeFile(temporaryFile, content);
+  await rename(temporaryFile, target);
+}
+
+function assertNoSealedContent(html, page) {
+  const envelopes = articles.flatMap(article => [article.proSealed, article.onchainSealed]).filter(Boolean);
+  if (envelopes.some(envelope => html.includes(envelope.ct))) {
+    throw new Error(`Contenuto Pro cifrato inserito per errore nell'HTML di ${page}`);
+  }
+}
 
 function fallbackAngle(summary) {
   const sup = summary.structure.supports?.[0]?.price;
@@ -147,25 +161,21 @@ for (const entry of source) {
 const marketTime = article => Date.parse(article.asOf.replace(' UTC', 'Z').replace(' ', 'T'));
 const ordered = [...articles].sort((a, b) => marketTime(b) - marketTime(a));
 
-const dataFile = join(siteDir, 'data.js');
-const temporaryFile = `${dataFile}.tmp`;
-await writeFile(temporaryFile, `window.ONLYSATS_ARTICLES = ${JSON.stringify(ordered)};\n`);
-await rename(temporaryFile, dataFile);
-await writeFile(join(siteDir, 'llms.txt'), renderLlmsTxt(ordered, SITE_URL));
+const homeHtml = renderHomePage(ordered);
+assertNoSealedContent(homeHtml, 'index.html');
+
+await writeAtomically(join(siteDir, 'data.js'), `window.ONLYSATS_ARTICLES = ${JSON.stringify(ordered)};\n`);
+await writeAtomically(join(siteDir, 'llms.txt'), renderLlmsTxt(ordered, SITE_URL));
 
 const expectedFiles = new Set();
 for (const article of ordered) {
   const html = renderArticlePage(article, ordered);
-  if (html.includes(article.proSealed.ct)) {
-    throw new Error(`Contenuto Pro cifrato inserito per errore nell'HTML di ${article.id}`);
-  }
+  assertNoSealedContent(html, article.id);
   const fileName = `${article.id}.html`;
   expectedFiles.add(fileName);
-  const target = join(pagesDir, fileName);
-  const tmp = `${target}.tmp`;
-  await writeFile(tmp, html);
-  await rename(tmp, target);
+  await writeAtomically(join(pagesDir, fileName), html);
 }
+await writeAtomically(join(siteDir, 'index.html'), homeHtml);
 
 for (const existing of await readdir(pagesDir)) {
   if (existing.endsWith('.html') && !expectedFiles.has(existing)) {
@@ -173,4 +183,4 @@ for (const existing of await readdir(pagesDir)) {
   }
 }
 
-console.log(`Pubblicate ${ordered.length} analisi in onlysats-analysis/data.js e onlysats-analysis/analisi/`);
+console.log(`Pubblicate ${ordered.length} analisi in onlysats-analysis/data.js, onlysats-analysis/analisi/ e onlysats-analysis/index.html`);

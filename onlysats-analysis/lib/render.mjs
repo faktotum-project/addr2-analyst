@@ -4,13 +4,16 @@
 
 import { SITE_URL, pageDescription, renderJsonLd } from './structured-data.mjs';
 
-const integer = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 });
-const decimal = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const integer = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0, useGrouping: 'always' });
+const decimal = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: 'always' });
 const dayMonthYear = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const dayMonth = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const monthYear = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const NOT_AVAILABLE = 'non disponibile';
+const FEATURED_NEWS = 3;
+const DISTANT_LEVEL_PERCENT = 40;
+const DISTANT_LEVEL_NOTE = 'Livello molto distante, calcolato su reazioni passate: non indica dove andrà il prezzo.';
 const DISCLAIMER = 'Questa pagina descrive dati già registrati, non quotazioni in tempo reale. Non prevede il prezzo e non è un consiglio di investimento.';
 
 export function escapeHtml(value) {
@@ -35,14 +38,17 @@ const candleMonth = candle => monthYear.format(new Date(candle[0] * 1000));
 
 function formatWith(formatter, value, fallback) {
   const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? String(fallback ?? '') : formatter.format(parsed);
+  return Number.isNaN(parsed.getTime()) ? String(fallback ?? '') : formatter.format(parsed).replace(/^1 /, '1° ');
 }
 
 const formatNewsDay = day => formatWith(dayMonth, `${day}T00:00:00Z`, day);
 
+const percentFromClose = (article, level) => (level / article.price - 1) * 100;
+const isDistantLevel = (article, level) => level != null && Math.abs(percentFromClose(article, level)) > DISTANT_LEVEL_PERCENT;
+
 function distanceFromClose(article, level) {
   if (level == null) return '';
-  const percent = (level / article.price - 1) * 100;
+  const percent = percentFromClose(article, level);
   return `${decimal.format(Math.abs(percent))}% ${percent < 0 ? 'sotto' : 'sopra'} la chiusura`;
 }
 
@@ -71,14 +77,18 @@ function renderModeCard() {
         </div>`;
 }
 
+export function renderStoryIntro(article) {
+  return `<p class="story-label"><span id="article-label">${escapeHtml(article.label)}</span> · <span id="article-month">${escapeHtml(analysedMonth(article))}</span></p>
+          <h1 id="article-title">${escapeHtml(article.title)}</h1>
+          <p class="story-deck" id="article-intro">${escapeHtml(article.beginner.intro)}</p>
+          <p class="data-note" id="data-note">${escapeHtml(describeDataMonth(article))}</p>`;
+}
+
 function renderStoryHead(article, allArticles) {
   return `<section class="story-head story-head--${escapeHtml(article.template)}" aria-labelledby="article-title">
         <div class="story-heading">
           ${renderLatestNotice(article, allArticles)}
-          <p class="story-label"><span id="article-label">${escapeHtml(article.label)}</span> · <span id="article-month">${escapeHtml(analysedMonth(article))}</span></p>
-          <h1 id="article-title">${escapeHtml(article.title)}</h1>
-          <p class="story-deck" id="article-intro">${escapeHtml(article.beginner.intro)}</p>
-          <p class="data-note" id="data-note">${escapeHtml(describeDataMonth(article))}</p>
+          ${renderStoryIntro(article)}
         </div>
         ${renderModeCard()}
       </section>`;
@@ -115,9 +125,10 @@ function renderReading(article) {
         </article>`;
 }
 
-function renderFigure({ label, value, note, tone }) {
+function renderFigure({ label, value, note, tone, caution }) {
   const toneClass = tone ? ` class="${tone}"` : '';
-  return `<div class="figure"><dt>${escapeHtml(label)}</dt><dd${toneClass}>${escapeHtml(value)}</dd><dd class="figure-note">${escapeHtml(note)}</dd></div>`;
+  const cautionNote = caution ? `<dd class="figure-note">${escapeHtml(caution)}</dd>` : '';
+  return `<div class="figure"><dt>${escapeHtml(label)}</dt><dd${toneClass}>${escapeHtml(value)}</dd><dd class="figure-note">${escapeHtml(note)}</dd>${cautionNote}</div>`;
 }
 
 const renderFigures = figures => `<dl class="key-figures">${figures.map(renderFigure).join('')}</dl>`;
@@ -134,18 +145,16 @@ const changeFigure = article => ({
   note: 'rispetto al mese precedente',
   tone: article.changePct >= 0 ? 'positive' : 'negative'
 });
-const supportFigure = article => ({
-  label: 'Zona di supporto',
-  value: formatPrice(article, article.support),
-  note: distanceFromClose(article, article.support)
+const levelFigure = (article, label, level) => ({
+  label,
+  value: formatPrice(article, level),
+  note: distanceFromClose(article, level),
+  caution: isDistantLevel(article, level) ? DISTANT_LEVEL_NOTE : null
 });
-const resistanceFigure = article => ({
-  label: 'Zona di resistenza',
-  value: formatPrice(article, article.resistance),
-  note: distanceFromClose(article, article.resistance)
-});
+const supportFigure = article => levelFigure(article, 'Zona di supporto', article.support);
+const resistanceFigure = article => levelFigure(article, 'Zona di resistenza', article.resistance);
 
-function renderMetrics(article) {
+export function renderMetrics(article) {
   return `<section class="metrics" aria-label="Dati principali del mese">
         ${renderFigures([closeFigure(article), changeFigure(article), supportFigure(article), resistanceFigure(article)])}
       </section>`;
@@ -155,9 +164,7 @@ function describeCorridorPosition(article, positionPct) {
   const subject = `La chiusura di ${analysedMonth(article)}`;
   if (positionPct >= 100) return `${subject} è sopra la zona di resistenza.`;
   if (positionPct <= 0) return `${subject} è sotto la zona di supporto.`;
-  if (positionPct > 55) return `${subject} è più vicina alla resistenza che al supporto.`;
-  if (positionPct < 45) return `${subject} è più vicina al supporto che alla resistenza.`;
-  return `${subject} è circa a metà strada tra supporto e resistenza.`;
+  return `${subject} è compresa tra la zona di supporto e quella di resistenza.`;
 }
 
 function renderCorridorTrack(article) {
@@ -207,14 +214,14 @@ function describeChart(article) {
   return `Prezzo di chiusura mensile di Bitcoin ${chartPeriod(article.candles)}. Supporto ${formatPrice(article, article.support)}, resistenza ${formatPrice(article, article.resistance)}.`;
 }
 
-function renderChartSection(article) {
-  const averageLegend = article.template === 'dossier' && article.cycle?.wma200 != null
+export function renderChartSection(article, { assetBase = '../', showAverage = article.template === 'dossier' } = {}) {
+  const averageLegend = showAverage && article.cycle?.wma200 != null
     ? '<span><i class="legend-dash average"></i> Media delle ultime 200 settimane</span>'
     : '';
   return `<section class="chart-section" aria-labelledby="chart-title">
         <div class="section-heading">
           <h2 id="chart-title">${escapeHtml(article.uiCopy.chartTitle)}</h2>
-          <a class="chart-link" id="full-chart-link" href="../${escapeHtml(article.chart)}" target="_blank" rel="noopener">Apri il grafico tecnico <span aria-hidden="true">↗</span></a>
+          <a class="chart-link" id="full-chart-link" href="${assetBase}${escapeHtml(article.chart)}" target="_blank" rel="noopener">Apri il grafico tecnico (per esperti) <span aria-hidden="true">↗</span></a>
         </div>
         <div class="chart-panel">
           <div class="chart-topline"><span id="chart-pair">Bitcoin in ${escapeHtml(unitOf(article.pair))}</span><span id="chart-period">${escapeHtml(chartPeriod(article.candles))}</span></div>
@@ -253,7 +260,7 @@ function renderSources(sources) {
 
 function renderTechnicalData(article) {
   const cycleLink = article.cycleChart
-    ? `<a class="chart-link" id="cycle-link" href="../${escapeHtml(article.cycleChart)}" target="_blank" rel="noopener">Apri il grafico del ciclo <span aria-hidden="true">↗</span></a>`
+    ? `<a class="chart-link" id="cycle-link" href="../${escapeHtml(article.cycleChart)}" target="_blank" rel="noopener">Apri il grafico del ciclo (per esperti) <span aria-hidden="true">↗</span></a>`
     : '';
   return `<section class="tech-section" aria-labelledby="tech-title">
         <details class="tech-details" id="tech-details">
@@ -278,20 +285,23 @@ function renderNewsItem(item) {
 export function renderNewsBlockHtml(newsBlock, fallbackTitle) {
   const items = (newsBlock?.items ?? []).filter(item => isSafeUrl(item.url));
   if (!items.length) return '';
+  const renderList = listed => `<ol class="news-timeline">${listed.map(renderNewsItem).join('')}</ol>`;
+  const remaining = items.slice(FEATURED_NEWS);
+  const more = remaining.length ? `<details class="news-more"><summary>Altre notizie del mese</summary>${renderList(remaining)}</details>` : '';
   const intro = newsBlock.intro ? `<p class="news-intro">${escapeHtml(newsBlock.intro)}</p>` : '';
-  return `<section class="news-section" aria-labelledby="news-title"><h2 id="news-title">${escapeHtml(newsBlock.title || fallbackTitle || 'Le notizie del mese')}</h2>${intro}<ol class="news-timeline">${items.map(renderNewsItem).join('')}</ol></section>`;
+  return `<section class="news-section" aria-labelledby="news-title"><h2 id="news-title">${escapeHtml(newsBlock.title || fallbackTitle || 'Le notizie del mese')}</h2>${intro}${renderList(items.slice(0, FEATURED_NEWS))}${more}</section>`;
 }
 
-function renderArchiveCard(item, isCurrent) {
-  return `<a class="archive-card" href="${escapeHtml(item.id)}.html"${isCurrent ? ' aria-current="page"' : ''}><small>${escapeHtml(capitalize(analysedMonth(item)))}</small><strong>${escapeHtml(item.title)}</strong><span class="archive-card-meta">Chiusura a ${escapeHtml(formatPrice(item, item.price))}<span class="arrow" aria-hidden="true">↗</span></span></a>`;
+function renderArchiveCard(item, isCurrent, pageBase) {
+  return `<a class="archive-card" href="${pageBase}${escapeHtml(item.id)}.html"${isCurrent ? ' aria-current="page"' : ''}><small>${escapeHtml(capitalize(analysedMonth(item)))}</small><strong>${escapeHtml(item.title)}</strong><span class="archive-card-meta">Chiusura a ${escapeHtml(formatPrice(item, item.price))}<span class="arrow" aria-hidden="true">↗</span></span></a>`;
 }
 
 const countAnalyses = count => (count === 1 ? '1 analisi' : `${count} analisi`);
 
-function renderArchiveSection(article, allArticles) {
+export function renderArchiveSection(title, allArticles, { currentId = null, pageBase = '' } = {}) {
   return `<section id="archivio" class="archive-section" aria-labelledby="archive-title">
-        <div class="section-heading"><h2 id="archive-title">${escapeHtml(article.uiCopy.archiveTitle)}</h2><span class="archive-count" id="archive-count">${countAnalyses(allArticles.length)}</span></div>
-        <div class="archive-grid" id="archive-grid">${allArticles.map(item => renderArchiveCard(item, item.id === article.id)).join('')}</div>
+        <div class="section-heading"><h2 id="archive-title">${escapeHtml(title)}</h2><span class="archive-count" id="archive-count">${countAnalyses(allArticles.length)}</span></div>
+        <div class="archive-grid" id="archive-grid">${allArticles.map(item => renderArchiveCard(item, item.id === currentId, pageBase)).join('')}</div>
       </section>`;
 }
 
@@ -316,7 +326,7 @@ function renderMainBody(article, allArticles) {
     renderChartSection(article),
     renderTechnicalData(article),
     `<div id="news-host">${renderNewsBlockHtml(article.beginner.newsBlock, article.uiCopy.newsTitle)}</div>`,
-    renderArchiveSection(article, allArticles)
+    renderArchiveSection(article.uiCopy.archiveTitle, allArticles, { currentId: article.id })
   ].join('\n      ');
 }
 
@@ -344,26 +354,32 @@ function renderHead(article) {
 </head>`;
 }
 
+export function renderMasthead(base) {
+  return `<header class="masthead">
+      <a class="brand" href="${base}index.html" aria-label="OnlySats Analysis, pagina iniziale">
+        <img class="brand-logo" src="${base}assets/onlysats-logo.png" width="453" height="307" alt="OnlySats">
+        <span class="brand-sub">Analysis</span>
+      </a>
+      <div class="masthead-right"><span>Analisi tecniche di <strong>addr2</strong></span><a href="#archivio">Archivio</a></div>
+    </header>`;
+}
+
+export const renderFooter = () => `<footer class="site-footer"><span><strong>OnlySats</strong> Analysis · addr2</span><p>${DISCLAIMER}</p></footer>`;
+
 export function renderArticlePage(article, allArticles) {
   return `<!doctype html>
 <html lang="it">
 ${renderHead(article)}
-<body data-article-id="${escapeHtml(article.id)}" data-template="${escapeHtml(article.template)}" data-base="..">
+<body data-article-id="${escapeHtml(article.id)}" data-template="${escapeHtml(article.template)}">
   <a class="skip-link" href="#contenuto">Vai all'analisi</a>
   <div class="site-shell">
-    <header class="masthead">
-      <a class="brand" href="../index.html" aria-label="OnlySats Analysis, pagina iniziale">
-        <img class="brand-logo" src="../assets/onlysats-logo.png" width="453" height="307" alt="OnlySats">
-        <span class="brand-sub">ANALYSIS</span>
-      </a>
-      <div class="masthead-right"><span>Analisi tecniche di <strong>addr2</strong></span><a href="#archivio">Archivio</a></div>
-    </header>
+    ${renderMasthead('../')}
 
     <main id="contenuto">
       ${renderMainBody(article, allArticles)}
     </main>
 
-    <footer class="site-footer"><span><strong>ONLYSATS</strong> ANALYSIS · addr2</span><p>${DISCLAIMER}</p></footer>
+    ${renderFooter()}
   </div>
   <noscript><p class="noscript">La lettura Principiante è già visibile. Per il grafico interattivo e la lettura Pro attiva JavaScript nel browser.</p></noscript>
 </body>

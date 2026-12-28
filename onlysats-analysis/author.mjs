@@ -5,8 +5,9 @@
 // Every figure is recorded by lib/facts.mjs and verified before returning.
 import { createFacts, verifyTokens, collectStrings } from './lib/facts.mjs';
 import { stories } from './lib/stories.mjs';
-import { beginnerNewsIntro, beginnerTitle, writeBeginnerReading } from './lib/beginner.mjs';
+import { beginnerNewsIntro, beginnerTitle, monthNames, writeBeginnerReading } from './lib/beginner.mjs';
 import { candleWindow, selectNews } from './lib/news.mjs';
+import { previousPeriodStart } from './lib/onchain.mjs';
 
 export const TEMPLATES = ['editorial', 'briefing', 'dossier', 'levels'];
 export const TEMPLATE_LABELS = {
@@ -25,7 +26,6 @@ const periods = {
   }
 };
 
-const stance = bias => ({ bullish: 'prevalentemente positivi', bearish: 'prevalentemente negativi', neutral: 'misti' })[bias] || 'misti';
 const biasName = bias => ({ bullish: 'rialzista', bearish: 'ribassista', neutral: 'neutro' })[bias] || 'neutro';
 const amountFormat = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 });
 const percentShort = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -212,6 +212,11 @@ export function makeArticle(summary, paths, options = {}) {
     throw new Error('Indicatori principali non disponibili nel report.');
   }
 
+  const previous = options.previousSummary ?? null;
+  if (previous && previous.meta.asOf !== previousPeriodStart(tf, s.meta.asOf)) {
+    throw new Error(`Report precedente non contiguo per ${paths.id}`);
+  }
+
   const history = options.history || [];
   const digests = options.news || [];
   const f = createFacts();
@@ -222,9 +227,11 @@ export function makeArticle(summary, paths, options = {}) {
   const recentHistory = history.slice(0, 3);
   const picks = {};
   const pickFresh = (slot, list) => {
-    const used = new Set(recentHistory.map(entry => entry.style?.picks?.[slot]).filter(v => Number.isInteger(v)));
-    const available = list.map((_, idx) => idx).filter(idx => !used.has(idx));
-    const pool = available.length ? available : list.map((_, idx) => idx);
+    const used = recentHistory.map(entry => entry.style?.picks?.[slot]).filter(v => Number.isInteger(v));
+    const applicable = list.map((_, idx) => idx).filter(idx => list[idx]);
+    const pool = [used, used.slice(0, 1), []]
+      .map(avoided => applicable.filter(idx => !avoided.includes(idx)))
+      .find(candidates => candidates.length);
     const chosenIndex = pool[Math.floor(rng() * pool.length)];
     picks[slot] = chosenIndex;
     return list[chosenIndex];
@@ -239,7 +246,7 @@ export function makeArticle(summary, paths, options = {}) {
   const stale = Boolean(s.cycle) && Math.abs(ref / s.price.last - 1) > 0.005;
   const note = stale ? ` Le metriche di ciclo sono calcolate al ${f.date(s.cycle.asOf)}, con il prezzo a ${q(ref)}.` : '';
   const ctx = {
-    s, f, p, q, px, quote, pick, pickFresh, rng, ath, ref, note, support, resistance,
+    s, f, p, q, px, quote, pick, pickFresh, rng, ath, ref, note, support, resistance, previous,
     up: s.price.changePct >= 0,
     supDist: (1 - support / s.price.last) * 100,
     resDist: (resistance / s.price.last - 1) * 100
@@ -397,8 +404,17 @@ export function makeOnchainSection(summary, record, previous, id) {
 }
 
 export function miniSummary(summary, article) {
-  const s = summary;
-  const quote = s.meta.pair.endsWith('USDT') ? 'USDT' : 'USD';
-  const sign = s.price.changePct >= 0 ? '+' : '−';
-  return `OnlySats Analysis · BTC ${periods[s.meta.timeframe].label}\n${article.title}\nCandela chiusa ${s.meta.asOfIso}: ${amountFormat.format(s.price.last)} ${quote} (${sign}${percentShort.format(Math.abs(s.price.changePct))}%). Segnali ${stance(s.overall.bias)}; RSI ${percentShort.format(s.momentum.rsi)}. Supporto ${amountFormat.format(s.structure.supports[0].price)}, resistenza ${amountFormat.format(s.structure.resistances[0].price)}.\nLettura completa: #${article.id}\nAnalisi informativa, non è consulenza finanziaria.`;
+  const { meta, price } = summary;
+  const quote = meta.pair.endsWith('USDT') ? 'USDT' : 'USD';
+  const sign = price.changePct >= 0 ? '+' : '−';
+  const { name, year } = monthNames(meta.asOf);
+  const [longTermFact] = article.beginner.sections[1].body.split(/(?<=[.!?])\s+/);
+  return [
+    `OnlySats Analysis · Bitcoin, analisi ${periods[meta.timeframe].label}`,
+    article.title,
+    `Chiusura di ${name} ${year}: ${amountFormat.format(price.last)} ${quote} (${sign}${percentShort.format(Math.abs(price.changePct))}% in un mese).`,
+    longTermFact,
+    `Lettura completa: #${article.id}`,
+    'Analisi informativa, non è consulenza finanziaria.'
+  ].join('\n');
 }

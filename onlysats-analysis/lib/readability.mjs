@@ -3,7 +3,7 @@ const MONTHS = 'gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settem
 const DATE = new RegExp(`\\b(?:\\d{1,2}°? )?(?:${MONTHS})(?: \\d{4})?\\b|\\b20[1-3]\\d\\b(?![.,]\\d)`, 'gi');
 const BANNED = ['snapshot', 'barra', 'barre', 'percentile', 'ATR', 'EMA', 'RSI', 'MACD', 'ADX', 'Fire sale', 'Bollinger', 'power law', 'close', 'drawdown', 'timeframe'];
 
-export const LIMITS = { words: 280, figuresPerParagraph: 3, sameFigure: 2, wordsPerSentence: 25, sections: 3 };
+export const LIMITS = { words: 280, figures: 8, figuresPerParagraph: 3, sameFigure: 2, wordsPerSentence: 25, sections: 3 };
 
 export const figures = text => String(text).replace(DATE, ' ').match(/\d+(?:[.,]\d+)*/g) ?? [];
 const words = text => String(text).split(/\s+/).filter(Boolean);
@@ -16,6 +16,9 @@ export function readabilityProblems({ title, intro, sections }) {
   const total = words(blocks.join(' ')).length;
   if (total > LIMITS.words) problems.push(`${total} parole, massimo ${LIMITS.words}`);
   if (sections.length !== LIMITS.sections) problems.push(`${sections.length} sezioni, previste ${LIMITS.sections}`);
+
+  const totalFigures = blocks.flatMap(figures).length;
+  if (totalFigures > LIMITS.figures) problems.push(`${totalFigures} numeri in tutta la lettura, massimo ${LIMITS.figures}`);
 
   const counts = new Map();
   for (const block of blocks) {
