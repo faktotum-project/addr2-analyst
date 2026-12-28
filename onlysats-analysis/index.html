@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Elenco delle analisi in formato testo">
   <script src="data.js" defer></script>
+  <script src="graph-light.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body data-page="home" data-featured-id="btc-1mo-2026-11-01">
@@ -48,7 +49,7 @@
         </div>
         <div class="chart-panel">
           <div class="chart-topline"><span id="chart-pair">Bitcoin in USDT</span><span id="chart-period">da agosto 2017 a novembre 2026</span></div>
-          <div class="canvas-wrap"><canvas id="price-chart" role="img" aria-label="Prezzo di chiusura mensile di Bitcoin da agosto 2017 a novembre 2026. Supporto 58.900 USDT, resistenza 66.927 USDT."></canvas><div id="chart-tooltip" class="chart-tooltip" hidden></div></div>
+          <div class="graph-light"><svg id="price-chart" role="img" aria-label="Prezzo di chiusura mensile di Bitcoin da agosto 2017 a novembre 2026. Supporto 58.900 USDT, resistenza 66.927 USDT."></svg></div>
           <div class="chart-legend"><span><i class="legend-line"></i> Prezzo</span><span><i class="legend-dash support"></i> Supporto</span><span><i class="legend-dash resistance"></i> Resistenza</span></div>
         </div>
         <p class="chart-caption">Ogni punto è il prezzo di chiusura di un mese. Il grafico tecnico aggiunge candele, indicatori e livelli annotati.</p>

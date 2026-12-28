@@ -1,5 +1,5 @@
 // Static HTML renderer for dedicated analysis pages (onlysats-analysis/analisi/<id>.html).
-// Pages are complete without JavaScript: app.js only draws the chart.
+// Pages are complete without JavaScript: app.js and graph-light.js only draw the chart.
 
 import { SITE_URL, pageDescription, renderJsonLd } from './structured-data.mjs';
 
@@ -199,7 +199,7 @@ export function renderChartSection(article, { assetBase = '../', showAverage = a
         </div>
         <div class="chart-panel">
           <div class="chart-topline"><span id="chart-pair">Bitcoin in ${escapeHtml(unitOf(article.pair))}</span><span id="chart-period">${escapeHtml(chartPeriod(article.candles))}</span></div>
-          <div class="canvas-wrap"><canvas id="price-chart" role="img" aria-label="${escapeHtml(describeChart(article))}"></canvas><div id="chart-tooltip" class="chart-tooltip" hidden></div></div>
+          <div class="graph-light"><svg id="price-chart" role="img" aria-label="${escapeHtml(describeChart(article))}"></svg></div>
           <div class="chart-legend"><span><i class="legend-line"></i> Prezzo</span><span><i class="legend-dash support"></i> Supporto</span><span><i class="legend-dash resistance"></i> Resistenza</span>${averageLegend}</div>
         </div>
         <p class="chart-caption">Ogni punto è il prezzo di chiusura di un mese. Il grafico tecnico aggiunge candele, indicatori e livelli annotati.</p>
@@ -379,6 +379,7 @@ function renderHead(article) {
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">${renderJsonLd(article, SITE_URL)}</script>
   <script src="../data.js" defer></script>
+  <script src="../graph-light.js" defer></script>
   <script src="../app.js" defer></script>
 </head>`;
 }

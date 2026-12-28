@@ -32,6 +32,7 @@ export function renderHomePage(orderedArticles) {
   <link rel="stylesheet" href="style.css">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Elenco delle analisi in formato testo">
   <script src="data.js" defer></script>
+  <script src="graph-light.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body data-page="home" data-featured-id="${escapeHtml(latest.id)}">
