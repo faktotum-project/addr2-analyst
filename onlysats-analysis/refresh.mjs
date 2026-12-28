@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { makeArticle } from './author.mjs';
 import { loadNews } from './lib/news.mjs';
+import { parsePeriodId, periodId, previousPeriodStart } from './lib/onchain.mjs';
 import { loadMasterKey, seal } from './lib/seal.mjs';
 
 const siteDir = dirname(fileURLToPath(import.meta.url));
@@ -24,6 +25,14 @@ for (const id of [...published.keys(), ...rewritePro]) {
   if (!ids.includes(id)) throw new Error(`Manca il report di ${id}`);
 }
 
+const summaries = new Map(await Promise.all(ids.map(async id => [
+  id, JSON.parse(await readFile(join(siteDir, `content/reports/${id}/summary.json`), 'utf8'))
+])));
+function previousSummaryOf(id) {
+  const { tf, start } = parsePeriodId(id);
+  return summaries.get(periodId(tf, previousPeriodStart(tf, start)));
+}
+
 const refreshed = [];
 for (const id of ids) {
   const paths = {
@@ -33,8 +42,7 @@ for (const id of ids) {
     chart: `assets/${id}-chart.html`,
     cycleChart: await exists(`assets/${id}-cycle.html`) ? `assets/${id}-cycle.html` : null
   };
-  const summary = JSON.parse(await readFile(join(siteDir, paths.summary), 'utf8'));
-  const { pro, ...article } = makeArticle(summary, paths, { news, history: refreshed });
+  const { pro, ...article } = makeArticle(summaries.get(id), paths, { news, history: refreshed, previousSummary: previousSummaryOf(id) });
   const previous = published.get(id);
   const keepPro = previous?.proSealed && !rewritePro.has(id);
   refreshed.unshift({

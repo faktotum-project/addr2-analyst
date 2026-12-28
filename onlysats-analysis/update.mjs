@@ -53,6 +53,7 @@ const existing = JSON.parse(await readFile(contentFile, 'utf8'));
 const ids = new Set(existing.map(entry => entry.id));
 const news = await loadNews(join(siteDir, 'content/news'));
 const additions = [];
+const readJson = async file => JSON.parse(await readFile(file, 'utf8').catch(() => 'null'));
 for (const reportDir of reportDirs) {
   const summary = JSON.parse(await readFile(join(reportDir, 'summary.json'), 'utf8'));
   if (summary.meta.warnings?.length) throw new Error(`Report con avvisi, pubblicazione fermata: ${summary.meta.warnings.join('; ')}`);
@@ -72,7 +73,9 @@ for (const reportDir of reportDirs) {
   let cycle = false;
   try { await readFile(join(reportDir, 'cycle.html')); cycle = true; } catch {}
   if (cycle) paths.cycleChart = `assets/${id}-cycle.html`;
-  const article = makeArticle(summary, paths, { news, history: [...additions.map(item => item.article), ...existing] });
+  const previousId = periodId(tf, previousPeriodStart(tf, summary.meta.asOf));
+  const previousSummary = await readJson(join(siteDir, 'content/reports', previousId, 'summary.json'));
+  const article = makeArticle(summary, paths, { news, history: [...additions.map(item => item.article), ...existing], previousSummary });
   const candles = JSON.parse(await readFile(join(reportDir, 'candles.json'), 'utf8'));
   const last = candles.at(-1);
   if (!last || last.time !== summary.meta.asOf || Math.abs(last.close - summary.price.last) > .01) {
@@ -83,7 +86,6 @@ for (const reportDir of reportDirs) {
   ids.add(id);
 }
 
-const readJson = async file => JSON.parse(await readFile(file, 'utf8').catch(() => 'null'));
 const additionSummaries = new Map(additions.map(item => [item.id, item.summary]));
 const summaryOf = async entry => additionSummaries.get(entry.id) ?? readJson(resolve(siteDir, entry.summary));
 
