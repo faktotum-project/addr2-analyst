@@ -17,12 +17,14 @@ export function barEndMs(openTime, tf) {
   return openTime * 1000 + TF_MS[tf];
 }
 
-async function cached(cacheDir, key, fn) {
+async function cached(cacheDir, key, fn, noCache = false) {
   const file = join(cacheDir, `${key}.json`);
-  try {
-    const s = await stat(file);
-    if (Date.now() - s.mtimeMs < CACHE_TTL_MS) return JSON.parse(await readFile(file, 'utf8'));
-  } catch {}
+  if (!noCache) {
+    try {
+      const s = await stat(file);
+      if (Date.now() - s.mtimeMs < CACHE_TTL_MS) return JSON.parse(await readFile(file, 'utf8'));
+    } catch {}
+  }
   const data = await fn();
   await mkdir(cacheDir, { recursive: true });
   await writeFile(file, JSON.stringify(data));
@@ -35,16 +37,16 @@ async function optional(label, fn, warnings) {
 
 const describe = p => p && { id: p.id, name: p.name, attribution: p.attribution, terms: p.terms };
 
-export async function fetchAll({ tf, bars, cacheDir, sources: choice, needHistory = true }) {
+export async function fetchAll({ tf, bars, cacheDir, sources: choice, needHistory = true, noCache = false }) {
   if (!TIMEFRAMES.includes(tf)) throw new Error(`Timeframe non supportato: ${tf} (usa ${TIMEFRAMES.join(', ')})`);
   const src = resolveSources(choice);
   const warnings = [];
   const [candles, longDaily, derivatives, fearGreed, onchain] = await Promise.all([
-    cached(cacheDir, `candles_${src.candles.id}_${tf}_${bars}`, () => src.candles.fetchCandles(tf, bars)),
-    needHistory && src.history ? optional(src.history.name, () => cached(cacheDir, `history_${src.history.id}`, () => src.history.fetchDaily()), warnings) : null,
-    src.derivatives ? optional(src.derivatives.name, () => cached(cacheDir, `derivatives_${src.derivatives.id}`, () => src.derivatives.fetchDerivatives()), warnings) : null,
-    src.sentiment ? optional(src.sentiment.name, () => cached(cacheDir, `sentiment_${src.sentiment.id}`, () => src.sentiment.fetchSentiment()), warnings) : null,
-    src.onchain ? optional(src.onchain.name, () => cached(cacheDir, `onchain_${src.onchain.id}`, () => src.onchain.fetchOnchain()), warnings) : null,
+    cached(cacheDir, `candles_${src.candles.id}_${tf}_${bars}`, () => src.candles.fetchCandles(tf, bars), noCache),
+    needHistory && src.history ? optional(src.history.name, () => cached(cacheDir, `history_${src.history.id}`, () => src.history.fetchDaily(), noCache), warnings) : null,
+    src.derivatives ? optional(src.derivatives.name, () => cached(cacheDir, `derivatives_${src.derivatives.id}`, () => src.derivatives.fetchDerivatives(), noCache), warnings) : null,
+    src.sentiment ? optional(src.sentiment.name, () => cached(cacheDir, `sentiment_${src.sentiment.id}`, () => src.sentiment.fetchSentiment(), noCache), warnings) : null,
+    src.onchain ? optional(src.onchain.name, () => cached(cacheDir, `onchain_${src.onchain.id}`, () => src.onchain.fetchOnchain(), noCache), warnings) : null,
   ]);
   if (candles.length < 60) throw new Error(`Troppe poche barre ricevute (${candles.length})`);
   return {

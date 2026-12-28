@@ -19,7 +19,7 @@ const { values: args, positionals } = parseArgs({
   options: {
     tf: { type: 'string' }, bars: { type: 'string' }, out: { type: 'string', default: './btc-ta-output' },
     'no-png': { type: 'boolean', default: false }, 'no-cycle': { type: 'boolean', default: false },
-    'closed-only': { type: 'boolean', default: false },
+    'closed-only': { type: 'boolean', default: false }, 'no-cache': { type: 'boolean', default: false },
     candles: { type: 'string' }, history: { type: 'string' }, derivatives: { type: 'string' }, sentiment: { type: 'string' }, onchain: { type: 'string' },
     'list-sources': { type: 'boolean', default: false },
   },
@@ -40,7 +40,7 @@ const cacheDir = join(outRoot, 'cache');
 const sourceChoice = { candles: args.candles, history: args.history, derivatives: args.derivatives, sentiment: args.sentiment, onchain: args.onchain };
 let data;
 try {
-  data = await fetchAll({ tf, bars, cacheDir, sources: sourceChoice, needHistory: !args['no-cycle'] });
+  data = await fetchAll({ tf, bars, cacheDir, sources: sourceChoice, needHistory: !args['no-cycle'], noCache: args['no-cache'] });
 } catch (err) { console.error(`Errore nel caricamento dei dati: ${err.message}`); process.exit(1); }
 const { candles: fetchedCandles, longDaily, derivatives, fearGreed, onchain: nodeMetrics, warnings, sources } = data;
 const c = args['closed-only'] ? fetchedCandles.filter(bar => barEndMs(bar.time, tf) <= Date.now()) : fetchedCandles;
