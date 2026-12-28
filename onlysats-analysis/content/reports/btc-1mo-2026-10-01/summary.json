@@ -12,29 +12,18 @@
         "pair": "BTC/USDT"
       },
       "history": {
-        "id": "bitstamp",
-        "name": "Bitstamp BTC/USD daily",
-        "attribution": "Bitstamp",
-        "terms": "https://www.bitstamp.net/api/"
-      },
-      "derivatives": {
-        "id": "binance",
-        "name": "Binance USDⓈ-M futures",
+        "id": "candles",
+        "name": "Binance spot daily",
         "attribution": "Binance",
         "terms": "https://www.binance.com/en/terms"
       },
-      "sentiment": {
-        "id": "alternative",
-        "name": "alternative.me Fear & Greed Index",
-        "attribution": "alternative.me",
-        "terms": "https://alternative.me/crypto/fear-and-greed-index/"
-      },
-      "onchain": null
+      "derivatives": null,
+      "sentiment": null
     },
     "asOf": 1790812800,
     "asOfIso": "2026-10-01 00:00 UTC",
     "lastBarClosed": true,
-    "generatedAt": "2026-11-30T13:21:36.643Z",
+    "generatedAt": "2026-11-01T06:22:37.660Z",
     "warnings": []
   },
   "price": {
@@ -302,83 +291,69 @@
       "time": "2026-07-01 00:00 UTC"
     }
   },
-  "derivatives": {
-    "fundingRate": 0.00002598,
-    "fundingAnnualizedPct": 2.8,
-    "funding7dAvg": 0.000057108095238095245,
-    "basisPct": -0.025,
-    "openInterestBtc": 100115,
-    "openInterestUsd": 5972177944,
-    "oiChange7dPct": 6.88,
-    "oiChange30dPct": 2.7
-  },
-  "sentiment": {
-    "value": 19,
-    "label": "Extreme Fear",
-    "weekAgo": 11,
-    "monthAgo": 34
-  },
+  "derivatives": null,
+  "sentiment": null,
   "cycle": {
-    "price": 59585.05,
-    "asOf": "2026-11-30 00:00 UTC",
-    "mayerMultiple": 0.833,
-    "sma200d": 71500,
-    "wma200": 68352,
-    "priceTo200wMA": 0.872,
-    "wma200GrowthMoMPct": 1.5,
+    "price": 77980.4,
+    "asOf": "2026-11-01 00:00 UTC",
+    "mayerMultiple": 1.065,
+    "sma200d": 73195,
+    "wma200": 67389,
+    "priceTo200wMA": 1.157,
+    "wma200GrowthMoMPct": 2.11,
     "piCycle": {
-      "sma111": 75960,
-      "sma350x2": 148130,
-      "ratio": 0.513,
+      "sma111": 75317,
+      "sma350x2": 151987,
+      "ratio": 0.496,
       "lastCross": {
         "time": "2021-04-23 00:00 UTC",
         "dir": "down"
       }
     },
     "powerLaw": {
-      "fairValue": 125479,
-      "residualPercentile": 3.9,
-      "band": "tra Fire sale e Buy",
+      "fairValue": 98847,
+      "residualPercentile": 33.3,
+      "band": "tra Accumulate e Fair value",
       "bands": [
         {
           "name": "Fire sale",
-          "price": 55873
+          "price": 45279
         },
         {
           "name": "Buy",
-          "price": 67299
+          "price": 60793
         },
         {
           "name": "Accumulate",
-          "price": 84062
+          "price": 70687
         },
         {
           "name": "Fair value",
-          "price": 125479
+          "price": 98847
         },
         {
           "name": "HODL",
-          "price": 207342
+          "price": 148686
         },
         {
           "name": "FOMO",
-          "price": 362041
+          "price": 192465
         },
         {
           "name": "Bubble",
-          "price": 690030
+          "price": 290760
         }
       ],
-      "note": "Regressione log-log su Bitstamp BTC/USD daily dal 2012; bande = quantili 2/10/25/50/75/90/98% dei residui; fair value = mediana. Modello descrittivo, non predittivo."
+      "note": "Regressione log-log su Binance spot daily dal 2017; bande = quantili 2/10/25/50/75/90/98% dei residui; fair value = mediana. Modello descrittivo, non predittivo."
     },
     "halving": {
       "last": "2024-04-20",
-      "daysSince": 954,
+      "daysSince": 925,
       "nextEstimate": "2028-04-15",
-      "cycleProgressPct": 65.5
+      "cycleProgressPct": 63.5
     },
-    "athClose": 124728,
-    "drawdownFromAthPct": -52.23
+    "athClose": 124658.54,
+    "drawdownFromAthPct": -37.44
   },
   "scores": {
     "trend": {
@@ -411,37 +386,20 @@
         "prezzo sopra POC dello swing"
       ]
     },
-    "derivatives": {
+    "cycle": {
       "score": 0,
-      "max": 2,
+      "max": 4,
       "bias": "neutral",
       "reasons": [
-        "funding neutro",
-        "OI 7g 6.9%"
-      ]
-    },
-    "sentiment": {
-      "score": 1,
-      "max": 1,
-      "bias": "bullish",
-      "reasons": [
-        "Extreme fear 19 (contrarian)"
-      ]
-    },
-    "cycle": {
-      "score": 2,
-      "max": 4,
-      "bias": "bullish",
-      "reasons": [
-        "Mayer 0.833",
-        "power law percentile 3.9",
-        "Pi Cycle ratio 0.513",
-        "sotto la 200W MA (storicamente zona di accumulo)"
+        "Mayer 1.065",
+        "power law percentile 33.3",
+        "Pi Cycle ratio 0.496",
+        "sopra la 200W MA"
       ]
     }
   },
   "overall": {
-    "score": 67,
+    "score": 61,
     "bias": "bullish",
     "note": "score −100…+100, media pesata dei blocchi"
   }
