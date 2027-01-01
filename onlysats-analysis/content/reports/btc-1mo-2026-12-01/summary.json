@@ -1,0 +1,454 @@
+{
+  "meta": {
+    "pair": "BTC/USDT",
+    "timeframe": "1mo",
+    "bars": 113,
+    "sources": {
+      "candles": {
+        "id": "binance",
+        "name": "Binance spot",
+        "attribution": "Binance",
+        "terms": "https://www.binance.com/en/terms",
+        "pair": "BTC/USDT"
+      },
+      "history": {
+        "id": "candles",
+        "name": "Binance spot daily",
+        "attribution": "Binance",
+        "terms": "https://www.binance.com/en/terms"
+      },
+      "derivatives": null,
+      "sentiment": null,
+      "onchain": null
+    },
+    "asOf": 1796083200,
+    "asOfIso": "2026-12-01 00:00 UTC",
+    "lastBarClosed": true,
+    "generatedAt": "2027-01-01T07:13:25.382Z",
+    "warnings": []
+  },
+  "price": {
+    "last": 49382.95,
+    "open": 59612.77,
+    "high": 61500,
+    "low": 40832.87,
+    "changePct": -17.16,
+    "change20BarsPct": -47.56,
+    "rangeHigh": 126199.63,
+    "rangeLow": 2817
+  },
+  "trend": {
+    "ema20": 74226,
+    "ema50": 66124,
+    "ema200": null,
+    "sma200": null,
+    "priceVsEma200Pct": null,
+    "adx": 22.7,
+    "plusDI": 18.3,
+    "minusDI": 30,
+    "adxRegime": "trend in formazione",
+    "lastGoldenDeath": null,
+    "lastEma20_50Cross": null
+  },
+  "momentum": {
+    "rsi": 39.1,
+    "rsiPrev": 42.7,
+    "rsiZone": "neutro",
+    "macd": -2852,
+    "macdSignal": 1492,
+    "macdHist": -4344,
+    "macdHistSlope": "in calo",
+    "stochK": 13.8,
+    "stochD": 26.3,
+    "divergences": [
+      {
+        "type": "bearish",
+        "from": {
+          "time": "2021-04-01 00:00 UTC",
+          "price": 64854,
+          "rsi": 89.1
+        },
+        "to": {
+          "time": "2021-11-01 00:00 UTC",
+          "price": 69000,
+          "rsi": 67.7
+        },
+        "barsAgo": 61
+      },
+      {
+        "type": "bearish",
+        "from": {
+          "time": "2024-03-01 00:00 UTC",
+          "price": 73777,
+          "rsi": 76.8
+        },
+        "to": {
+          "time": "2025-01-01 00:00 UTC",
+          "price": 109588,
+          "rsi": 75.8
+        },
+        "barsAgo": 23
+      },
+      {
+        "type": "bearish",
+        "from": {
+          "time": "2025-01-01 00:00 UTC",
+          "price": 109588,
+          "rsi": 75.8
+        },
+        "to": {
+          "time": "2025-10-01 00:00 UTC",
+          "price": 126199.63,
+          "rsi": 66
+        },
+        "barsAgo": 14
+      }
+    ]
+  },
+  "volatility": {
+    "atr": 16311,
+    "atrPct": 33.03,
+    "bbUpper": 123207,
+    "bbMid": 83586,
+    "bbLower": 43966,
+    "bbPctB": 0.07,
+    "bbWidth": 0.948,
+    "bbWidthPercentile": 17,
+    "squeeze": false
+  },
+  "volume": {
+    "last": 1115173.3,
+    "vsSma20": 1.92,
+    "obvAboveEma": false,
+    "anchoredVwap": 29918,
+    "vwapAnchor": "2017-09-01 00:00 UTC"
+  },
+  "volumeProfile": {
+    "anchored": {
+      "window": "dallo swing 2017-09-01 00:00 UTC",
+      "bars": 112,
+      "volumeUnit": "USDT",
+      "binSizeUsd": 4113,
+      "poc": 21324,
+      "vah": 72734,
+      "val": 15155,
+      "pocDistancePct": -56.82,
+      "position": "nella value area, sopra il POC"
+    },
+    "recent": {
+      "window": "24 mesi",
+      "bars": 24,
+      "volumeUnit": "USDT",
+      "binSizeUsd": 3557,
+      "poc": 78181,
+      "vah": 111972,
+      "val": 69288,
+      "pocDistancePct": 58.32,
+      "position": "sotto la value area"
+    }
+  },
+  "structure": {
+    "supports": [
+      {
+        "price": 48595,
+        "low": 48190,
+        "high": 49000,
+        "distancePct": -1.6,
+        "touches": 2,
+        "highs": 1,
+        "lows": 1,
+        "strength": 2.23,
+        "lastTouch": "2024-08-01 00:00 UTC"
+      },
+      {
+        "price": 31175,
+        "low": 28805,
+        "high": 32917,
+        "distancePct": -36.87,
+        "touches": 3,
+        "highs": 1,
+        "lows": 2,
+        "strength": 3,
+        "lastTouch": "2023-07-01 00:00 UTC"
+      },
+      {
+        "price": 24851,
+        "low": 24800,
+        "high": 24901,
+        "distancePct": -49.68,
+        "touches": 2,
+        "highs": 0,
+        "lows": 2,
+        "strength": 2.27,
+        "lastTouch": "2023-09-01 00:00 UTC"
+      },
+      {
+        "price": 6062,
+        "low": 5750,
+        "high": 6435,
+        "distancePct": -87.73,
+        "touches": 3,
+        "highs": 0,
+        "lows": 3,
+        "strength": 1.89,
+        "lastTouch": "2019-12-01 00:00 UTC"
+      }
+    ],
+    "resistances": [
+      {
+        "price": 58900,
+        "low": 57800,
+        "high": 60000,
+        "distancePct": 19.27,
+        "touches": 2,
+        "highs": 0,
+        "lows": 2,
+        "strength": 2.85,
+        "lastTouch": "2026-07-01 00:00 UTC"
+      },
+      {
+        "price": 70535,
+        "low": 64854,
+        "high": 74508,
+        "distancePct": 42.83,
+        "touches": 4,
+        "highs": 3,
+        "lows": 1,
+        "strength": 4.35,
+        "lastTouch": "2025-04-01 00:00 UTC"
+      },
+      {
+        "price": 85123,
+        "low": 82850,
+        "high": 87396,
+        "distancePct": 72.37,
+        "touches": 2,
+        "highs": 2,
+        "lows": 0,
+        "strength": 2.89,
+        "lastTouch": "2026-09-01 00:00 UTC"
+      },
+      {
+        "price": 126200,
+        "low": 126200,
+        "high": 126200,
+        "distancePct": 155.55,
+        "touches": 1,
+        "highs": 1,
+        "lows": 0,
+        "strength": 1.37,
+        "lastTouch": "2025-10-01 00:00 UTC"
+      }
+    ],
+    "fibonacci": {
+      "direction": "up",
+      "lookbackBars": 113,
+      "swingFrom": {
+        "price": 2817,
+        "time": "2017-09-01 00:00 UTC"
+      },
+      "swingTo": {
+        "price": 126200,
+        "time": "2025-10-01 00:00 UTC"
+      },
+      "levels": [
+        {
+          "ratio": 0,
+          "price": 126200,
+          "distancePct": 155.55
+        },
+        {
+          "ratio": 0.236,
+          "price": 97081,
+          "distancePct": 96.59
+        },
+        {
+          "ratio": 0.382,
+          "price": 79067,
+          "distancePct": 60.11
+        },
+        {
+          "ratio": 0.5,
+          "price": 64508,
+          "distancePct": 30.63
+        },
+        {
+          "ratio": 0.618,
+          "price": 49949,
+          "distancePct": 1.15
+        },
+        {
+          "ratio": 0.786,
+          "price": 29221,
+          "distancePct": -40.83
+        },
+        {
+          "ratio": 1,
+          "price": 2817,
+          "distancePct": -94.3
+        }
+      ],
+      "extensions": [
+        {
+          "ratio": 1.272,
+          "price": 159760
+        },
+        {
+          "ratio": 1.618,
+          "price": 202450
+        }
+      ]
+    },
+    "trendlines": [
+      {
+        "kind": "support",
+        "broken": true,
+        "from": {
+          "price": 49000,
+          "time": "2024-08-01 00:00 UTC"
+        },
+        "to": {
+          "price": 57800,
+          "time": "2026-07-01 00:00 UTC"
+        },
+        "valueNow": 59713,
+        "distancePct": 20.92
+      },
+      {
+        "kind": "resistance",
+        "broken": false,
+        "from": {
+          "price": 126200,
+          "time": "2025-10-01 00:00 UTC"
+        },
+        "to": {
+          "price": 87396,
+          "time": "2026-09-01 00:00 UTC"
+        },
+        "valueNow": 76813,
+        "distancePct": 55.55
+      }
+    ],
+    "candlePatterns": [],
+    "lastSwingHigh": {
+      "price": 87395.67,
+      "time": "2026-09-01 00:00 UTC"
+    },
+    "lastSwingLow": {
+      "price": 57800.19,
+      "time": "2026-07-01 00:00 UTC"
+    }
+  },
+  "derivatives": null,
+  "sentiment": null,
+  "cycle": {
+    "price": 49382.87,
+    "asOf": "2027-01-01 00:00 UTC",
+    "mayerMultiple": 0.726,
+    "sma200d": 67990,
+    "wma200": 68929,
+    "priceTo200wMA": 0.716,
+    "wma200GrowthMoMPct": 0.76,
+    "piCycle": {
+      "sma111": 68361,
+      "sma350x2": 140584,
+      "ratio": 0.486,
+      "lastCross": {
+        "time": "2021-04-23 00:00 UTC",
+        "dir": "down"
+      }
+    },
+    "powerLaw": {
+      "fairValue": 97453,
+      "residualPercentile": 4.6,
+      "band": "tra Fire sale e Buy",
+      "bands": [
+        {
+          "name": "Fire sale",
+          "price": 44989
+        },
+        {
+          "name": "Buy",
+          "price": 60749
+        },
+        {
+          "name": "Accumulate",
+          "price": 71523
+        },
+        {
+          "name": "Fair value",
+          "price": 97453
+        },
+        {
+          "name": "HODL",
+          "price": 150602
+        },
+        {
+          "name": "FOMO",
+          "price": 192795
+        },
+        {
+          "name": "Bubble",
+          "price": 291405
+        }
+      ],
+      "note": "Regressione log-log su Binance spot daily dal 2017; bande = quantili 2/10/25/50/75/90/98% dei residui; fair value = mediana. Modello descrittivo, non predittivo."
+    },
+    "halving": {
+      "last": "2024-04-20",
+      "daysSince": 986,
+      "nextEstimate": "2028-04-15",
+      "cycleProgressPct": 67.7
+    },
+    "athClose": 124658.54,
+    "drawdownFromAthPct": -60.39
+  },
+  "scores": {
+    "trend": {
+      "score": 0,
+      "max": 2,
+      "bias": "neutral",
+      "reasons": [
+        "EMA20 > EMA50",
+        "−DI > +DI"
+      ]
+    },
+    "momentum": {
+      "score": -4,
+      "max": 4,
+      "bias": "bearish",
+      "reasons": [
+        "RSI 39.1 < 45",
+        "istogramma MACD negativo",
+        "MACD sotto zero",
+        "StochRSI K < D"
+      ]
+    },
+    "volume": {
+      "score": 1,
+      "max": 3,
+      "bias": "bullish",
+      "reasons": [
+        "OBV sotto la sua EMA20",
+        "prezzo sopra VWAP ancorato",
+        "prezzo sopra POC dello swing"
+      ]
+    },
+    "cycle": {
+      "score": 3,
+      "max": 4,
+      "bias": "bullish",
+      "reasons": [
+        "Mayer 0.726 < 0.8",
+        "power law percentile 4.6",
+        "Pi Cycle ratio 0.486",
+        "sotto la 200W MA (storicamente zona di accumulo)"
+      ]
+    }
+  },
+  "overall": {
+    "score": -8,
+    "bias": "neutral",
+    "note": "score −100…+100, media pesata dei blocchi"
+  }
+}

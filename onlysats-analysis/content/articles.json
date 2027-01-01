@@ -1,5 +1,79 @@
 [
   {
+    "id": "btc-1mo-2026-12-01",
+    "title": "Dicembre in calo per Bitcoin",
+    "label": "Bitcoin · analisi mensile",
+    "summary": "content/reports/btc-1mo-2026-12-01/summary.json",
+    "candles": "content/reports/btc-1mo-2026-12-01/candles.json",
+    "chart": "assets/btc-1mo-2026-12-01-chart.html",
+    "cycleChart": "assets/btc-1mo-2026-12-01-cycle.html",
+    "chartBars": 120,
+    "style": {
+      "template": "levels",
+      "picks": {
+        "intro:move": 2,
+        "crossing:support": 0,
+        "previous:same": 0,
+        "wild": 1,
+        "average:side": 3,
+        "record": 2,
+        "horizon": 0,
+        "disclaimer": 0,
+        "support": 2,
+        "resistance:flipped": 1,
+        "change:both": 0
+      }
+    },
+    "uiCopy": {
+      "chartTitle": "Il prezzo mese per mese",
+      "readingTitle": "La lettura del mese",
+      "asideTitle": "Dati tecnici",
+      "glossaryTitle": "Parole usate qui",
+      "newsTitle": "Le notizie del mese",
+      "archiveTitle": "Tutte le analisi",
+      "templateLabel": "Mappa dei livelli"
+    },
+    "reading": {
+      "intro": "Un bitcoin costava circa 49.400 USDT (un USDT vale circa un dollaro) alla fine di dicembre 2026, meno che a fine novembre. In quel mese 100 USDT in bitcoin sono diventati circa 83.",
+      "sections": [
+        {
+          "title": "Cosa è successo",
+          "body": "Bitcoin ha chiuso dicembre sotto il supporto indicato a novembre, intorno a 58.900 USDT. Un supporto è una zona in cui in passato gli acquisti hanno frenato la discesa.\n\nAnche novembre era finito in calo. Il prezzo di dicembre ha oscillato più che nella media degli ultimi mesi."
+        },
+        {
+          "title": "Dove siamo nel lungo periodo",
+          "body": "Come a inizio mese, il prezzo è sotto la sua media degli ultimi quattro anni circa, intorno a 68.900 USDT. Con la chiusura di dicembre, Bitcoin vale meno della metà del suo record."
+        },
+        {
+          "title": "Cosa osservare",
+          "body": "Il calcolo automatico colloca un supporto intorno a 48.600 USDT, sotto la chiusura. Un supporto è una zona che può frenare la discesa: qui in passato il prezzo ha cambiato direzione sia scendendo sia salendo.\n\nIntorno a 58.900 USDT, la zona persa a dicembre diventa una resistenza. Qui la resistenza è un vecchio sostegno: una zona che aveva frenato la discesa e che, una volta persa, può fare da ostacolo.\n\nUna chiusura mensile oltre una di queste due zone cambierebbe la lettura.\n\nQuesta lettura è solo informativa, senza previsioni o consigli di investimento."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Chiusura",
+          "meaning": "L'ultimo prezzo del periodo. Quella mensile è il prezzo alla fine dell'ultimo giorno del mese."
+        },
+        {
+          "term": "USDT",
+          "meaning": "Una moneta digitale che segue il valore del dollaro."
+        },
+        {
+          "term": "Media degli ultimi quattro anni",
+          "meaning": "Il prezzo medio di circa quattro anni. Serve a guardare oltre il singolo mese."
+        },
+        {
+          "term": "Supporto",
+          "meaning": "Zona di prezzo sotto o attorno alla chiusura che può frenare una discesa. Può cedere."
+        },
+        {
+          "term": "Resistenza",
+          "meaning": "Zona di prezzo sopra o attorno alla chiusura che può frenare una salita. Può essere superata."
+        }
+      ]
+    }
+  },
+  {
     "id": "btc-1mo-2026-11-01",
     "title": "Bitcoin scende ancora a novembre",
     "label": "Bitcoin · analisi mensile",

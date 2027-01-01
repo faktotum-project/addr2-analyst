@@ -10,6 +10,7 @@ Ogni analisi è gratuita e completa nel testo della pagina: la lettura del mese 
 
 ## Analisi mensili
 
+- [Dicembre 2026](https://addr2-analyst.vercel.app/analisi/btc-1mo-2026-12-01.html): chiusura a 49.383 USDT, in calo del 17,2% nel mese
 - [Novembre 2026](https://addr2-analyst.vercel.app/analisi/btc-1mo-2026-11-01.html): chiusura a 59.613 USDT, in calo del 23,2% nel mese
 - [Ottobre 2026](https://addr2-analyst.vercel.app/analisi/btc-1mo-2026-10-01.html): chiusura a 77.582 USDT, in calo del 7,2% nel mese
 - [Settembre 2026](https://addr2-analyst.vercel.app/analisi/btc-1mo-2026-09-01.html): chiusura a 83.624 USDT, in rialzo del 6,4% nel mese
